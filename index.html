@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEON CITY — Скоро релиз</title>
+    <title>PyOS Team — Официальный сайт</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
@@ -15,14 +15,13 @@
             min-height: 100vh;
         }
         
-        /* Неоновый фон с сеткой */
         body::before {
             content: '';
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             background: 
-                linear-gradient(rgba(255, 20, 147, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 20, 147, 0.03) 1px, transparent 1px);
             background-size: 50px 50px;
             pointer-events: none;
             z-index: 0;
@@ -36,176 +35,294 @@
             padding: 20px;
         }
         
-        /* Шапка */
+        /* HEADER */
         header {
-            text-align: center;
-            padding: 60px 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            margin-bottom: 40px;
         }
         
         .logo {
-            font-size: 5rem;
+            font-size: 2rem;
             font-weight: 900;
-            letter-spacing: 8px;
-            background: linear-gradient(90deg, #ff1493, #00ffff);
+            background: linear-gradient(90deg, #00ffff, #ff1493);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 40px rgba(255, 20, 147, 0.5);
-            animation: glow 2s ease-in-out infinite alternate;
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            font-size: 1rem;
+            color: #888;
+            margin-left: 10px;
+            letter-spacing: 1px;
+        }
+        
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover { color: #00ffff; }
+        
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(0,255,255,0.05), rgba(255,20,147,0.05));
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            margin-bottom: 50px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #00ffff, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            animation: glow 3s ease-in-out infinite alternate;
         }
         
         @keyframes glow {
-            from { filter: drop-shadow(0 0 20px #ff1493); }
-            to { filter: drop-shadow(0 0 30px #00ffff); }
+            from { filter: drop-shadow(0 0 20px rgba(0,255,255,0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(255,20,147,0.5)); }
         }
         
-        .subtitle {
-            font-size: 1.5rem;
-            color: #00ffff;
-            margin-top: 10px;
-            letter-spacing: 3px;
+        .hero p {
+            font-size: 1.3rem;
+            color: #aaa;
+            margin-bottom: 30px;
         }
         
-        /* Таймер */
+        /* COUNTDOWN */
         .countdown-section {
-            text-align: center;
-            padding: 40px 20px;
-            background: rgba(255, 20, 147, 0.05);
+            background: rgba(255, 20, 147, 0.08);
             border: 2px solid #ff1493;
             border-radius: 20px;
-            margin: 30px 0;
-            box-shadow: 0 0 30px rgba(255, 20, 147, 0.3);
+            padding: 30px 20px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 20, 147, 0.2);
         }
         
         .countdown-title {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             color: #ff1493;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             text-transform: uppercase;
-            letter-spacing: 4px;
+            letter-spacing: 3px;
+        }
+        
+        .countdown-subtitle {
+            color: #888;
+            margin-bottom: 25px;
+            font-size: 1rem;
         }
         
         .countdown {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 15px;
             flex-wrap: wrap;
         }
         
         .time-block {
             background: rgba(0, 0, 0, 0.6);
             border: 2px solid #00ffff;
-            border-radius: 15px;
-            padding: 20px 25px;
-            min-width: 110px;
+            border-radius: 12px;
+            padding: 15px 20px;
+            min-width: 90px;
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
         }
         
         .time-value {
-            font-size: 3.5rem;
+            font-size: 2.5rem;
             font-weight: 900;
             color: #00ffff;
             font-family: 'Courier New', monospace;
         }
         
         .time-label {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: #aaa;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             margin-top: 5px;
         }
         
-        /* Описание */
-        .about {
-            padding: 40px 20px;
-            text-align: center;
-        }
-        
-        .about h2 {
-            font-size: 2.5rem;
-            color: #ff1493;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-        
-        .about p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #ddd;
-            max-width: 800px;
-            margin: 0 auto 30px;
-        }
-        
-        /* Фичи */
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            padding: 20px;
-            margin: 40px 0;
-        }
-        
-        .feature-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 15px;
-            padding: 25px;
-            transition: all 0.3s;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: #ff1493;
-            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
-        }
-        
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .feature-card h3 {
+        /* SECTIONS */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 900;
             color: #00ffff;
-            margin-bottom: 10px;
-            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
         }
         
-        .feature-card p {
+        .section-title span {
+            color: #ff1493;
+        }
+        
+        /* PRODUCTS GRID */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 30px 25px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, #00ffff, #ff1493);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff1493;
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.3);
+        }
+        
+        .product-card:hover::before { transform: scaleX(1); }
+        
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .product-card h3 {
+            color: #00ffff;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        
+        .tag-released { background: rgba(0, 200, 0, 0.2); color: #00ff88; border: 1px solid #00ff88; }
+        .tag-soon { background: rgba(255, 200, 0, 0.2); color: #ffc800; border: 1px solid #ffc800; }
+        .tag-beta { background: rgba(0, 150, 255, 0.2); color: #0096ff; border: 1px solid #0096ff; }
+        
+        .product-card p {
             color: #bbb;
             line-height: 1.6;
+            font-size: 0.95rem;
         }
         
-        /* Платформы */
-        .platforms {
-            text-align: center;
-            padding: 30px;
-            margin: 30px 0;
-            background: rgba(0, 255, 255, 0.05);
-            border-radius: 15px;
-            border: 1px solid #00ffff;
-        }
-        
-        .platforms h3 {
-            color: #00ffff;
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-        }
-        
-        .platforms-list {
+        .product-platforms {
+            margin-top: 15px;
             display: flex;
-            justify-content: center;
-            gap: 30px;
+            gap: 8px;
             flex-wrap: wrap;
-            font-size: 1.2rem;
         }
         
-        /* Футер */
+        .platform-badge {
+            padding: 3px 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: #888;
+        }
+        
+        /* SOCIAL BUTTONS */
+        .social-section {
+            background: rgba(0, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px 20px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .btn-max { background: linear-gradient(135deg, #ff6b35, #f7931e); }
+        .btn-max:hover { border-color: #ff6b35; }
+        
+        .btn-vk { background: linear-gradient(135deg, #0077ff, #0055cc); }
+        .btn-vk:hover { border-color: #0077ff; }
+        
+        .btn-tiktok { background: linear-gradient(135deg, #000, #25f4ee); }
+        .btn-tiktok:hover { border-color: #25f4ee; }
+        
+        .btn-support { background: linear-gradient(135deg, #ff1493, #c71585); }
+        .btn-support:hover { border-color: #ff1493; }
+        
+        /* FOOTER */
         footer {
             text-align: center;
             padding: 40px 20px;
-            color: #666;
             border-top: 1px solid rgba(255, 20, 147, 0.3);
-            margin-top: 40px;
+            color: #666;
+        }
+        
+        footer .team {
+            font-size: 1.2rem;
+            color: #00ffff;
+            margin-bottom: 10px;
+            font-weight: bold;
         }
         
         footer a {
@@ -213,29 +330,42 @@
             text-decoration: none;
         }
         
-        footer a:hover {
-            color: #00ffff;
-        }
+        footer a:hover { color: #00ffff; }
         
-        /* Адаптив */
+        /* RESPONSIVE */
         @media (max-width: 768px) {
-            .logo { font-size: 3rem; }
-            .subtitle { font-size: 1rem; }
-            .time-value { font-size: 2.5rem; }
-            .time-block { min-width: 80px; padding: 15px; }
-            .about h2 { font-size: 1.8rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .logo { font-size: 1.5rem; }
+            nav { display: none; }
+            .time-value { font-size: 2rem; }
+            .time-block { min-width: 70px; padding: 12px; }
+            .section-title { font-size: 1.6rem; }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- HEADER -->
         <header>
-            <h1 class="logo">NEON CITY</h1>
-            <p class="subtitle">разрушения и Мия на пляже</p>
+            <div class="logo">PyOS<span>Team</span></div>
+            <nav>
+                <a href="#products">Продукты</a>
+                <a href="#countdown">Релиз</a>
+                <a href="#social">Контакты</a>
+            </nav>
         </header>
         
-        <section class="countdown-section">
-            <h2 class="countdown-title">🔥 До релиза осталось 🔥</h2>
+        <!-- HERO -->
+        <section class="hero">
+            <h1>PyOS Team</h1>
+            <p>Создаём игры, софт и операционные системы нового поколения</p>
+            <p style="color: #00ffff; font-size: 1rem; margin-top: 10px;">🚀 6 продуктов в разработке и релизе</p>
+        </section>
+        
+        <!-- COUNTDOWN -->
+        <section class="countdown-section" id="countdown">
+            <h2 class="countdown-title">🔥 Neon City 1 PC — Скоро релиз 🔥</h2>
+            <p class="countdown-subtitle">Обратный отсчёт до 10 декабря 2026 (по МСК)</p>
             <div class="countdown" id="countdown">
                 <div class="time-block">
                     <div class="time-value" id="days">00</div>
@@ -256,100 +386,124 @@
             </div>
         </section>
         
-        <section class="about">
-            <h2>О игре</h2>
-            <p>
-                <strong>Neon City</strong> — это 2D top-down экшен в стиле ретро-GTA. 
-                Играй за Мию, исследуй огромный неоновый город, угоняй машины, 
-                стреляй из разного оружия, слушай радио и расправляйся с боссом мафии!
-            </p>
-            <p>
-                🎮 <strong>Жанр:</strong> Экшен / Открытый мир<br>
-                🖥️ <strong>Движок:</strong> Python + Pygame<br>
-                👤 <strong>Разработчик:</strong> Один школьник с большой мечтой
-            </p>
+        <!-- PRODUCTS -->
+        <h2 class="section-title" id="products">Наши <span>продукты</span></h2>
+        <div class="products">
+            <!-- Neon City 1 -->
+            <div class="product-card">
+                <div class="product-icon">🌆</div>
+                <span class="product-tag tag-soon">Скоро</span>
+                <h3>Neon City 1</h3>
+                <p>2D top-down экшен в стиле ретро-GTA. Исследуй огромный неоновый город, угоняй машины, стреляй, слушай радио и расправляйся с боссом мафии. Мобильная версия уже доступна!</p>
+                <div class="product-platforms">
+                    <span class="platform-badge">📱 Android</span>
+                    <span class="platform-badge">🪟 PC (10.12)</span>
+                </div>
+            </div>
+            
+            <!-- PyOS -->
+            <div class="product-card">
+                <div class="product-icon">💻</div>
+                <span class="product-tag tag-released">Релиз</span>
+                <h3>PyOS</h3>
+                <p>Симулятор операционной системы, вдохновлённый Windows 95. Ретро-интерфейс, рабочие приложения, файловая система и ностальгия 90-х в современном исполнении.</p>
+                <div class="product-platforms">
+                    <span class="platform-badge">🌐 Web</span>
+                    <span class="platform-badge">🪟 Windows</span>
+                </div>
+            </div>
+            
+            <!-- Pixel Box -->
+            <div class="product-card">
+                <div class="product-icon">🎨</div>
+                <span class="product-tag tag-released">Релиз</span>
+                <h3>Pixel Box</h3>
+                <p>2D песочница с пиксельной графикой. Строй, разрушай, экспериментируй с физикой и создавай свои миры. Полная свобода творчества без ограничений.</p>
+                <div class="product-platforms">
+                    <span class="platform-badge">📱 Android</span>
+                </div>
+            </div>
+            
+            <!-- Future Drive -->
+            <div class="product-card">
+                <div class="product-icon">🚗</div>
+                <span class="product-tag tag-beta">Beta</span>
+                <h3>Future Drive</h3>
+                <p>Гоночная игра в эстетике Frutiger Aero. Вводи название автомобиля и погружайся в футуристические гонки с глянцевой графикой и неоновыми трассами.</p>
+                <div class="product-platforms">
+                    <span class="platform-badge">📱 Android</span>
+                    <span class="platform-badge">🪟 PC</span>
+                </div>
+            </div>
+            
+            <!-- Cube Warfare -->
+            <div class="product-card">
+                <div class="product-icon">🎯</div>
+                <span class="product-tag tag-beta">Beta</span>
+                <h3>Cube Warfare</h3>
+                <p>Мобильный шутер с кубической графикой. Десятки видов оружия, скины, система кейсов, PvP-режимы и регулярные обновления контента.</p>
+                <div class="product-platforms">
+                    <span class="platform-badge">📱 Android</span>
+                    <span class="platform-badge">🍎 iOS</span>
+                </div>
+            </div>
+            
+            <!-- Optical Browser -->
+            <div class="product-card">
+                <div class="product-icon">🌐</div>
+                <span class="product-tag tag-beta">Beta</span>
+                <h3>Optical Browser</h3>
+                <p>Быстрый и минималистичный браузер от PyOS Team. Фокус на приватности, скорости загрузки и чистом интерфейсе без лишнего.</p>
+                <div class="product-platforms">
+                    <span class="platform-badge">🪟 Windows</span>
+                    <span class="platform-badge">🐧 Linux</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SOCIAL -->
+        <section class="social-section" id="social">
+            <h2 class="section-title" style="margin-bottom: 10px;">Мы в <span>соцсетях</span></h2>
+            <p style="color: #888;">Подписывайся, чтобы не пропустить релизы и обновления</p>
+            <div class="social-grid">
+                <a href="https://max.ru/join/ub93ACw87Cugz3tPawCb8ktrSmS_1fjN8Dom6rCG_Sc" target="_blank" class="social-btn btn-max">
+                    📢 Наш Макс канал
+                </a>
+                <a href="https://vk.ru/im/channels/-240260130" target="_blank" class="social-btn btn-vk">
+                    💬 Наш VK
+                </a>
+                <a href="https://www.tiktok.com/@pyos_team_ru?_r=1&_t=ZN-99JHYC7LC6g" target="_blank" class="social-btn btn-tiktok">
+                    🎵 Мы в TikTok
+                </a>
+                <a href="mailto:pyos_official@mail.ru" class="social-btn btn-support">
+                    ✉️ Служба поддержки
+                </a>
+            </div>
         </section>
         
-        <section class="features">
-            <div class="feature-card">
-                <div class="feature-icon">🚗</div>
-                <h3>Машины и трафик</h3>
-                <p>Угоняй машины, гоняй по городу, тарань NPC. У каждой машины свой водитель, который убегает при стрельбе.</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">🔫</div>
-                <h3>5 видов оружия</h3>
-                <p>Пистолет, AK-47, дробовик, микропп и RPG. У каждого свои патроны, отдача и эффекты.</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">📻</div>
-                <h3>4 радиостанции</h3>
-                <p>Game Radio с Toby Fox, Popular, Random и Russian Radio с хитами 2000-х. Переключай в машине!</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">📱</div>
-                <h3>Смартфон Мии</h3>
-                <p>13 приложений: браузер-магазин, карта, контакты, заметки, калькулятор, часы и даже викторина!</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">🌆</div>
-                <h3>Огромный мир</h3>
-                <p>Карта 5×5 зон с домами, пляжем, магазинами и штабом мафии. Цикл дня и ночи с неоновым дождём.</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">⭐</div>
-                <h3>Система розыска</h3>
-                <p>До 5 звёзд розыска. Полиция преследует на машинах с мигающими сиренами. Ограбление NPC = звезда.</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">🌳</div>
-                <h3>Разрушаемость</h3>
-                <p>Врезайся в деревья — они превращаются в брёвна и могут убить NPC или уничтожить машину!</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">🏆</div>
-                <h3>Достижения</h3>
-                <p>9 достижений: от "Первой крови" до "Убийцы босса". Сохраняются между запусками.</p>
-            </div>
-        </section>
-        
-        <section class="platforms">
-            <h3>🖥️ Доступно на платформах</h3>
-            <div class="platforms-list">
-                <span>🪟 Windows</span>
-                <span>🍎 macOS</span>
-                <span>🐧 Linux</span>
-            </div>
-        </section>
-        
+        <!-- FOOTER -->
         <footer>
-            <p>© 2026 Neon City. Сделано с 💖 и кучей кофе.</p>
-            <p style="margin-top: 10px;">
-                Следи за разработкой: <a href="#">GitHub</a> | 
-                <a href="#">Telegram</a> | 
-                <a href="#">YouTube</a>
+            <div class="team">© 2026 PyOS Team</div>
+            <p>Создаём будущее своими руками 🚀</p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">
+                Связь: <a href="mailto:pyos_official@mail.ru">pyos_official@mail.ru</a>
             </p>
         </footer>
     </div>
     
     <script>
-        // Таймер до 10 декабря 2026, 00:00
-        const releaseDate = new Date('2026-12-10T00:00:00').getTime();
+        // Обратный отсчёт до 10 декабря 2026 00:00 МСК (UTC+3)
+        // МСК = UTC+3, значит 10.12.2026 00:00 МСК = 09.12.2026 21:00 UTC
+        const releaseDate = new Date('2026-12-09T21:00:00Z').getTime();
         
         function updateCountdown() {
+            // Получаем текущее время в UTC (независимо от часового пояса устройства)
             const now = new Date().getTime();
             const distance = releaseDate - now;
             
             if (distance < 0) {
                 document.getElementById('countdown').innerHTML = 
-                    '<h2 style="color: #00ffff; font-size: 3rem;">🎉 ИГРА ВЫШЛА! 🎉</h2>';
+                    '<h2 style="color: #00ffff; font-size: 2.5rem;">🎉 NEON CITY 1 PC ВЫШЕЛ! 🎉</h2>';
                 return;
             }
             
