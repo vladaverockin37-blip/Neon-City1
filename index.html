@@ -6,511 +6,362 @@
     <title>PyOS Team — Официальный сайт</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         html { scroll-behavior: smooth; }
-        
         body {
             font-family: 'Segoe UI', Tahoma, sans-serif;
             background: #0a0a1a;
             color: #fff;
             overflow-x: hidden;
             min-height: 100vh;
+            transition: background 0.5s;
         }
+        body.matrix-mode { background: #000; }
+        body.retro-mode { background: #008080; font-family: 'Courier New', monospace; }
+        body.retro-mode * { font-family: 'Courier New', monospace !important; }
         
-        /* Звёздный фон */
-        #stars-canvas {
-            position: fixed;
-            top: 0; left: 0;
+        #stars-canvas, #matrix-canvas {
+            position: fixed; top: 0; left: 0;
             width: 100%; height: 100%;
-            z-index: 0;
-            pointer-events: none;
+            z-index: 0; pointer-events: none;
         }
+        #matrix-canvas { display: none; }
         
         body::before {
-            content: '';
-            position: fixed;
+            content: ''; position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: 
-                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 20, 147, 0.03) 1px, transparent 1px);
+            background: linear-gradient(rgba(0,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,20,147,0.03) 1px, transparent 1px);
             background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 0;
+            pointer-events: none; z-index: 0;
         }
         
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+        .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 20px; }
         
-        /* HEADER */
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
-            margin-bottom: 40px;
-            position: sticky;
-            top: 0;
-            background: rgba(10, 10, 26, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 0; border-bottom: 1px solid rgba(0,255,255,0.2);
+            margin-bottom: 40px; position: sticky; top: 0;
+            background: rgba(10,10,26,0.95); backdrop-filter: blur(10px); z-index: 100;
         }
-        
         .logo {
-            font-size: 2rem;
-            font-weight: 900;
+            font-size: 2rem; font-weight: 900;
             background: linear-gradient(90deg, #00ffff, #ff1493);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: transform 0.3s;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 2px; cursor: pointer; transition: transform 0.3s;
+            user-select: none;
         }
-        
         .logo:hover { transform: scale(1.05); }
-        
-        .logo span {
-            font-size: 1rem;
-            color: #888;
-            margin-left: 10px;
-            letter-spacing: 1px;
-        }
-        
-        nav { display: flex; gap: 20px; }
-        
+        .logo span { font-size: 1rem; color: #888; margin-left: 10px; letter-spacing: 1px; }
+        nav { display: flex; gap: 20px; flex-wrap: wrap; }
         nav a {
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-            position: relative;
+            color: #ccc; text-decoration: none; font-size: 0.95rem;
+            transition: color 0.3s; position: relative;
         }
-        
         nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px; left: 0;
-            width: 0; height: 2px;
-            background: #00ffff;
-            transition: width 0.3s;
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: #00ffff; transition: width 0.3s;
         }
-        
         nav a:hover { color: #00ffff; }
         nav a:hover::after { width: 100%; }
         
-        /* HERO */
         .hero {
-            text-align: center;
-            padding: 60px 20px;
+            text-align: center; padding: 60px 20px;
             background: linear-gradient(135deg, rgba(0,255,255,0.05), rgba(255,20,147,0.05));
-            border-radius: 20px;
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            margin-bottom: 50px;
-            position: relative;
-            overflow: hidden;
+            border-radius: 20px; border: 1px solid rgba(0,255,255,0.2);
+            margin-bottom: 50px; position: relative; overflow: hidden;
         }
-        
         .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%; left: -50%;
+            content: ''; position: absolute; top: -50%; left: -50%;
             width: 200%; height: 200%;
             background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
             animation: rotate 20s linear infinite;
         }
-        
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
+            font-size: 3.5rem; font-weight: 900;
             background: linear-gradient(90deg, #00ffff, #ff1493);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
-            position: relative;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 15px; position: relative;
             animation: glow 3s ease-in-out infinite alternate;
         }
-        
         @keyframes glow {
             from { filter: drop-shadow(0 0 20px rgba(0,255,255,0.5)); }
             to { filter: drop-shadow(0 0 30px rgba(255,20,147,0.5)); }
         }
-        
-        .hero p {
-            font-size: 1.3rem;
-            color: #aaa;
-            margin-bottom: 30px;
-            position: relative;
-        }
-        
+        .hero p { font-size: 1.3rem; color: #aaa; margin-bottom: 30px; position: relative; }
         .typing-text {
-            font-size: 1rem;
-            color: #00ffff;
-            font-family: 'Courier New', monospace;
-            position: relative;
-            min-height: 24px;
+            font-size: 1rem; color: #00ffff; font-family: 'Courier New', monospace;
+            position: relative; min-height: 24px;
         }
+        .typing-text::after { content: '|'; animation: blink 1s infinite; color: #ff1493; }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
         
-        .typing-text::after {
-            content: '|';
-            animation: blink 1s infinite;
-            color: #ff1493;
-        }
-        
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
-        
-        /* STATS */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-            margin: 40px 0;
-        }
-        
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 40px 0; }
         .stat-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            border-radius: 12px;
-            padding: 25px 15px;
-            text-align: center;
-            transition: all 0.3s;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
+            border-radius: 12px; padding: 25px 15px; text-align: center; transition: all 0.3s;
         }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: #ff1493;
-            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
-        }
-        
+        .stat-card:hover { transform: translateY(-5px); border-color: #ff1493; box-shadow: 0 10px 30px rgba(255,20,147,0.3); }
         .stat-number {
-            font-size: 2.5rem;
-            font-weight: 900;
+            font-size: 2.5rem; font-weight: 900;
             background: linear-gradient(90deg, #00ffff, #ff1493);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
+        .stat-label { color: #888; font-size: 0.9rem; margin-top: 5px; text-transform: uppercase; letter-spacing: 1px; }
         
-        .stat-label {
-            color: #888;
-            font-size: 0.9rem;
-            margin-top: 5px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        /* COUNTDOWN */
         .countdown-section {
-            background: rgba(255, 20, 147, 0.08);
-            border: 2px solid #ff1493;
-            border-radius: 20px;
-            padding: 30px 20px;
-            margin: 40px 0;
-            text-align: center;
-            box-shadow: 0 0 40px rgba(255, 20, 147, 0.2);
-            position: relative;
-            overflow: hidden;
+            background: rgba(255,20,147,0.08); border: 2px solid #ff1493;
+            border-radius: 20px; padding: 30px 20px; margin: 40px 0;
+            text-align: center; box-shadow: 0 0 40px rgba(255,20,147,0.2);
+            position: relative; overflow: hidden;
         }
-        
         .countdown-section::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
+            content: ''; position: absolute; top: 0; left: -100%;
             width: 100%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
             animation: shine 3s infinite;
         }
-        
-        @keyframes shine {
-            to { left: 100%; }
-        }
-        
-        .countdown-title {
-            font-size: 1.5rem;
-            color: #ff1493;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            position: relative;
-        }
-        
-        .countdown-subtitle {
-            color: #888;
-            margin-bottom: 25px;
-            font-size: 1rem;
-            position: relative;
-        }
-        
-        .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            position: relative;
-        }
-        
+        @keyframes shine { to { left: 100%; } }
+        .countdown-title { font-size: 1.5rem; color: #ff1493; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px; position: relative; }
+        .countdown-subtitle { color: #888; margin-bottom: 25px; font-size: 1rem; position: relative; }
+        .countdown { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; position: relative; }
         .time-block {
-            background: rgba(0, 0, 0, 0.6);
-            border: 2px solid #00ffff;
-            border-radius: 12px;
-            padding: 15px 20px;
-            min-width: 90px;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
-            transition: transform 0.3s;
+            background: rgba(0,0,0,0.6); border: 2px solid #00ffff;
+            border-radius: 12px; padding: 15px 20px; min-width: 90px;
+            box-shadow: 0 0 20px rgba(0,255,255,0.3); transition: transform 0.3s;
         }
-        
         .time-block:hover { transform: scale(1.1); }
+        .time-value { font-size: 2.5rem; font-weight: 900; color: #00ffff; font-family: 'Courier New', monospace; }
+        .time-label { font-size: 0.8rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
         
-        .time-value {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: #00ffff;
-            font-family: 'Courier New', monospace;
-        }
-        
-        .time-label {
-            font-size: 0.8rem;
-            color: #aaa;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 5px;
-        }
-        
-        /* SECTIONS */
         .section-title {
-            font-size: 2.2rem;
-            font-weight: 900;
-            color: #00ffff;
-            margin-bottom: 30px;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 3px;
+            font-size: 2.2rem; font-weight: 900; color: #00ffff;
+            margin-bottom: 30px; text-align: center;
+            text-transform: uppercase; letter-spacing: 3px;
         }
-        
         .section-title span { color: #ff1493; }
         
-        /* PRODUCTS GRID */
-        .products {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
-            margin-bottom: 60px;
-        }
-        
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-bottom: 60px; }
         .product-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            border-radius: 16px;
-            padding: 30px 25px;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(30px);
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
+            border-radius: 16px; padding: 30px 25px; transition: all 0.4s;
+            position: relative; overflow: hidden; opacity: 0; transform: translateY(30px);
         }
-        
-        .product-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
+        .product-card.visible { opacity: 1; transform: translateY(0); }
         .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
+            content: ''; position: absolute; top: 0; left: 0;
             width: 100%; height: 3px;
             background: linear-gradient(90deg, #00ffff, #ff1493);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s;
+            transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
         }
-        
-        .product-card:hover {
-            transform: translateY(-8px);
-            border-color: #ff1493;
-            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.3);
-        }
-        
+        .product-card:hover { transform: translateY(-8px); border-color: #ff1493; box-shadow: 0 15px 40px rgba(255,20,147,0.3); }
         .product-card:hover::before { transform: scaleX(1); }
-        
-        .product-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            display: inline-block;
-            transition: transform 0.3s;
-        }
-        
-        .product-card:hover .product-icon {
-            transform: scale(1.2) rotate(10deg);
-        }
-        
-        .product-card h3 {
-            color: #00ffff;
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-        }
-        
+        .product-icon { font-size: 3rem; margin-bottom: 15px; display: inline-block; transition: transform 0.3s; }
+        .product-card:hover .product-icon { transform: scale(1.2) rotate(10deg); }
+        .product-card h3 { color: #00ffff; font-size: 1.5rem; margin-bottom: 10px; }
         .product-tag {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
+            display: inline-block; padding: 4px 12px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: bold; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 12px;
         }
-        
-        .tag-released { background: rgba(0, 200, 0, 0.2); color: #00ff88; border: 1px solid #00ff88; }
-        .tag-soon { background: rgba(255, 200, 0, 0.2); color: #ffc800; border: 1px solid #ffc800; }
-        .tag-beta { background: rgba(0, 150, 255, 0.2); color: #0096ff; border: 1px solid #0096ff; }
-        
-        .product-card p {
-            color: #bbb;
-            line-height: 1.6;
-            font-size: 0.95rem;
-        }
-        
-        .product-platforms {
-            margin-top: 15px;
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        
+        .tag-released { background: rgba(0,200,0,0.2); color: #00ff88; border: 1px solid #00ff88; }
+        .tag-soon { background: rgba(255,200,0,0.2); color: #ffc800; border: 1px solid #ffc800; }
+        .tag-beta { background: rgba(0,150,255,0.2); color: #0096ff; border: 1px solid #0096ff; }
+        .product-card p { color: #bbb; line-height: 1.6; font-size: 0.95rem; }
+        .product-platforms { margin-top: 15px; display: flex; gap: 8px; flex-wrap: wrap; }
         .platform-badge {
-            padding: 3px 10px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 6px;
-            font-size: 0.75rem;
-            color: #888;
-            transition: all 0.3s;
+            padding: 3px 10px; background: rgba(255,255,255,0.05);
+            border-radius: 6px; font-size: 0.75rem; color: #888; transition: all 0.3s;
+        }
+        .product-card:hover .platform-badge { background: rgba(0,255,255,0.1); color: #00ffff; }
+        
+        /* НОВАЯ СЕКЦИЯ: ОТСЫЛКИ */
+        .references {
+            background: rgba(0,0,0,0.3); border: 1px solid rgba(255,20,147,0.3);
+            border-radius: 20px; padding: 40px 20px; margin-bottom: 50px;
+        }
+        .ref-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px; margin-top: 25px;
+        }
+        .ref-item {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px; padding: 20px 10px; text-align: center;
+            transition: all 0.3s; cursor: pointer;
+        }
+        .ref-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: #00ffff;
+            box-shadow: 0 10px 25px rgba(0,255,255,0.2);
+        }
+        .ref-icon { font-size: 2.5rem; margin-bottom: 8px; }
+        .ref-name { font-size: 0.85rem; color: #ccc; font-weight: bold; }
+        .ref-quote { font-size: 0.7rem; color: #888; margin-top: 5px; font-style: italic; }
+        
+        /* НОВАЯ СЕКЦИЯ: ТЕРМИНАЛ */
+        .terminal-section {
+            background: #000; border: 2px solid #00ff00;
+            border-radius: 12px; padding: 20px; margin-bottom: 50px;
+            font-family: 'Courier New', monospace;
+        }
+        .terminal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; padding-bottom: 10px;
+            border-bottom: 1px solid #00ff00;
+        }
+        .terminal-title { color: #00ff00; font-weight: bold; }
+        .terminal-dots { display: flex; gap: 6px; }
+        .terminal-dots span { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+        .terminal-output {
+            color: #00ff00; min-height: 200px; max-height: 300px;
+            overflow-y: auto; font-size: 0.9rem; line-height: 1.6;
+            white-space: pre-wrap; word-wrap: break-word;
+        }
+        .terminal-input-line {
+            display: flex; align-items: center; margin-top: 10px;
+            border-top: 1px solid #003300; padding-top: 10px;
+        }
+        .terminal-prompt { color: #00ff00; margin-right: 8px; }
+        .terminal-input {
+            flex: 1; background: transparent; border: none;
+            color: #00ff00; font-family: 'Courier New', monospace;
+            font-size: 0.9rem; outline: none;
         }
         
-        .product-card:hover .platform-badge {
-            background: rgba(0, 255, 255, 0.1);
-            color: #00ffff;
+        /* НОВАЯ СЕКЦИЯ: МИНИ-ИГРА */
+        .minigame-section {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
+            border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; text-align: center;
         }
+        #bugGame {
+            width: 100%; max-width: 600px; height: 400px;
+            background: rgba(0,0,0,0.5); border: 2px solid #00ffff;
+            border-radius: 12px; margin: 20px auto; position: relative;
+            cursor: crosshair; overflow: hidden;
+        }
+        .bug {
+            position: absolute; font-size: 2rem; cursor: pointer;
+            transition: transform 0.1s; user-select: none;
+        }
+        .bug:hover { transform: scale(1.3); }
+        .game-stats { display: flex; justify-content: center; gap: 30px; margin: 15px 0; }
+        .game-stat { font-size: 1.2rem; color: #00ffff; }
+        .game-stat span { color: #ff1493; font-weight: bold; }
         
-        /* SOCIAL BUTTONS */
+        /* НОВАЯ СЕКЦИЯ: АЧИВКИ */
+        .achievements-section {
+            background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 20px; padding: 40px 20px; margin-bottom: 50px;
+        }
+        .achievements-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px; margin-top: 25px;
+        }
+        .achievement {
+            background: rgba(0,0,0,0.3); border: 2px solid #555;
+            border-radius: 12px; padding: 15px; text-align: center;
+            transition: all 0.3s; opacity: 0.4;
+        }
+        .achievement.unlocked {
+            opacity: 1; border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+        .achievement-icon { font-size: 2rem; margin-bottom: 8px; }
+        .achievement-name { font-size: 0.9rem; color: #fff; font-weight: bold; }
+        .achievement-desc { font-size: 0.75rem; color: #888; margin-top: 5px; }
+        
         .social-section {
-            background: rgba(0, 255, 255, 0.03);
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 40px 20px;
-            margin-bottom: 50px;
-            text-align: center;
+            background: rgba(0,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
+            border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; text-align: center;
         }
-        
-        .social-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            margin-top: 25px;
-        }
-        
+        .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 25px; }
         .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 18px 25px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #fff;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: all 0.3s;
-            border: 2px solid transparent;
-            position: relative;
-            overflow: hidden;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 18px 25px; border-radius: 12px; text-decoration: none;
+            color: #fff; font-weight: bold; font-size: 1rem; transition: all 0.3s;
+            border: 2px solid transparent; position: relative; overflow: hidden;
         }
-        
         .social-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 0; height: 0;
-            background: rgba(255,255,255,0.2);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 0; height: 0; background: rgba(255,255,255,0.2);
+            border-radius: 50%; transform: translate(-50%, -50%);
             transition: width 0.6s, height 0.6s;
         }
-        
-        .social-btn:hover::before {
-            width: 300px; height: 300px;
-        }
-        
-        .social-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
-        
+        .social-btn:hover::before { width: 300px; height: 300px; }
+        .social-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
         .social-btn span { position: relative; z-index: 1; }
-        
         .btn-max { background: linear-gradient(135deg, #ff6b35, #f7931e); }
         .btn-max:hover { border-color: #ff6b35; }
-        
         .btn-vk { background: linear-gradient(135deg, #0077ff, #0055cc); }
         .btn-vk:hover { border-color: #0077ff; }
-        
         .btn-tiktok { background: linear-gradient(135deg, #000, #25f4ee); }
         .btn-tiktok:hover { border-color: #25f4ee; }
-        
         .btn-support { background: linear-gradient(135deg, #ff1493, #c71585); }
         .btn-support:hover { border-color: #ff1493; }
         
-        /* FOOTER */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid rgba(255, 20, 147, 0.3);
-            color: #666;
-        }
-        
-        footer .team {
-            font-size: 1.2rem;
-            color: #00ffff;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-        
+        footer { text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,20,147,0.3); color: #666; }
+        footer .team { font-size: 1.2rem; color: #00ffff; margin-bottom: 10px; font-weight: bold; }
         footer a { color: #ff1493; text-decoration: none; }
         footer a:hover { color: #00ffff; }
         
-        /* BACK TO TOP */
         #backToTop {
-            position: fixed;
-            bottom: 30px; right: 30px;
+            position: fixed; bottom: 30px; right: 30px;
             width: 50px; height: 50px;
             background: linear-gradient(135deg, #00ffff, #ff1493);
-            border: none;
-            border-radius: 50%;
-            color: #fff;
-            font-size: 1.5rem;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s;
-            z-index: 99;
-            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.5);
+            border: none; border-radius: 50%; color: #fff;
+            font-size: 1.5rem; cursor: pointer; opacity: 0;
+            visibility: hidden; transition: all 0.3s; z-index: 99;
+            box-shadow: 0 5px 20px rgba(0,255,255,0.5);
         }
-        
         #backToTop.show { opacity: 1; visibility: visible; }
         #backToTop:hover { transform: scale(1.1); }
         
-        /* RESPONSIVE */
+        /* УВЕДОМЛЕНИЕ О АЧИВКЕ */
+        .achievement-popup {
+            position: fixed; top: 20px; right: 20px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #000; padding: 15px 25px; border-radius: 12px;
+            font-weight: bold; z-index: 1000;
+            transform: translateX(400px); transition: transform 0.5s;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.5);
+        }
+        .achievement-popup.show { transform: translateX(0); }
+        
+        /* КОНАМИ КОД ЭФФЕКТ */
+        .konami-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 9999;
+            display: none; justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+        .konami-overlay.show { display: flex; }
+        .konami-text {
+            font-size: 3rem; color: #00ffff; text-align: center;
+            animation: rainbow 2s linear infinite;
+        }
+        @keyframes rainbow {
+            0% { color: #ff0000; } 16% { color: #ff8800; }
+            33% { color: #ffff00; } 50% { color: #00ff00; }
+            66% { color: #00ffff; } 83% { color: #0088ff; }
+            100% { color: #ff00ff; }
+        }
+        
+        /* ЦИТАТА */
+        .quote-popup {
+            position: fixed; bottom: 100px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0,0,0,0.9); border: 2px solid #00ffff;
+            padding: 20px 30px; border-radius: 12px;
+            color: #fff; font-style: italic; z-index: 999;
+            opacity: 0; transition: all 0.5s;
+            max-width: 500px; text-align: center;
+        }
+        .quote-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .quote-author { color: #ff1493; margin-top: 10px; font-weight: bold; font-style: normal; }
+        
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.2rem; }
             .logo { font-size: 1.5rem; }
@@ -524,26 +375,28 @@
 </head>
 <body>
     <canvas id="stars-canvas"></canvas>
+    <canvas id="matrix-canvas"></canvas>
     
     <div class="container">
-        <!-- HEADER -->
         <header>
-            <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">PyOS<span>Team</span></div>
+            <div class="logo" id="logo">PyOS<span>Team</span></div>
             <nav>
                 <a href="#products">Продукты</a>
+                <a href="#references">Отсылки</a>
+                <a href="#terminal">Терминал</a>
+                <a href="#minigame">Мини-игра</a>
+                <a href="#achievements">Ачивки</a>
                 <a href="#countdown">Релиз</a>
                 <a href="#social">Контакты</a>
             </nav>
         </header>
         
-        <!-- HERO -->
         <section class="hero">
             <h1>PyOS Team</h1>
             <p>Создаём игры, софт и операционные системы нового поколения</p>
             <div class="typing-text" id="typing"></div>
         </section>
         
-        <!-- STATS -->
         <div class="stats">
             <div class="stat-card">
                 <div class="stat-number" data-target="6">0</div>
@@ -563,34 +416,19 @@
             </div>
         </div>
         
-        <!-- COUNTDOWN -->
         <section class="countdown-section" id="countdown">
             <h2 class="countdown-title">🔥 Neon City 1 PC — Скоро релиз 🔥</h2>
             <p class="countdown-subtitle">Обратный отсчёт до 10 декабря 2026 (по МСК)</p>
             <div class="countdown">
-                <div class="time-block">
-                    <div class="time-value" id="days">00</div>
-                    <div class="time-label">Дней</div>
-                </div>
-                <div class="time-block">
-                    <div class="time-value" id="hours">00</div>
-                    <div class="time-label">Часов</div>
-                </div>
-                <div class="time-block">
-                    <div class="time-value" id="minutes">00</div>
-                    <div class="time-label">Минут</div>
-                </div>
-                <div class="time-block">
-                    <div class="time-value" id="seconds">00</div>
-                    <div class="time-label">Секунд</div>
-                </div>
+                <div class="time-block"><div class="time-value" id="days">00</div><div class="time-label">Дней</div></div>
+                <div class="time-block"><div class="time-value" id="hours">00</div><div class="time-label">Часов</div></div>
+                <div class="time-block"><div class="time-value" id="minutes">00</div><div class="time-label">Минут</div></div>
+                <div class="time-block"><div class="time-value" id="seconds">00</div><div class="time-label">Секунд</div></div>
             </div>
         </section>
         
-        <!-- PRODUCTS -->
         <h2 class="section-title" id="products">Наши <span>продукты</span></h2>
         <div class="products">
-            <!-- Neon City 1 -->
             <div class="product-card">
                 <div class="product-icon">🌆</div>
                 <span class="product-tag tag-soon">Скоро</span>
@@ -603,8 +441,6 @@
                     <span class="platform-badge">🐧 Linux</span>
                 </div>
             </div>
-            
-            <!-- PyOS -->
             <div class="product-card">
                 <div class="product-icon">💻</div>
                 <span class="product-tag tag-released">Релиз</span>
@@ -615,8 +451,6 @@
                     <span class="platform-badge">🪟 Windows</span>
                 </div>
             </div>
-            
-            <!-- Pixel Box -->
             <div class="product-card">
                 <div class="product-icon">🎨</div>
                 <span class="product-tag tag-released">Релиз</span>
@@ -626,8 +460,6 @@
                     <span class="platform-badge">📱 Android</span>
                 </div>
             </div>
-            
-            <!-- Future Drive -->
             <div class="product-card">
                 <div class="product-icon">🚗</div>
                 <span class="product-tag tag-beta">Beta</span>
@@ -638,8 +470,6 @@
                     <span class="platform-badge">🪟 Windows</span>
                 </div>
             </div>
-            
-            <!-- Cube Warfare -->
             <div class="product-card">
                 <div class="product-icon">🎯</div>
                 <span class="product-tag tag-beta">Beta</span>
@@ -649,8 +479,6 @@
                     <span class="platform-badge">📱 Android</span>
                 </div>
             </div>
-            
-            <!-- Optical Browser -->
             <div class="product-card">
                 <div class="product-icon">🌐</div>
                 <span class="product-tag tag-beta">Beta</span>
@@ -663,117 +491,222 @@
             </div>
         </div>
         
-        <!-- SOCIAL -->
+        <!-- НОВАЯ СЕКЦИЯ: ОТСЫЛКИ -->
+        <section class="references" id="references">
+            <h2 class="section-title">Вдохновлены <span>лучшими</span></h2>
+            <p style="text-align: center; color: #888; margin-bottom: 20px;">Кликни на карточку — узнаешь цитату или факт</p>
+            <div class="ref-grid">
+                <div class="ref-item" data-quote="The right man in the wrong place can make all the difference in the world." data-author="G-Man, Half-Life (Valve)">
+                    <div class="ref-icon">🔬</div>
+                    <div class="ref-name">Valve</div>
+                    <div class="ref-quote">Half-Life, Portal, CS</div>
+                </div>
+                <div class="ref-item" data-quote="I'm gonna make him an offer he can't refuse." data-author="Крёстный отец (Rockstar inspiration)">
+                    <div class="ref-icon">🎭</div>
+                    <div class="ref-name">Rockstar</div>
+                    <div class="ref-quote">GTA, RDR</div>
+                </div>
+                <div class="ref-item" data-quote="It's dangerous to go alone! Take this." data-author="Старик, The Legend of Zelda (Nintendo)">
+                    <div class="ref-icon">🗡️</div>
+                    <div class="ref-name">Nintendo</div>
+                    <div class="ref-quote">Zelda, Mario</div>
+                </div>
+                <div class="ref-item" data-quote="But nobody came." data-author="Undertale (Toby Fox)">
+                    <div class="ref-icon">💛</div>
+                    <div class="ref-name">Toby Fox</div>
+                    <div class="ref-quote">Undertale, Deltarune</div>
+                </div>
+                <div class="ref-item" data-quote="When we are rich, we will buy more horses." data-author="Minecraft (Mojang)">
+                    <div class="ref-icon">⛏️</div>
+                    <div class="ref-name">Mojang</div>
+                    <div class="ref-quote">Minecraft</div>
+                </div>
+                <div class="ref-item" data-quote="Emergency meeting!" data-author="Among Us (Innersloth)">
+                    <div class="ref-icon">🚀</div>
+                    <div class="ref-name">Innersloth</div>
+                    <div class="ref-quote">Among Us</div>
+                </div>
+                <div class="ref-item" data-quote="Wake up, samurai. We have a city to burn." data-author="V, Cyberpunk 2077 (CDPR)">
+                    <div class="ref-icon">🌃</div>
+                    <div class="ref-name">CD Projekt Red</div>
+                    <div class="ref-quote">Cyberpunk, Witcher</div>
+                </div>
+                <div class="ref-item" data-quote="It's over 9000!" data-author="Dragon Ball Z (Bandai Namco)">
+                    <div class="ref-icon">⚡</div>
+                    <div class="ref-name">Bandai Namco</div>
+                    <div class="ref-quote">Dragon Ball, Pac-Man</div>
+                </div>
+                <div class="ref-item" data-quote="Press F to pay respects." data-author="Call of Duty (Activision)">
+                    <div class="ref-icon">🎖️</div>
+                    <div class="ref-name">Activision</div>
+                    <div class="ref-quote">CoD, Crash</div>
+                </div>
+                <div class="ref-item" data-quote="The cake is a lie." data-author="Portal (Valve)">
+                    <div class="ref-icon">🎂</div>
+                    <div class="ref-name">GLaDOS</div>
+                    <div class="ref-quote">Portal 1 & 2</div>
+                </div>
+                <div class="ref-item" data-quote="Fusion, ha!" data-author="Epic Games">
+                    <div class="ref-icon">🏗️</div>
+                    <div class="ref-name">Epic Games</div>
+                    <div class="ref-quote">Fortnite, Unreal</div>
+                </div>
+                <div class="ref-item" data-quote="Hello there!" data-author="Roblox">
+                    <div class="ref-icon">🟥</div>
+                    <div class="ref-name">Roblox</div>
+                    <div class="ref-quote">Roblox Studio</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- НОВАЯ СЕКЦИЯ: ТЕРМИНАЛ -->
+        <section class="terminal-section" id="terminal">
+            <div class="terminal-header">
+                <div class="terminal-title">🖥️ PyOS Terminal v1.0</div>
+                <div class="terminal-dots">
+                    <span class="dot-red"></span>
+                    <span class="dot-yellow"></span>
+                    <span class="dot-green"></span>
+                </div>
+            </div>
+            <div class="terminal-output" id="terminalOutput">PyOS Terminal [Version 1.0.2026]
+(c) 2026 PyOS Team. Все права защищены.
+
+Введите 'help' для списка команд.
+Найдите все пасхалки на сайте! 🥚
+
+</div>
+            <div class="terminal-input-line">
+                <span class="terminal-prompt">C:\PyOS&gt;</span>
+                <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" spellcheck="false">
+            </div>
+        </section>
+        
+        <!-- НОВАЯ СЕКЦИЯ: МИНИ-ИГРА -->
+        <section class="minigame-section" id="minigame">
+            <h2 class="section-title">Поймай <span>баг</span> 🐛</h2>
+            <p style="color: #888; margin-bottom: 20px;">Кликай по жукам, пока они не убежали! У тебя 30 секунд.</p>
+            <div class="game-stats">
+                <div class="game-stat">Счёт: <span id="bugScore">0</span></div>
+                <div class="game-stat">Время: <span id="bugTime">30</span>с</div>
+                <div class="game-stat">Рекорд: <span id="bugRecord">0</span></div>
+            </div>
+            <div id="bugGame"></div>
+            <button onclick="startBugGame()" style="padding: 12px 30px; background: linear-gradient(135deg, #00ffff, #ff1493); border: none; border-radius: 8px; color: #fff; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 15px;">▶️ Начать игру</button>
+        </section>
+        
+        <!-- НОВАЯ СЕКЦИЯ: АЧИВКИ -->
+        <section class="achievements-section" id="achievements">
+            <h2 class="section-title">Ачивки <span>сайта</span> 🏆</h2>
+            <p style="text-align: center; color: #888; margin-bottom: 20px;">Выполняй действия на сайте, чтобы разблокировать достижения! Найдено: <span id="achCount" style="color: #ffd700; font-weight: bold;">0</span> / 7</p>
+            <div class="achievements-grid">
+                <div class="achievement" id="ach-welcome">
+                    <div class="achievement-icon">👋</div>
+                    <div class="achievement-name">Добро пожаловать</div>
+                    <div class="achievement-desc">Открой сайт</div>
+                </div>
+                <div class="achievement" id="ach-scroll">
+                    <div class="achievement-icon">📜</div>
+                    <div class="achievement-name">Исследователь</div>
+                    <div class="achievement-desc">Проскролль до конца</div>
+                </div>
+                <div class="achievement" id="ach-logo">
+                    <div class="achievement-icon">🔍</div>
+                    <div class="achievement-name">Любопытный</div>
+                    <div class="achievement-desc">Кликни на логотип 7 раз</div>
+                </div>
+                <div class="achievement" id="ach-terminal">
+                    <div class="achievement-icon">💻</div>
+                    <div class="achievement-name">Хакер</div>
+                    <div class="achievement-desc">Введи команду в терминале</div>
+                </div>
+                <div class="achievement" id="ach-bug">
+                    <div class="achievement-icon">🐛</div>
+                    <div class="achievement-name">Баг-хантер</div>
+                    <div class="achievement-desc">Поймай 10 багов в мини-игре</div>
+                </div>
+                <div class="achievement" id="ach-konami">
+                    <div class="achievement-icon">🎮</div>
+                    <div class="achievement-name">Олдскульщик</div>
+                    <div class="achievement-desc">Введи Konami Code</div>
+                </div>
+                <div class="achievement" id="ach-quote">
+                    <div class="achievement-icon">💬</div>
+                    <div class="achievement-name">Цитатник</div>
+                    <div class="achievement-desc">Кликни на 3 отсылки</div>
+                </div>
+            </div>
+        </section>
+        
         <section class="social-section" id="social">
             <h2 class="section-title" style="margin-bottom: 10px;">Мы в <span>соцсетях</span></h2>
             <p style="color: #888;">Подписывайся, чтобы не пропустить релизы и обновления</p>
             <div class="social-grid">
-                <a href="https://max.ru/join/ub93ACw87Cugz3tPawCb8ktrSmS_1fjN8Dom6rCG_Sc" target="_blank" class="social-btn btn-max">
-                    <span>📢 Наш Макс канал</span>
-                </a>
-                <a href="https://vk.ru/im/channels/-240260130" target="_blank" class="social-btn btn-vk">
-                    <span>💬 Наш VK</span>
-                </a>
-                <a href="https://www.tiktok.com/@pyos_team_ru?_r=1&_t=ZN-99JHYC7LC6g" target="_blank" class="social-btn btn-tiktok">
-                    <span>🎵 Мы в TikTok</span>
-                </a>
-                <a href="mailto:pyos_official@mail.ru" class="social-btn btn-support">
-                    <span>✉️ Служба поддержки</span>
-                </a>
+                <a href="https://max.ru/join/ub93ACw87Cugz3tPawCb8ktrSmS_1fjN8Dom6rCG_Sc" target="_blank" class="social-btn btn-max"><span>📢 Наш Макс канал</span></a>
+                <a href="https://vk.ru/im/channels/-240260130" target="_blank" class="social-btn btn-vk"><span>💬 Наш VK</span></a>
+                <a href="https://www.tiktok.com/@pyos_team_ru?_r=1&_t=ZN-99JHYC7LC6g" target="_blank" class="social-btn btn-tiktok"><span>🎵 Мы в TikTok</span></a>
+                <a href="mailto:pyos_official@mail.ru" class="social-btn btn-support"><span>✉️ Служба поддержки</span></a>
             </div>
         </section>
         
-        <!-- FOOTER -->
         <footer>
             <div class="team">© 2026 PyOS Team</div>
             <p>Создаём будущее своими руками 🚀</p>
-            <p style="margin-top: 15px; font-size: 0.9rem;">
-                Связь: <a href="mailto:pyos_official@mail.ru">pyos_official@mail.ru</a>
-            </p>
-            <p style="margin-top: 10px; font-size: 0.8rem; color: #444;">
-                💡 P.S. Открой консоль браузера (F12) — там тебя ждёт сюрприз
-            </p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">Связь: <a href="mailto:pyos_official@mail.ru">pyos_official@mail.ru</a></p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #444;">💡 Подсказка: попробуй ввести ↑↑↓↓←→←→BA на клавиатуре...</p>
+            <p style="margin-top: 5px; font-size: 0.75rem; color: #333;">v1.0.0-beta • Build 2026.11.27 • Made with ❤️ and lots of ☕</p>
         </footer>
     </div>
     
     <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+    <div class="achievement-popup" id="achPopup"></div>
+    <div class="quote-popup" id="quotePopup"></div>
+    <div class="konami-overlay" id="konamiOverlay" onclick="this.classList.remove('show')">
+        <div class="konami-text">🎮 KONAMI CODE ACTIVATED! 🎮</div>
+        <div style="color: #fff; margin-top: 20px; font-size: 1.2rem;">Ты настоящий олдскульщик! +100 к уважению</div>
+        <div style="color: #888; margin-top: 10px;">(кликни чтобы закрыть)</div>
+    </div>
     
     <script>
         // ===== ЗВЁЗДНЫЙ ФОН =====
         const canvas = document.getElementById('stars-canvas');
         const ctx = canvas.getContext('2d');
         let stars = [];
-        
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
         function createStars() {
             stars = [];
             const count = Math.floor((canvas.width * canvas.height) / 8000);
             for (let i = 0; i < count; i++) {
-                stars.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    size: Math.random() * 1.5,
-                    speed: Math.random() * 0.3 + 0.1,
-                    opacity: Math.random()
-                });
+                stars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: Math.random()*1.5, speed: Math.random()*0.3+0.1, opacity: Math.random() });
             }
         }
-        
         function animateStars() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             stars.forEach(star => {
-                star.opacity += (Math.random() - 0.5) * 0.05;
+                star.opacity += (Math.random()-0.5)*0.05;
                 star.opacity = Math.max(0.2, Math.min(1, star.opacity));
                 star.y += star.speed;
-                if (star.y > canvas.height) {
-                    star.y = 0;
-                    star.x = Math.random() * canvas.width;
-                }
-                ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
-                ctx.beginPath();
-                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-                ctx.fill();
+                if (star.y > canvas.height) { star.y = 0; star.x = Math.random()*canvas.width; }
+                ctx.fillStyle = `rgba(255,255,255,${star.opacity})`;
+                ctx.beginPath(); ctx.arc(star.x, star.y, star.size, 0, Math.PI*2); ctx.fill();
             });
             requestAnimationFrame(animateStars);
         }
-        
-        resizeCanvas();
-        createStars();
-        animateStars();
+        resizeCanvas(); createStars(); animateStars();
         window.addEventListener('resize', () => { resizeCanvas(); createStars(); });
         
         // ===== ПЕЧАТАЮЩИЙСЯ ТЕКСТ =====
-        const phrases = [
-            "Создаём игры мечты...",
-            "Пишем код с любовью...",
-            "Тестируем на прочность...",
-            "Готовим релизы...",
-            "PyOS Team в деле! 🚀"
-        ];
+        const phrases = ["Создаём игры мечты...", "Пишем код с любовью...", "Тестируем на прочность...", "Готовим релизы...", "PyOS Team в деле! 🚀", "Вдохновляемся Valve, Rockstar и Nintendo..."];
         let phraseIndex = 0, charIndex = 0, isDeleting = false;
         const typingEl = document.getElementById('typing');
-        
         function typeEffect() {
             const current = phrases[phraseIndex];
             if (isDeleting) {
                 typingEl.textContent = current.substring(0, charIndex--);
-                if (charIndex < 0) {
-                    isDeleting = false;
-                    phraseIndex = (phraseIndex + 1) % phrases.length;
-                    setTimeout(typeEffect, 500);
-                    return;
-                }
+                if (charIndex < 0) { isDeleting = false; phraseIndex = (phraseIndex+1) % phrases.length; setTimeout(typeEffect, 500); return; }
             } else {
                 typingEl.textContent = current.substring(0, charIndex++);
-                if (charIndex > current.length) {
-                    isDeleting = true;
-                    setTimeout(typeEffect, 2000);
-                    return;
-                }
+                if (charIndex > current.length) { isDeleting = true; setTimeout(typeEffect, 2000); return; }
             }
             setTimeout(typeEffect, isDeleting ? 30 : 80);
         }
@@ -781,72 +714,321 @@
         
         // ===== ОБРАТНЫЙ ОТСЧЁТ (МСК = UTC+3) =====
         const releaseDate = new Date('2026-12-09T21:00:00Z').getTime();
-        
         function updateCountdown() {
             const now = new Date().getTime();
             const distance = releaseDate - now;
             const cd = document.getElementById('countdown');
-            
-            if (distance < 0) {
-                cd.innerHTML = '<h2 style="color: #00ffff; font-size: 2.5rem;">🎉 NEON CITY 1 PC ВЫШЕЛ! 🎉</h2>';
-                return;
-            }
-            
-            document.getElementById('days').textContent = String(Math.floor(distance / 86400000)).padStart(2, '0');
-            document.getElementById('hours').textContent = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
-            document.getElementById('minutes').textContent = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
-            document.getElementById('seconds').textContent = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
+            if (distance < 0) { cd.innerHTML = '<h2 style="color: #00ffff; font-size: 2.5rem;">🎉 NEON CITY 1 PC ВЫШЕЛ! 🎉</h2>'; return; }
+            document.getElementById('days').textContent = String(Math.floor(distance/86400000)).padStart(2,'0');
+            document.getElementById('hours').textContent = String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');
+            document.getElementById('minutes').textContent = String(Math.floor((distance%3600000)/60000)).padStart(2,'0');
+            document.getElementById('seconds').textContent = String(Math.floor((distance%60000)/1000)).padStart(2,'0');
         }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+        updateCountdown(); setInterval(updateCountdown, 1000);
         
-        // ===== АНИМАЦИЯ ПОЯВЛЕНИЯ КАРТОЧЕК =====
+        // ===== АНИМАЦИЯ КАРТОЧЕК =====
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry, i) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => entry.target.classList.add('visible'), i * 100);
-                }
+                if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i*100); }
             });
         }, { threshold: 0.1 });
-        
         document.querySelectorAll('.product-card, .stat-card').forEach(el => observer.observe(el));
         
         // ===== АНИМАЦИЯ СЧЁТЧИКОВ =====
         const statObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.dataset.target);
-                    let current = 0;
-                    const step = target / 50;
+                    const el = entry.target; const target = parseInt(el.dataset.target);
+                    let current = 0; const step = target/50;
                     const timer = setInterval(() => {
                         current += step;
-                        if (current >= target) {
-                            el.textContent = target.toLocaleString();
-                            clearInterval(timer);
-                        } else {
-                            el.textContent = Math.floor(current).toLocaleString();
-                        }
+                        if (current >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+                        else { el.textContent = Math.floor(current).toLocaleString(); }
                     }, 30);
                     statObserver.unobserve(el);
                 }
             });
         }, { threshold: 0.5 });
-        
         document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
         
-        // ===== КНОПКА "НАВЕРХ" =====
+        // ===== КНОПКА НАВЕРХ =====
         const backToTop = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 300) backToTop.classList.add('show');
             else backToTop.classList.remove('show');
         });
         
+        // ===== АЧИВКИ =====
+        const unlockedAch = new Set();
+        function unlockAch(id, title) {
+            if (unlockedAch.has(id)) return;
+            unlockedAch.add(id);
+            const el = document.getElementById('ach-'+id);
+            if (el) el.classList.add('unlocked');
+            const popup = document.getElementById('achPopup');
+            popup.innerHTML = `🏆 Ачивка разблокирована!<br><b>${title}</b>`;
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 3000);
+            document.getElementById('achCount').textContent = unlockedAch.size;
+            localStorage.setItem('pyos_achievements', JSON.stringify([...unlockedAch]));
+        }
+        // Загрузка сохранённых ачивок
+        try {
+            const saved = JSON.parse(localStorage.getItem('pyos_achievements') || '[]');
+            saved.forEach(id => {
+                unlockedAch.add(id);
+                const el = document.getElementById('ach-'+id);
+                if (el) el.classList.add('unlocked');
+            });
+            document.getElementById('achCount').textContent = unlockedAch.size;
+        } catch(e) {}
+        
+        // Ачивка: Добро пожаловать
+        setTimeout(() => unlockAch('welcome', 'Добро пожаловать'), 1000);
+        
+        // Ачивка: Исследователь (проскроллил до конца)
+        let scrollAchDone = false;
+        window.addEventListener('scroll', () => {
+            if (!scrollAchDone && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+                scrollAchDone = true; unlockAch('scroll', 'Исследователь');
+            }
+        });
+        
+        // Ачивка: Любопытный (7 кликов по логотипу)
+        let logoClicks = 0;
+        document.getElementById('logo').addEventListener('click', () => {
+            logoClicks++;
+            if (logoClicks === 3) showQuote("Секретный факт: PyOS написан на Python, как и подсказывает название! 🐍", "PyOS Team");
+            if (logoClicks === 5) showQuote("Ты нашёл половину пути к секрету! Ещё 2 клика...", "???");
+            if (logoClicks === 7) {
+                unlockAch('logo', 'Любопытный');
+                showQuote("🎉 СЕКРЕТ РАЗБЛОКИРОВАН! Ты настоящий исследователь. Кодовое слово: PYOS2026", "PyOS Team");
+            }
+        });
+        
+        // ===== ЦИТАТЫ ПРИ КЛИКЕ НА ОТСЫЛКИ =====
+        let quoteClicks = 0;
+        document.querySelectorAll('.ref-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const quote = item.dataset.quote;
+                const author = item.dataset.author;
+                showQuote(`"${quote}"`, author);
+                quoteClicks++;
+                if (quoteClicks === 3) unlockAch('quote', 'Цитатник');
+            });
+        });
+        
+        function showQuote(text, author) {
+            const popup = document.getElementById('quotePopup');
+            popup.innerHTML = `${text}<div class="quote-author">— ${author}</div>`;
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 4000);
+        }
+        
+        // ===== ТЕРМИНАЛ =====
+        const termInput = document.getElementById('terminalInput');
+        const termOutput = document.getElementById('terminalOutput');
+        let terminalUsed = false;
+        
+        const commands = {
+            help: () => `Доступные команды:
+  help      - показать список команд
+  about     - о команде PyOS
+  games     - список наших игр
+  matrix    - включить режим Матрицы 🟢
+  retro     - включить ретро-стиль Windows 95
+  hack      - взломать Пентагон (шутка)
+  clear     - очистить терминал
+  quote     - случайная цитата из игры
+  konami    - активировать Konami Code
+  easter    - показать все пасхалки
+  version   - версия сайта
+  exit      - выйти из терминала`,
+            about: () => `PyOS Team — независимая студия разработки.
+Мы создаём игры и софт с душой.
+Вдохновляемся: Valve, Rockstar, Nintendo, Mojang, Toby Fox.
+Email: pyos_official@mail.ru`,
+            games: () => `🎮 Наши продукты:
+  🌆 Neon City 1     — 2D экшен (скоро на PC!)
+  💻 PyOS            — симулятор ОС в стиле Win95
+  🎨 Pixel Box       — 2D песочница
+  🚗 Future Drive    — гонки Frutiger Aero
+  🎯 Cube Warfare    — мобильный шутер
+  🌐 Optical Browser — быстрый браузер`,
+            matrix: () => {
+                document.getElementById('matrix-canvas').style.display = 'block';
+                document.body.classList.add('matrix-mode');
+                startMatrix();
+                return '🟢 Матрица активирована. Введи "exit" чтобы выйти.';
+            },
+            retro: () => {
+                document.body.classList.toggle('retro-mode');
+                return document.body.classList.contains('retro-mode') ? '💾 Ретро-режим Windows 95 активирован!' : '🖥️ Возврат к современному виду';
+            },
+            hack: () => `Инициализация взлома Пентагона...
+████████████████████ 100%
+Шучу! Мы же хорошие ребята 😄
+Но ачивку "Хакер" ты получил!`,
+            clear: () => { termOutput.textContent = ''; return ''; },
+            quote: () => {
+                const quotes = [
+                    ['The cake is a lie.', 'GLaDOS, Portal'],
+                    ['Press F to pay respects.', 'Call of Duty'],
+                    ['It\'s dangerous to go alone! Take this.', 'Zelda'],
+                    ['Wake up, samurai.', 'Cyberpunk 2077'],
+                    ['But nobody came.', 'Undertale'],
+                    ['All your base are belong to us.', 'Zero Wing'],
+                    ['Would you kindly?', 'BioShock'],
+                    ['War... war never changes.', 'Fallout'],
+                    ['Hey! Listen!', 'Navi, Zelda'],
+                    ['Finish Him!', 'Mortal Kombat'],
+                ];
+                const q = quotes[Math.floor(Math.random()*quotes.length)];
+                return `"${q[0]}"\n— ${q[1]}`;
+            },
+            konami: () => { triggerKonami(); return '🎮 Konami Code активирован!'; },
+            easter: () => `🥚 Пасхалки на сайте:
+  1. Кликни на логотип 7 раз
+  2. Введи Konami Code: ↑↑↓↓←→←→BA
+  3. Кликни на 3 карточки отсылок
+  4. Поиграй в "Поймай баг"
+  5. Введи команду в терминале
+  6. Проскролль до конца сайта
+  7. Открой консоль браузера (F12)`,
+            version: () => `PyOS Team Website v1.2.0
+Build: 2026.11.27
+Engine: Pure HTML/CSS/JS
+Inspired by: Steam, GitHub Pages`,
+            exit: () => { document.getElementById('matrix-canvas').style.display='none'; document.body.classList.remove('matrix-mode','retro-mode'); return 'Выход...'; },
+        };
+        
+        termInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const cmd = termInput.value.trim().toLowerCase();
+                termInput.value = '';
+                if (!terminalUsed) { terminalUsed = true; unlockAch('terminal', 'Хакер'); }
+                termOutput.textContent += `C:\\PyOS> ${cmd}\n`;
+                if (commands[cmd]) {
+                    const result = commands[cmd]();
+                    if (result) termOutput.textContent += result + '\n';
+                } else if (cmd) {
+                    termOutput.textContent += `'${cmd}' не является командой. Введите 'help'.\n`;
+                }
+                termOutput.textContent += '\n';
+                termOutput.scrollTop = termOutput.scrollHeight;
+            }
+        });
+        
+        // ===== МИНИ-ИГРА "ПОЙМАЙ БАГ" =====
+        let bugScore = 0, bugTime = 30, bugInterval, bugTimer, bugRecord = parseInt(localStorage.getItem('bugRecord') || '0');
+        document.getElementById('bugRecord').textContent = bugRecord;
+        
+        function startBugGame() {
+            const game = document.getElementById('bugGame');
+            game.innerHTML = ''; bugScore = 0; bugTime = 30;
+            document.getElementById('bugScore').textContent = '0';
+            document.getElementById('bugTime').textContent = '30';
+            clearInterval(bugInterval); clearInterval(bugTimer);
+            
+            bugTimer = setInterval(() => {
+                bugTime--;
+                document.getElementById('bugTime').textContent = bugTime;
+                if (bugTime <= 0) {
+                    clearInterval(bugTimer); clearInterval(bugInterval);
+                    game.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100%;color:#00ffff;font-size:1.5rem;">Игра окончена! Счёт: ' + bugScore + '</div>';
+                    if (bugScore > bugRecord) {
+                        bugRecord = bugScore;
+                        localStorage.setItem('bugRecord', bugRecord);
+                        document.getElementById('bugRecord').textContent = bugRecord;
+                    }
+                    if (bugScore >= 10) unlockAch('bug', 'Баг-хантер');
+                }
+            }, 1000);
+            
+            bugInterval = setInterval(() => {
+                if (bugTime <= 0) return;
+                const bug = document.createElement('div');
+                bug.className = 'bug';
+                bug.textContent = ['🐛','🐜','🪲','🦟','🕷️'][Math.floor(Math.random()*5)];
+                bug.style.left = Math.random()*(game.offsetWidth-40) + 'px';
+                bug.style.top = Math.random()*(game.offsetHeight-40) + 'px';
+                bug.onclick = () => {
+                    bugScore++;
+                    document.getElementById('bugScore').textContent = bugScore;
+                    bug.remove();
+                    if (bugScore >= 10) unlockAch('bug', 'Баг-хантер');
+                };
+                game.appendChild(bug);
+                setTimeout(() => { if (bug.parentNode) bug.remove(); }, 1500);
+            }, 600);
+        }
+        
+        // ===== KONAMI CODE =====
+        const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
+        let konamiIndex = 0;
+        document.addEventListener('keydown', (e) => {
+            if (e.code === konamiCode[konamiIndex]) {
+                konamiIndex++;
+                if (konamiIndex === konamiCode.length) {
+                    triggerKonami();
+                    konamiIndex = 0;
+                }
+            } else { konamiIndex = 0; }
+        });
+        
+        function triggerKonami() {
+            document.getElementById('konamiOverlay').classList.add('show');
+            unlockAch('konami', 'Олдскульщик');
+            // Запускаем конфетти
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const conf = document.createElement('div');
+                    conf.textContent = ['🎉','🎊','✨','⭐','🌟'][Math.floor(Math.random()*5)];
+                    conf.style.cssText = `position:fixed;top:-50px;left:${Math.random()*100}%;font-size:2rem;z-index:10000;pointer-events:none;animation:fall ${2+Math.random()*2}s linear forwards;`;
+                    document.body.appendChild(conf);
+                    setTimeout(() => conf.remove(), 4000);
+                }, i*50);
+            }
+        }
+        
+        // Добавляем анимацию падения для конфетти
+        const style = document.createElement('style');
+        style.textContent = '@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }';
+        document.head.appendChild(style);
+        
+        // ===== МАТРИЦА =====
+        let matrixInterval;
+        function startMatrix() {
+            const mc = document.getElementById('matrix-canvas');
+            const mctx = mc.getContext('2d');
+            mc.width = window.innerWidth; mc.height = window.innerHeight;
+            const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF';
+            const fontSize = 14;
+            const columns = mc.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+            
+            clearInterval(matrixInterval);
+            matrixInterval = setInterval(() => {
+                mctx.fillStyle = 'rgba(0,0,0,0.05)';
+                mctx.fillRect(0, 0, mc.width, mc.height);
+                mctx.fillStyle = '#00ff00';
+                mctx.font = fontSize + 'px monospace';
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random()*chars.length)];
+                    mctx.fillText(text, i*fontSize, drops[i]*fontSize);
+                    if (drops[i]*fontSize > mc.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }, 50);
+        }
+        
         // ===== EASTER EGG В КОНСОЛИ =====
         console.log('%c🎮 PyOS Team', 'font-size: 40px; font-weight: bold; color: #00ffff; text-shadow: 2px 2px #ff1493;');
         console.log('%cПривет, любопытный разработчик! 👋', 'font-size: 16px; color: #ff1493;');
         console.log('%cЕсли хочешь к нам в команду — пиши на pyos_official@mail.ru', 'font-size: 14px; color: #00ff88;');
         console.log('%c📦 Продуктов: 6 | 🐛 Багов: ∞ | ☕ Кофе: много', 'font-size: 12px; color: #888;');
+        console.log('%c🥚 Попробуй Konami Code: ↑↑↓↓←→←→BA', 'font-size: 12px; color: #ffd700;');
+        console.log('%c🎮 Вдохновлено: Valve, Rockstar, Nintendo, Mojang, Toby Fox, CDPR', 'font-size: 12px; color: #00ffff;');
     </script>
 </body>
 </html>
