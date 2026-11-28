@@ -7,208 +7,76 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            background: #0a0a1a;
-            color: #fff;
-            overflow-x: hidden;
-            min-height: 100vh;
-            transition: background 0.5s;
-        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0a0a1a; color: #fff; overflow-x: hidden; min-height: 100vh; }
         body.matrix-mode { background: #000; }
         body.retro-mode { background: #008080; font-family: 'Courier New', monospace; }
         body.retro-mode * { font-family: 'Courier New', monospace !important; }
-        
-        #stars-canvas, #matrix-canvas {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 0; pointer-events: none;
-        }
+        #stars-canvas, #matrix-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
         #matrix-canvas { display: none; }
-        
-        body::before {
-            content: ''; position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(rgba(0,255,255,0.03) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,20,147,0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none; z-index: 0;
-        }
-        
+        body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(rgba(0,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,20,147,0.03) 1px, transparent 1px); background-size: 50px 50px; pointer-events: none; z-index: 0; }
         .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 20px; }
-        
-        header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 0; border-bottom: 1px solid rgba(0,255,255,0.2);
-            margin-bottom: 40px; position: sticky; top: 0;
-            background: rgba(10,10,26,0.95); backdrop-filter: blur(10px); z-index: 100;
-        }
-        .logo {
-            font-size: 2rem; font-weight: 900;
-            background: linear-gradient(90deg, #00ffff, #ff1493);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            letter-spacing: 2px; cursor: pointer; transition: transform 0.3s;
-            user-select: none;
-        }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(0,255,255,0.2); margin-bottom: 40px; position: sticky; top: 0; background: rgba(10,10,26,0.95); backdrop-filter: blur(10px); z-index: 100; }
+        .logo { font-size: 2rem; font-weight: 900; background: linear-gradient(90deg, #00ffff, #ff1493); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 2px; cursor: pointer; transition: transform 0.3s; user-select: none; }
         .logo:hover { transform: scale(1.05); }
         .logo span { font-size: 1rem; color: #888; margin-left: 10px; letter-spacing: 1px; }
         nav { display: flex; gap: 20px; flex-wrap: wrap; }
-        nav a {
-            color: #ccc; text-decoration: none; font-size: 0.95rem;
-            transition: color 0.3s; position: relative;
-        }
-        nav a::after {
-            content: ''; position: absolute; bottom: -5px; left: 0;
-            width: 0; height: 2px; background: #00ffff; transition: width 0.3s;
-        }
+        nav a { color: #ccc; text-decoration: none; font-size: 0.95rem; transition: color 0.3s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #00ffff; transition: width 0.3s; }
         nav a:hover { color: #00ffff; }
         nav a:hover::after { width: 100%; }
-        
-        .hero {
-            text-align: center; padding: 60px 20px;
-            background: linear-gradient(135deg, rgba(0,255,255,0.05), rgba(255,20,147,0.05));
-            border-radius: 20px; border: 1px solid rgba(0,255,255,0.2);
-            margin-bottom: 50px; position: relative; overflow: hidden;
-        }
-        .hero::before {
-            content: ''; position: absolute; top: -50%; left: -50%;
-            width: 200%; height: 200%;
-            background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
-            animation: rotate 20s linear infinite;
-        }
+        .hero { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, rgba(0,255,255,0.05), rgba(255,20,147,0.05)); border-radius: 20px; border: 1px solid rgba(0,255,255,0.2); margin-bottom: 50px; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%); animation: rotate 20s linear infinite; }
         @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .hero h1 {
-            font-size: 3.5rem; font-weight: 900;
-            background: linear-gradient(90deg, #00ffff, #ff1493);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            margin-bottom: 15px; position: relative;
-            animation: glow 3s ease-in-out infinite alternate;
-        }
-        @keyframes glow {
-            from { filter: drop-shadow(0 0 20px rgba(0,255,255,0.5)); }
-            to { filter: drop-shadow(0 0 30px rgba(255,20,147,0.5)); }
-        }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; background: linear-gradient(90deg, #00ffff, #ff1493); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; position: relative; animation: glow 3s ease-in-out infinite alternate; }
+        @keyframes glow { from { filter: drop-shadow(0 0 20px rgba(0,255,255,0.5)); } to { filter: drop-shadow(0 0 30px rgba(255,20,147,0.5)); } }
         .hero p { font-size: 1.3rem; color: #aaa; margin-bottom: 30px; position: relative; }
-        .typing-text {
-            font-size: 1rem; color: #00ffff; font-family: 'Courier New', monospace;
-            position: relative; min-height: 24px;
-        }
+        .typing-text { font-size: 1rem; color: #00ffff; font-family: 'Courier New', monospace; position: relative; min-height: 24px; }
         .typing-text::after { content: '|'; animation: blink 1s infinite; color: #ff1493; }
         @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-        
         .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 40px 0; }
-        .stat-card {
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
-            border-radius: 12px; padding: 25px 15px; text-align: center; transition: all 0.3s;
-        }
+        .stat-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2); border-radius: 12px; padding: 25px 15px; text-align: center; transition: all 0.3s; }
         .stat-card:hover { transform: translateY(-5px); border-color: #ff1493; box-shadow: 0 10px 30px rgba(255,20,147,0.3); }
-        .stat-number {
-            font-size: 2.5rem; font-weight: 900;
-            background: linear-gradient(90deg, #00ffff, #ff1493);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
+        .stat-number { font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #00ffff, #ff1493); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .stat-label { color: #888; font-size: 0.9rem; margin-top: 5px; text-transform: uppercase; letter-spacing: 1px; }
-        
-        .countdown-section {
-            background: rgba(255,20,147,0.08); border: 2px solid #ff1493;
-            border-radius: 20px; padding: 30px 20px; margin: 40px 0;
-            text-align: center; box-shadow: 0 0 40px rgba(255,20,147,0.2);
-            position: relative; overflow: hidden;
-        }
-        .countdown-section::before {
-            content: ''; position: absolute; top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            animation: shine 3s infinite;
-        }
+        .countdown-section { background: rgba(255,20,147,0.08); border: 2px solid #ff1493; border-radius: 20px; padding: 30px 20px; margin: 40px 0; text-align: center; box-shadow: 0 0 40px rgba(255,20,147,0.2); position: relative; overflow: hidden; }
+        .countdown-section::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); animation: shine 3s infinite; }
         @keyframes shine { to { left: 100%; } }
         .countdown-title { font-size: 1.5rem; color: #ff1493; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px; position: relative; }
         .countdown-subtitle { color: #888; margin-bottom: 25px; font-size: 1rem; position: relative; }
         .countdown { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; position: relative; }
-        .time-block {
-            background: rgba(0,0,0,0.6); border: 2px solid #00ffff;
-            border-radius: 12px; padding: 15px 20px; min-width: 90px;
-            box-shadow: 0 0 20px rgba(0,255,255,0.3); transition: transform 0.3s;
-        }
+        .time-block { background: rgba(0,0,0,0.6); border: 2px solid #00ffff; border-radius: 12px; padding: 15px 20px; min-width: 90px; box-shadow: 0 0 20px rgba(0,255,255,0.3); transition: transform 0.3s; }
         .time-block:hover { transform: scale(1.1); }
         .time-value { font-size: 2.5rem; font-weight: 900; color: #00ffff; font-family: 'Courier New', monospace; }
         .time-label { font-size: 0.8rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
-        
-        .section-title {
-            font-size: 2.2rem; font-weight: 900; color: #00ffff;
-            margin-bottom: 30px; text-align: center;
-            text-transform: uppercase; letter-spacing: 3px;
-        }
+        .section-title { font-size: 2.2rem; font-weight: 900; color: #00ffff; margin-bottom: 30px; text-align: center; text-transform: uppercase; letter-spacing: 3px; }
         .section-title span { color: #ff1493; }
-        
         .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-bottom: 60px; }
-        .product-card {
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
-            border-radius: 16px; padding: 30px 25px; transition: all 0.4s;
-            position: relative; overflow: hidden; opacity: 0; transform: translateY(30px);
-        }
+        .product-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2); border-radius: 16px; padding: 30px 25px; transition: all 0.4s; position: relative; overflow: hidden; opacity: 0; transform: translateY(30px); }
         .product-card.visible { opacity: 1; transform: translateY(0); }
-        .product-card::before {
-            content: ''; position: absolute; top: 0; left: 0;
-            width: 100%; height: 3px;
-            background: linear-gradient(90deg, #00ffff, #ff1493);
-            transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
-        }
+        .product-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, #00ffff, #ff1493); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
         .product-card:hover { transform: translateY(-8px); border-color: #ff1493; box-shadow: 0 15px 40px rgba(255,20,147,0.3); }
         .product-card:hover::before { transform: scaleX(1); }
         .product-icon { font-size: 3rem; margin-bottom: 15px; display: inline-block; transition: transform 0.3s; }
         .product-card:hover .product-icon { transform: scale(1.2) rotate(10deg); }
         .product-card h3 { color: #00ffff; font-size: 1.5rem; margin-bottom: 10px; }
-        .product-tag {
-            display: inline-block; padding: 4px 12px; border-radius: 20px;
-            font-size: 0.75rem; font-weight: bold; text-transform: uppercase;
-            letter-spacing: 1px; margin-bottom: 12px;
-        }
+        .product-tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
         .tag-released { background: rgba(0,200,0,0.2); color: #00ff88; border: 1px solid #00ff88; }
         .tag-soon { background: rgba(255,200,0,0.2); color: #ffc800; border: 1px solid #ffc800; }
         .tag-beta { background: rgba(0,150,255,0.2); color: #0096ff; border: 1px solid #0096ff; }
         .product-card p { color: #bbb; line-height: 1.6; font-size: 0.95rem; }
         .product-platforms { margin-top: 15px; display: flex; gap: 8px; flex-wrap: wrap; }
-        .platform-badge {
-            padding: 3px 10px; background: rgba(255,255,255,0.05);
-            border-radius: 6px; font-size: 0.75rem; color: #888; transition: all 0.3s;
-        }
+        .platform-badge { padding: 3px 10px; background: rgba(255,255,255,0.05); border-radius: 6px; font-size: 0.75rem; color: #888; transition: all 0.3s; }
         .product-card:hover .platform-badge { background: rgba(0,255,255,0.1); color: #00ffff; }
-        
-        /* КНОПКА ИГРАТЬ */
-        .play-btn {
-            display: inline-block; margin-top: 15px;
-            padding: 10px 25px;
-            background: linear-gradient(135deg, #00ffff, #ff1493);
-            color: #fff; border: none; border-radius: 8px;
-            font-weight: bold; font-size: 1rem; cursor: pointer;
-            transition: all 0.3s; text-decoration: none;
-        }
-        .play-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 20px rgba(0,255,255,0.5);
-        }
-        
-        .references {
-            background: rgba(0,0,0,0.3); border: 1px solid rgba(255,20,147,0.3);
-            border-radius: 20px; padding: 40px 20px; margin-bottom: 50px;
-        }
+        .play-btn { display: inline-block; margin-top: 15px; padding: 10px 25px; background: linear-gradient(135deg, #00ffff, #ff1493); color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+        .play-btn:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(0,255,255,0.5); }
+        .references { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,20,147,0.3); border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; }
         .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-top: 25px; }
-        .ref-item {
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 12px; padding: 20px 10px; text-align: center;
-            transition: all 0.3s; cursor: pointer;
-        }
+        .ref-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px 10px; text-align: center; transition: all 0.3s; cursor: pointer; }
         .ref-item:hover { transform: translateY(-5px) scale(1.05); border-color: #00ffff; box-shadow: 0 10px 25px rgba(0,255,255,0.2); }
         .ref-icon { font-size: 2.5rem; margin-bottom: 8px; }
         .ref-name { font-size: 0.85rem; color: #ccc; font-weight: bold; }
         .ref-quote { font-size: 0.7rem; color: #888; margin-top: 5px; font-style: italic; }
-        
-        .terminal-section {
-            background: #000; border: 2px solid #00ff00;
-            border-radius: 12px; padding: 20px; margin-bottom: 50px;
-            font-family: 'Courier New', monospace;
-        }
+        .terminal-section { background: #000; border: 2px solid #00ff00; border-radius: 12px; padding: 20px; margin-bottom: 50px; font-family: 'Courier New', monospace; }
         .terminal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #00ff00; }
         .terminal-title { color: #00ff00; font-weight: bold; }
         .terminal-dots { display: flex; gap: 6px; }
@@ -218,7 +86,6 @@
         .terminal-input-line { display: flex; align-items: center; margin-top: 10px; border-top: 1px solid #003300; padding-top: 10px; }
         .terminal-prompt { color: #00ff00; margin-right: 8px; }
         .terminal-input { flex: 1; background: transparent; border: none; color: #00ff00; font-family: 'Courier New', monospace; font-size: 0.9rem; outline: none; }
-        
         .minigame-section { background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2); border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; text-align: center; }
         #bugGame { width: 100%; max-width: 600px; height: 400px; background: rgba(0,0,0,0.5); border: 2px solid #00ffff; border-radius: 12px; margin: 20px auto; position: relative; cursor: crosshair; overflow: hidden; }
         .bug { position: absolute; font-size: 2rem; cursor: pointer; transition: transform 0.1s; user-select: none; }
@@ -226,7 +93,6 @@
         .game-stats { display: flex; justify-content: center; gap: 30px; margin: 15px 0; }
         .game-stat { font-size: 1.2rem; color: #00ffff; }
         .game-stat span { color: #ff1493; font-weight: bold; }
-        
         .achievements-section { background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.3); border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; }
         .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 25px; }
         .achievement { background: rgba(0,0,0,0.3); border: 2px solid #555; border-radius: 12px; padding: 15px; text-align: center; transition: all 0.3s; opacity: 0.4; }
@@ -234,7 +100,6 @@
         .achievement-icon { font-size: 2rem; margin-bottom: 8px; }
         .achievement-name { font-size: 0.9rem; color: #fff; font-weight: bold; }
         .achievement-desc { font-size: 0.75rem; color: #888; margin-top: 5px; }
-        
         .social-section { background: rgba(0,255,255,0.03); border: 1px solid rgba(0,255,255,0.2); border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; text-align: center; }
         .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 25px; }
         .social-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 25px; border-radius: 12px; text-decoration: none; color: #fff; font-weight: bold; font-size: 1rem; transition: all 0.3s; border: 2px solid transparent; position: relative; overflow: hidden; }
@@ -250,73 +115,32 @@
         .btn-tiktok:hover { border-color: #25f4ee; }
         .btn-support { background: linear-gradient(135deg, #ff1493, #c71585); }
         .btn-support:hover { border-color: #ff1493; }
-        
         footer { text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,20,147,0.3); color: #666; }
         footer .team { font-size: 1.2rem; color: #00ffff; margin-bottom: 10px; font-weight: bold; }
         footer a { color: #ff1493; text-decoration: none; }
         footer a:hover { color: #00ffff; }
-        
         #backToTop { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: linear-gradient(135deg, #00ffff, #ff1493); border: none; border-radius: 50%; color: #fff; font-size: 1.5rem; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 99; box-shadow: 0 5px 20px rgba(0,255,255,0.5); }
         #backToTop.show { opacity: 1; visibility: visible; }
         #backToTop:hover { transform: scale(1.1); }
-        
         .achievement-popup { position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, #ffd700, #ffaa00); color: #000; padding: 15px 25px; border-radius: 12px; font-weight: bold; z-index: 1000; transform: translateX(400px); transition: transform 0.5s; box-shadow: 0 10px 30px rgba(255,215,0,0.5); }
         .achievement-popup.show { transform: translateX(0); }
-        
         .quote-popup { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: rgba(0,0,0,0.9); border: 2px solid #00ffff; padding: 20px 30px; border-radius: 12px; color: #fff; font-style: italic; z-index: 999; opacity: 0; transition: all 0.5s; max-width: 500px; text-align: center; }
         .quote-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         .quote-author { color: #ff1493; margin-top: 10px; font-weight: bold; font-style: normal; }
-        
-        /* МОДАЛЬНЫЕ ОКНА ДЛЯ ИГР */
-        .game-modal {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.95); z-index: 10000;
-            display: none; justify-content: center; align-items: center;
-            padding: 20px;
-        }
+        .game-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 10000; display: none; justify-content: center; align-items: center; padding: 20px; }
         .game-modal.show { display: flex; }
-        .modal-content {
-            background: #0a0a1a; border: 2px solid #00ffff;
-            border-radius: 16px; width: 100%; max-width: 1000px;
-            max-height: 90vh; position: relative;
-            box-shadow: 0 0 60px rgba(0,255,255,0.5);
-            overflow: hidden;
-        }
-        .modal-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 20px; background: linear-gradient(90deg, #00ffff, #ff1493);
-            color: #000; font-weight: bold; font-size: 1.2rem;
-        }
-        .close-btn {
-            background: #ff1493; color: #fff; border: none;
-            width: 36px; height: 36px; border-radius: 50%;
-            font-size: 1.5rem; cursor: pointer; transition: transform 0.3s;
-            display: flex; align-items: center; justify-content: center;
-        }
+        .modal-content { background: #0a0a1a; border: 2px solid #00ffff; border-radius: 16px; width: 100%; max-width: 1000px; max-height: 90vh; position: relative; box-shadow: 0 0 60px rgba(0,255,255,0.5); overflow: hidden; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: linear-gradient(90deg, #00ffff, #ff1493); color: #000; font-weight: bold; font-size: 1.2rem; }
+        .close-btn { background: #ff1493; color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; transition: transform 0.3s; display: flex; align-items: center; justify-content: center; }
         .close-btn:hover { transform: rotate(90deg) scale(1.1); }
         .modal-body { padding: 0; height: calc(90vh - 70px); }
         .modal-body iframe { width: 100%; height: 100%; border: none; background: #000; }
-        
-        .konami-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9); z-index: 9999;
-            display: none; justify-content: center; align-items: center;
-            flex-direction: column;
-        }
+        .konami-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; display: none; justify-content: center; align-items: center; flex-direction: column; }
         .konami-overlay.show { display: flex; }
         .konami-text { font-size: 3rem; color: #00ffff; text-align: center; animation: rainbow 2s linear infinite; }
         @keyframes rainbow { 0% { color: #ff0000; } 16% { color: #ff8800; } 33% { color: #ffff00; } 50% { color: #00ff00; } 66% { color: #00ffff; } 83% { color: #0088ff; } 100% { color: #ff00ff; } }
-        
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .logo { font-size: 1.5rem; }
-            nav { display: none; }
-            .time-value { font-size: 2rem; }
-            .time-block { min-width: 70px; padding: 12px; }
-            .section-title { font-size: 1.6rem; }
-            .stat-number { font-size: 2rem; }
-            .modal-content { max-width: 100%; }
-        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } .logo { font-size: 1.5rem; } nav { display: none; } .time-value { font-size: 2rem; } .time-block { min-width: 70px; padding: 12px; } .section-title { font-size: 1.6rem; } .stat-number { font-size: 2rem; } .modal-content { max-width: 100%; } }
     </style>
 </head>
 <body>
@@ -432,8 +256,8 @@
             <p style="text-align: center; color: #888; margin-bottom: 20px;">Кликни на карточку — узнаешь цитату или факт</p>
             <div class="ref-grid">
                 <div class="ref-item" data-quote="The right man in the wrong place can make all the difference in the world." data-author="G-Man, Half-Life (Valve)"><div class="ref-icon">🔬</div><div class="ref-name">Valve</div><div class="ref-quote">Half-Life, Portal, CS</div></div>
-                <div class="ref-item" data-quote="I'm gonna make him an offer he can't refuse." data-author="Крёстный отец (Rockstar inspiration)"><div class="ref-icon">🎭</div><div class="ref-name">Rockstar</div><div class="ref-quote">GTA, RDR</div></div>
-                <div class="ref-item" data-quote="It's dangerous to go alone! Take this." data-author="Старик, The Legend of Zelda (Nintendo)"><div class="ref-icon">🗡️</div><div class="ref-name">Nintendo</div><div class="ref-quote">Zelda, Mario</div></div>
+                <div class="ref-item" data-quote="I'm gonna make him an offer he can't refuse." data-author="Крёстный отец (Rockstar)"><div class="ref-icon">🎭</div><div class="ref-name">Rockstar</div><div class="ref-quote">GTA, RDR</div></div>
+                <div class="ref-item" data-quote="It's dangerous to go alone! Take this." data-author="Старик, Zelda (Nintendo)"><div class="ref-icon">🗡️</div><div class="ref-name">Nintendo</div><div class="ref-quote">Zelda, Mario</div></div>
                 <div class="ref-item" data-quote="But nobody came." data-author="Undertale (Toby Fox)"><div class="ref-icon">💛</div><div class="ref-name">Toby Fox</div><div class="ref-quote">Undertale, Deltarune</div></div>
                 <div class="ref-item" data-quote="When we are rich, we will buy more horses." data-author="Minecraft (Mojang)"><div class="ref-icon">⛏️</div><div class="ref-name">Mojang</div><div class="ref-quote">Minecraft</div></div>
                 <div class="ref-item" data-quote="Emergency meeting!" data-author="Among Us (Innersloth)"><div class="ref-icon">🚀</div><div class="ref-name">Innersloth</div><div class="ref-quote">Among Us</div></div>
@@ -545,655 +369,344 @@
     </div>
     
     <script>
-        // ===== HTML ИГР (встроены в сайт) =====
-        const neonGameHTML = `<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEON CITY — v8</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #0a0a1a; color: #fff; font-family: Arial, sans-serif; overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center; }
-#gameCanvas { background: #1a1a2e; border: 2px solid #ff1493; border-radius: 8px; max-width: 100%; max-height: 100vh; }
-#ui { position: absolute; top: 10px; left: 10px; color: #00ffff; font-size: 14px; text-shadow: 0 0 5px #00ffff; }
-#phoneBtn { position: absolute; bottom: 20px; right: 20px; background: #ff1493; color: #fff; border: none; padding: 15px 25px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 0 20px #ff1493; }
-#phoneBtn:hover { transform: scale(1.1); }
-#phone { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #000; border: 3px solid #ff1493; border-radius: 30px; padding: 20px; width: 300px; display: none; }
-#phone.show { display: block; }
-#phone h2 { color: #00ffff; text-align: center; margin-bottom: 15px; }
-#phone button { display: block; width: 100%; padding: 10px; margin: 5px 0; background: #333; color: #fff; border: 1px solid #ff1493; border-radius: 8px; cursor: pointer; }
-#phone button:hover { background: #ff1493; }
-#closePhone { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #ff1493; font-size: 24px; cursor: pointer; }
-</style>
-</head>
-<body>
-<canvas id="gameCanvas" width="800" height="600"></canvas>
-<div id="ui">
-  <div>❤ HP: <span id="hp">100</span></div>
-  <div>💰 $<span id="money">500</span></div>
-  <div>⭐ Розыск: <span id="wanted">0</span></div>
-</div>
-<button id="phoneBtn">📱 Телефон</button>
-<div id="phone">
-  <button id="closePhone">×</button>
-  <h2>📱 Телефон</h2>
-  <button onclick="alert('📞 Контакты: Мия, Босс, Такси')">📞 Контакты</button>
-  <button onclick="alert('💬 Новых сообщений: 2')">💬 Сообщения</button>
-  <button onclick="alert('🗺️ Ты в центре Neon City')">🗺️ Карта</button>
-  <button onclick="alert('📻 GAME RADIO играет')">📻 Радио</button>
-  <button onclick="alert('⚙️ Настройки')">⚙️ Настройки</button>
-  <button onclick="document.getElementById('phone').classList.remove('show')">Закрыть</button>
-</div>
-<script>
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-let player = { x: 400, y: 300, size: 20, color: '#ff1493', hp: 100, money: 500, wanted: 0 };
-let keys = {};
-document.addEventListener('keydown', e => keys[e.key] = true);
-document.addEventListener('keyup', e => keys[e.key] = false);
+    // ===== HTML ИГР (вынесены в отдельные переменные) =====
+    var neonGameHTML = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>NEON CITY v8</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a1a;color:#fff;font-family:Arial,sans-serif;overflow:hidden;height:100vh;display:flex;justify-content:center;align-items:center}#gameCanvas{background:#1a1a2e;border:2px solid #ff1493;border-radius:8px;max-width:100%;max-height:100vh}#ui{position:absolute;top:10px;left:10px;color:#00ffff;font-size:14px;text-shadow:0 0 5px #00ffff}#phoneBtn{position:absolute;bottom:20px;right:20px;background:#ff1493;color:#fff;border:none;padding:15px 25px;border-radius:25px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 0 20px #ff1493}#phoneBtn:hover{transform:scale(1.1)}#phone{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#000;border:3px solid #ff1493;border-radius:30px;padding:20px;width:300px;display:none}#phone.show{display:block}#phone h2{color:#00ffff;text-align:center;margin-bottom:15px}#phone button{display:block;width:100%;padding:10px;margin:5px 0;background:#333;color:#fff;border:1px solid #ff1493;border-radius:8px;cursor:pointer}#phone button:hover{background:#ff1493}#closePhone{position:absolute;top:10px;right:15px;background:none;border:none;color:#ff1493;font-size:24px;cursor:pointer}</style></head><body><canvas id="gameCanvas" width="800" height="600"></canvas><div id="ui"><div>❤ HP: <span id="hp">100</span></div><div>💰 $<span id="money">500</span></div><div>⭐ Розыск: <span id="wanted">0</span></div></div><button id="phoneBtn">📱 Телефон</button><div id="phone"><button id="closePhone">×</button><h2>📱 Телефон</h2><button onclick="alert(\'📞 Контакты: Мия, Босс, Такси\')">📞 Контакты</button><button onclick="alert(\'💬 Новых сообщений: 2\')">💬 Сообщения</button><button onclick="alert(\'🗺️ Ты в центре Neon City\')">🗺️ Карта</button><button onclick="alert(\'📻 GAME RADIO играет\')">📻 Радио</button><button onclick="alert(\'⚙️ Настройки\')">⚙️ Настройки</button><button onclick="document.getElementById(\'phone\').classList.remove(\'show\')">Закрыть</button></div><script>var canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d"),player={x:400,y:300,size:20,color:"#ff1493",hp:100,money:500,wanted:0},keys={};document.addEventListener("keydown",function(e){keys[e.key]=true});document.addEventListener("keyup",function(e){keys[e.key]=false});function draw(){ctx.fillStyle="#1a1a2e";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#333";ctx.fillRect(0,250,800,100);ctx.fillRect(350,0,100,600);ctx.fillStyle="#8B4513";ctx.fillRect(50,50,150,150);ctx.fillRect(600,400,150,150);ctx.fillStyle="#FFD700";ctx.fillRect(100,150,30,50);ctx.fillRect(650,500,30,50);ctx.fillStyle=player.color;ctx.fillRect(player.x-player.size/2,player.y-player.size/2,player.size,player.size);ctx.fillStyle="#ff0000";ctx.fillRect(200,300,60,30);ctx.fillStyle="#228B22";for(var i=0;i<5;i++){ctx.beginPath();ctx.arc(100+i*150,100,20,0,Math.PI*2);ctx.fill()}}function update(){if(keys["w"]||keys["ArrowUp"])player.y-=3;if(keys["s"]||keys["ArrowDown"])player.y+=3;if(keys["a"]||keys["ArrowLeft"])player.x-=3;if(keys["d"]||keys["ArrowRight"])player.x+=3;player.x=Math.max(10,Math.min(790,player.x));player.y=Math.max(10,Math.min(590,player.y));document.getElementById("hp").textContent=player.hp;document.getElementById("money").textContent=player.money;document.getElementById("wanted").textContent=player.wanted}function loop(){update();draw();requestAnimationFrame(loop)}loop();document.getElementById("phoneBtn").onclick=function(){document.getElementById("phone").classList.add("show")};document.getElementById("closePhone").onclick=function(){document.getElementById("phone").classList.remove("show")};<\/script></body></html>';
 
-function draw() {
-  ctx.fillStyle = '#1a1a2e';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  
-  // Дороги
-  ctx.fillStyle = '#333';
-  ctx.fillRect(0, 250, 800, 100);
-  ctx.fillRect(350, 0, 100, 600);
-  
-  // Здания
-  ctx.fillStyle = '#8B4513';
-  ctx.fillRect(50, 50, 150, 150);
-  ctx.fillRect(600, 400, 150, 150);
-  ctx.fillStyle = '#FFD700';
-  ctx.fillRect(100, 150, 30, 50);
-  ctx.fillRect(650, 500, 30, 50);
-  
-  // Игрок
-  ctx.fillStyle = player.color;
-  ctx.fillRect(player.x - player.size/2, player.y - player.size/2, player.size, player.size);
-  
-  // Машина
-  ctx.fillStyle = '#ff0000';
-  ctx.fillRect(200, 300, 60, 30);
-  
-  // Деревья
-  ctx.fillStyle = '#228B22';
-  for (let i = 0; i < 5; i++) {
-    ctx.beginPath();
-    ctx.arc(100 + i*150, 100, 20, 0, Math.PI*2);
-    ctx.fill();
-  }
-}
+    var cubeGameHTML = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Cube Warfare CS:Mobile</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:Arial,sans-serif;overflow:hidden;height:100vh}#gameCanvas{width:100%;height:100%;display:block;background:linear-gradient(to bottom,#87CEEB 0%,#87CEEB 60%,#8B4513 60%,#654321 100%)}#hud{position:absolute;top:0;left:0;right:0;padding:10px;display:flex;justify-content:space-between;pointer-events:none}.hud-item{background:rgba(0,0,0,0.7);padding:8px 15px;border-radius:8px;font-weight:bold}#hp{color:#ff4444}#kills{color:#00ff00}#deaths{color:#ff8800}#money{color:#ffd700}#menu{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.9);border:2px solid #00ffff;border-radius:16px;padding:30px;text-align:center}#menu h1{color:#00ffff;margin-bottom:20px;font-size:2rem;text-shadow:0 0 10px #00ffff}#menu button{display:block;width:250px;padding:15px;margin:10px auto;background:linear-gradient(135deg,#00ffff,#0088ff);color:#000;border:none;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer}#menu button:hover{transform:scale(1.05);box-shadow:0 0 20px #00ffff}#crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;pointer-events:none}#crosshair::before,#crosshair::after{content:\'\';position:absolute;background:#fff}#crosshair::before{width:2px;height:20px;left:9px}#crosshair::after{width:20px;height:2px;top:9px}#controls{position:absolute;bottom:20px;left:20px;right:20px;display:flex;justify-content:space-between;pointer-events:none}.ctrl-btn{background:rgba(255,255,255,0.2);border:2px solid #fff;border-radius:50%;width:60px;height:60px;color:#fff;font-size:12px;font-weight:bold;pointer-events:auto;display:flex;align-items:center;justify-content:center}#fireBtn{background:rgba(255,0,0,0.5);border-color:#ff0000;width:80px;height:80px;font-size:14px}#deathScreen{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(139,0,0,0.8);display:none;justify-content:center;align-items:center;flex-direction:column}#deathScreen.show{display:flex}#deathScreen h1{color:#ff0000;font-size:3rem;margin-bottom:20px}#respawnTimer{color:#fff;font-size:1.5rem}</style></head><body><canvas id="gameCanvas"></canvas><div id="crosshair"></div><div id="hud"><div class="hud-item" id="hp">❤ 100 HP</div><div class="hud-item" id="kills">💀 0</div><div class="hud-item" id="deaths">☠ 0</div><div class="hud-item" id="money">$0</div></div><div id="menu"><h1>CS: MOBILE</h1><button onclick="startGame()">▶ ИГРАТЬ</button><button onclick="alert(\'🛒 Магазин: нож, пистолет, винтовка\')">🛒 МАГАЗИН</button><button onclick="alert(\'🎒 Инвентарь пуст\')">🎒 ИНВЕНТАРЬ</button><button onclick="alert(\'🗺️ Карты: Dust2, Mirage, Inferno\')">🗺️ ВЫБОР КАРТЫ</button><button onclick="alert(\'📦 Кейсы со скинами скоро!\')">📦 КЕЙСЫ</button></div><div id="controls"><div style="display:flex;gap:10px"><div class="ctrl-btn">JUMP</div><div class="ctrl-btn">AIM</div></div><div style="display:flex;gap:10px"><div class="ctrl-btn">RELOAD</div><div class="ctrl-btn" id="fireBtn">ОГОНЬ</div></div></div><div id="deathScreen"><h1>ВЫ УБИТЫ</h1><div id="respawnTimer">Возрождение: 3.0</div></div><script>var canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d"),gameRunning=false,player={x:400,y:300,hp:100,kills:0,deaths:0,money:0},enemies=[],bullets=[];function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}window.addEventListener("resize",resize);resize();function startGame(){document.getElementById("menu").style.display="none";gameRunning=true;spawnEnemy();loop()}function spawnEnemy(){enemies.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height*0.6,size:30,hp:100,color:"#ff4444"})}function shoot(tx,ty){if(!gameRunning)return;bullets.push({x:player.x,y:player.y,tx:tx,ty:ty,life:10});for(var i=enemies.length-1;i>=0;i--){var e=enemies[i],dist=Math.hypot(e.x-tx,e.y-ty);if(dist<40){e.hp-=50;if(e.hp<=0){enemies.splice(i,1);player.kills++;player.money+=100;updateHUD();spawnEnemy()}}}}canvas.addEventListener("click",function(e){var rect=canvas.getBoundingClientRect();shoot(e.clientX-rect.left,e.clientY-rect.top)});function updateHUD(){document.getElementById("hp").textContent="❤ "+player.hp+" HP";document.getElementById("kills").textContent="💀 "+player.kills;document.getElementById("deaths").textContent="☠ "+player.deaths;document.getElementById("money").textContent="$"+player.money}function draw(){ctx.fillStyle="#87CEEB";ctx.fillRect(0,0,canvas.width,canvas.height*0.6);ctx.fillStyle="#8B4513";ctx.fillRect(0,canvas.height*0.6,canvas.width,canvas.height*0.4);ctx.fillStyle="#00ff00";ctx.fillRect(player.x-15,player.y-15,30,30);for(var i=0;i<enemies.length;i++){var e=enemies[i];ctx.fillStyle=e.color;ctx.fillRect(e.x-e.size/2,e.y-e.size/2,e.size,e.size);ctx.fillStyle="#fff";ctx.font="12px Arial";ctx.fillText(e.hp+" HP",e.x-20,e.y-20)}for(var i=bullets.length-1;i>=0;i--){var b=bullets[i];ctx.fillStyle="#ffff00";ctx.beginPath();ctx.arc(b.x,b.y,3,0,Math.PI*2);ctx.fill();b.life--;if(b.life<=0)bullets.splice(i,1)}}function loop(){if(!gameRunning)return;draw();requestAnimationFrame(loop)}document.getElementById("fireBtn").onclick=function(){shoot(canvas.width/2,canvas.height/2)};<\/script></body></html>';
 
-function update() {
-  if (keys['w'] || keys['ArrowUp']) player.y -= 3;
-  if (keys['s'] || keys['ArrowDown']) player.y += 3;
-  if (keys['a'] || keys['ArrowLeft']) player.x -= 3;
-  if (keys['d'] || keys['ArrowRight']) player.x += 3;
-  
-  player.x = Math.max(10, Math.min(790, player.x));
-  player.y = Math.max(10, Math.min(590, player.y));
-  
-  document.getElementById('hp').textContent = player.hp;
-  document.getElementById('money').textContent = player.money;
-  document.getElementById('wanted').textContent = player.wanted;
-}
-
-function loop() {
-  update();
-  draw();
-  requestAnimationFrame(loop);
-}
-loop();
-
-document.getElementById('phoneBtn').onclick = () => document.getElementById('phone').classList.add('show');
-document.getElementById('closePhone').onclick = () => document.getElementById('phone').classList.remove('show');
-</script>
-</body>
-</html>`;
-
-const cubeGameHTML = `<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cube Warfare — CS: Mobile</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #000; color: #fff; font-family: Arial, sans-serif; overflow: hidden; height: 100vh; }
-#gameCanvas { width: 100%; height: 100%; display: block; background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 60%, #8B4513 60%, #654321 100%); }
-#hud { position: absolute; top: 0; left: 0; right: 0; padding: 10px; display: flex; justify-content: space-between; pointer-events: none; }
-.hud-item { background: rgba(0,0,0,0.7); padding: 8px 15px; border-radius: 8px; font-weight: bold; }
-#hp { color: #ff4444; }
-#kills { color: #00ff00; }
-#deaths { color: #ff8800; }
-#money { color: #ffd700; }
-#menu { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.9); border: 2px solid #00ffff; border-radius: 16px; padding: 30px; text-align: center; }
-#menu h1 { color: #00ffff; margin-bottom: 20px; font-size: 2rem; text-shadow: 0 0 10px #00ffff; }
-#menu button { display: block; width: 250px; padding: 15px; margin: 10px auto; background: linear-gradient(135deg, #00ffff, #0088ff); color: #000; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
-#menu button:hover { transform: scale(1.05); box-shadow: 0 0 20px #00ffff; }
-#crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; pointer-events: none; }
-#crosshair::before, #crosshair::after { content: ''; position: absolute; background: #fff; }
-#crosshair::before { width: 2px; height: 20px; left: 9px; }
-#crosshair::after { width: 20px; height: 2px; top: 9px; }
-#controls { position: absolute; bottom: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; pointer-events: none; }
-.ctrl-btn { background: rgba(255,255,255,0.2); border: 2px solid #fff; border-radius: 50%; width: 60px; height: 60px; color: #fff; font-size: 12px; font-weight: bold; pointer-events: auto; display: flex; align-items: center; justify-content: center; }
-#fireBtn { background: rgba(255,0,0,0.5); border-color: #ff0000; width: 80px; height: 80px; font-size: 14px; }
-#deathScreen { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(139,0,0,0.8); display: none; justify-content: center; align-items: center; flex-direction: column; }
-#deathScreen.show { display: flex; }
-#deathScreen h1 { color: #ff0000; font-size: 3rem; margin-bottom: 20px; }
-#respawnTimer { color: #fff; font-size: 1.5rem; }
-</style>
-</head>
-<body>
-<canvas id="gameCanvas"></canvas>
-<div id="crosshair"></div>
-<div id="hud">
-  <div class="hud-item" id="hp">❤ 100 HP</div>
-  <div class="hud-item" id="kills">💀 0</div>
-  <div class="hud-item" id="deaths">☠ 0</div>
-  <div class="hud-item" id="money">$0</div>
-</div>
-<div id="menu">
-  <h1>CS: MOBILE</h1>
-  <button onclick="startGame()">▶ ИГРАТЬ</button>
-  <button onclick="alert('🛒 Магазин: нож, пистолет, винтовка')">🛒 МАГАЗИН</button>
-  <button onclick="alert('🎒 Инвентарь пуст')">🎒 ИНВЕНТАРЬ</button>
-  <button onclick="alert('🗺️ Карты: Dust2, Mirage, Inferno')">🗺️ ВЫБОР КАРТЫ</button>
-  <button onclick="alert('📦 Кейсы со скинами скоро!')">📦 КЕЙСЫ</button>
-</div>
-<div id="controls">
-  <div style="display: flex; gap: 10px;">
-    <div class="ctrl-btn">JUMP</div>
-    <div class="ctrl-btn">AIM</div>
-  </div>
-  <div style="display: flex; gap: 10px;">
-    <div class="ctrl-btn">RELOAD</div>
-    <div class="ctrl-btn" id="fireBtn">ОГОНЬ</div>
-  </div>
-</div>
-<div id="deathScreen">
-  <h1>ВЫ УБИТЫ</h1>
-  <div id="respawnTimer">Возрождение: 3.0</div>
-</div>
-<script>
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-let gameRunning = false;
-let player = { x: 400, y: 300, hp: 100, kills: 0, deaths: 0, money: 0 };
-let enemies = [];
-let bullets = [];
-
-function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resize);
-resize();
-
-function startGame() {
-  document.getElementById('menu').style.display = 'none';
-  gameRunning = true;
-  spawnEnemy();
-  loop();
-}
-
-function spawnEnemy() {
-  enemies.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height * 0.6,
-    size: 30,
-    hp: 100,
-    color: '#ff4444'
-  });
-}
-
-function shoot(tx, ty) {
-  if (!gameRunning) return;
-  bullets.push({ x: player.x, y: player.y, tx: tx, ty: ty, life: 10 });
-  
-  enemies.forEach((e, i) => {
-    const dist = Math.hypot(e.x - tx, e.y - ty);
-    if (dist < 40) {
-      e.hp -= 50;
-      if (e.hp <= 0) {
-        enemies.splice(i, 1);
-        player.kills++;
-        player.money += 100;
-        updateHUD();
-        spawnEnemy();
-      }
+    // ===== ФУНКЦИИ МОДАЛЬНЫХ ОКОН =====
+    function openGame(game) {
+        var modalId = game + 'Modal';
+        var iframeId = game + 'Frame';
+        var modal = document.getElementById(modalId);
+        var iframe = document.getElementById(iframeId);
+        var html = game === 'neon' ? neonGameHTML : cubeGameHTML;
+        var blob = new Blob([html], {type: 'text/html'});
+        iframe.src = URL.createObjectURL(blob);
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
     }
-  });
-}
-
-canvas.addEventListener('click', e => {
-  const rect = canvas.getBoundingClientRect();
-  shoot(e.clientX - rect.left, e.clientY - rect.top);
-});
-
-function updateHUD() {
-  document.getElementById('hp').textContent = '❤ ' + player.hp + ' HP';
-  document.getElementById('kills').textContent = '💀 ' + player.kills;
-  document.getElementById('deaths').textContent = '☠ ' + player.deaths;
-  document.getElementById('money').textContent = '$' + player.money;
-}
-
-function draw() {
-  ctx.fillStyle = '#87CEEB';
-  ctx.fillRect(0, 0, canvas.width, canvas.height * 0.6);
-  ctx.fillStyle = '#8B4513';
-  ctx.fillRect(0, canvas.height * 0.6, canvas.width, canvas.height * 0.4);
-  
-  // Игрок
-  ctx.fillStyle = '#00ff00';
-  ctx.fillRect(player.x - 15, player.y - 15, 30, 30);
-  
-  // Враги
-  enemies.forEach(e => {
-    ctx.fillStyle = e.color;
-    ctx.fillRect(e.x - e.size/2, e.y - e.size/2, e.size, e.size);
-    ctx.fillStyle = '#fff';
-    ctx.font = '12px Arial';
-    ctx.fillText(e.hp + ' HP', e.x - 20, e.y - 20);
-  });
-  
-  // Пули
-  bullets.forEach((b, i) => {
-    ctx.fillStyle = '#ffff00';
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, 3, 0, Math.PI*2);
-    ctx.fill();
-    b.life--;
-    if (b.life <= 0) bullets.splice(i, 1);
-  });
-}
-
-function loop() {
-  if (!gameRunning) return;
-  draw();
-  requestAnimationFrame(loop);
-}
-
-document.getElementById('fireBtn').onclick = () => {
-  shoot(canvas.width/2, canvas.height/2);
-};
-</script>
-</body>
-</html>`;
-
-        // ===== ФУНКЦИИ МОДАЛЬНЫХ ОКОН =====
-        function openGame(game) {
-            const modalId = game + 'Modal';
-            const iframeId = game + 'Frame';
-            const modal = document.getElementById(modalId);
-            const iframe = document.getElementById(iframeId);
-            const html = game === 'neon' ? neonGameHTML : cubeGameHTML;
-            const blob = new Blob([html], {type: 'text/html'});
-            iframe.src = URL.createObjectURL(blob);
-            modal.classList.add('show');
-            document.body.style.overflow = 'hidden';
-        }
-        
-        function closeGame(modalId) {
-            const modal = document.getElementById(modalId);
-            const iframe = modal.querySelector('iframe');
-            iframe.src = 'about:blank';
-            modal.classList.remove('show');
-            document.body.style.overflow = 'auto';
-        }
-        
-        // Закрытие по клику вне модалки
-        document.querySelectorAll('.game-modal').forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeGame(modal.id);
-            });
+    
+    function closeGame(modalId) {
+        var modal = document.getElementById(modalId);
+        var iframe = modal.querySelector('iframe');
+        iframe.src = 'about:blank';
+        modal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+    
+    document.querySelectorAll('.game-modal').forEach(function(modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeGame(modal.id);
         });
-        
-        // Закрытие по ESC
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.game-modal.show').forEach(m => closeGame(m.id));
+    });
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.game-modal.show').forEach(function(m) { closeGame(m.id); });
+        }
+    });
+    
+    // ===== ЗВЁЗДНЫЙ ФОН =====
+    var canvas = document.getElementById('stars-canvas');
+    var ctx = canvas.getContext('2d');
+    var stars = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function createStars() {
+        stars = [];
+        var count = Math.floor((canvas.width * canvas.height) / 8000);
+        for (var i = 0; i < count; i++) {
+            stars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: Math.random()*1.5, speed: Math.random()*0.3+0.1, opacity: Math.random() });
+        }
+    }
+    function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(function(star) {
+            star.opacity += (Math.random()-0.5)*0.05;
+            star.opacity = Math.max(0.2, Math.min(1, star.opacity));
+            star.y += star.speed;
+            if (star.y > canvas.height) { star.y = 0; star.x = Math.random()*canvas.width; }
+            ctx.fillStyle = 'rgba(255,255,255,' + star.opacity + ')';
+            ctx.beginPath(); ctx.arc(star.x, star.y, star.size, 0, Math.PI*2); ctx.fill();
+        });
+        requestAnimationFrame(animateStars);
+    }
+    resizeCanvas(); createStars(); animateStars();
+    window.addEventListener('resize', function() { resizeCanvas(); createStars(); });
+    
+    // ===== ПЕЧАТАЮЩИЙСЯ ТЕКСТ =====
+    var phrases = ["Создаём игры мечты...", "Пишем код с любовью...", "Тестируем на прочность...", "Готовим релизы...", "PyOS Team в деле! 🚀", "Вдохновляемся Valve, Rockstar и Nintendo...", "🎮 Neon City и Cube Warfare playable прямо на сайте!"];
+    var phraseIndex = 0, charIndex = 0, isDeleting = false;
+    var typingEl = document.getElementById('typing');
+    function typeEffect() {
+        var current = phrases[phraseIndex];
+        if (isDeleting) {
+            typingEl.textContent = current.substring(0, charIndex--);
+            if (charIndex < 0) { isDeleting = false; phraseIndex = (phraseIndex+1) % phrases.length; setTimeout(typeEffect, 500); return; }
+        } else {
+            typingEl.textContent = current.substring(0, charIndex++);
+            if (charIndex > current.length) { isDeleting = true; setTimeout(typeEffect, 2000); return; }
+        }
+        setTimeout(typeEffect, isDeleting ? 30 : 80);
+    }
+    typeEffect();
+    
+    // ===== ОБРАТНЫЙ ОТСЧЁТ (МСК = UTC+3) =====
+    var releaseDate = new Date('2026-12-09T21:00:00Z').getTime();
+    function updateCountdown() {
+        var now = new Date().getTime();
+        var distance = releaseDate - now;
+        var cd = document.getElementById('countdown');
+        if (distance < 0) { cd.innerHTML = '<h2 style="color: #00ffff; font-size: 2.5rem;">🎉 NEON CITY 1 PC ВЫШЕЛ! 🎉</h2>'; return; }
+        document.getElementById('days').textContent = String(Math.floor(distance/86400000)).padStart(2,'0');
+        document.getElementById('hours').textContent = String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');
+        document.getElementById('minutes').textContent = String(Math.floor((distance%3600000)/60000)).padStart(2,'0');
+        document.getElementById('seconds').textContent = String(Math.floor((distance%60000)/1000)).padStart(2,'0');
+    }
+    updateCountdown(); setInterval(updateCountdown, 1000);
+    
+    // ===== АНИМАЦИЯ КАРТОЧЕК =====
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry, i) {
+            if (entry.isIntersecting) { setTimeout(function() { entry.target.classList.add('visible'); }, i*100); }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.product-card, .stat-card').forEach(function(el) { observer.observe(el); });
+    
+    // ===== АНИМАЦИЯ СЧЁТЧИКОВ =====
+    var statObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                var el = entry.target; var target = parseInt(el.dataset.target);
+                var current = 0; var step = target/50;
+                var timer = setInterval(function() {
+                    current += step;
+                    if (current >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+                    else { el.textContent = Math.floor(current).toLocaleString(); }
+                }, 30);
+                statObserver.unobserve(el);
             }
         });
-        
-        // ===== ЗВЁЗДНЫЙ ФОН =====
-        const canvas = document.getElementById('stars-canvas');
-        const ctx = canvas.getContext('2d');
-        let stars = [];
-        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        function createStars() {
-            stars = [];
-            const count = Math.floor((canvas.width * canvas.height) / 8000);
-            for (let i = 0; i < count; i++) {
-                stars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: Math.random()*1.5, speed: Math.random()*0.3+0.1, opacity: Math.random() });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number').forEach(function(el) { statObserver.observe(el); });
+    
+    // ===== КНОПКА НАВЕРХ =====
+    var backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) backToTop.classList.add('show');
+        else backToTop.classList.remove('show');
+    });
+    
+    // ===== АЧИВКИ =====
+    var unlockedAch = new Set();
+    function unlockAch(id, title) {
+        if (unlockedAch.has(id)) return;
+        unlockedAch.add(id);
+        var el = document.getElementById('ach-'+id);
+        if (el) el.classList.add('unlocked');
+        var popup = document.getElementById('achPopup');
+        popup.innerHTML = '🏆 Ачивка разблокирована!<br><b>' + title + '</b>';
+        popup.classList.add('show');
+        setTimeout(function() { popup.classList.remove('show'); }, 3000);
+        document.getElementById('achCount').textContent = unlockedAch.size;
+        try { localStorage.setItem('pyos_achievements', JSON.stringify(Array.from(unlockedAch))); } catch(e) {}
+    }
+    try {
+        var saved = JSON.parse(localStorage.getItem('pyos_achievements') || '[]');
+        saved.forEach(function(id) { unlockedAch.add(id); var el = document.getElementById('ach-'+id); if (el) el.classList.add('unlocked'); });
+        document.getElementById('achCount').textContent = unlockedAch.size;
+    } catch(e) {}
+    
+    setTimeout(function() { unlockAch('welcome', 'Добро пожаловать'); }, 1000);
+    
+    var scrollAchDone = false;
+    window.addEventListener('scroll', function() {
+        if (!scrollAchDone && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+            scrollAchDone = true; unlockAch('scroll', 'Исследователь');
+        }
+    });
+    
+    var logoClicks = 0;
+    document.getElementById('logo').addEventListener('click', function() {
+        logoClicks++;
+        if (logoClicks === 3) showQuote("Секретный факт: PyOS написан на Python, как и подсказывает название! 🐍", "PyOS Team");
+        if (logoClicks === 5) showQuote("Ты нашёл половину пути к секрету! Ещё 2 клика...", "???");
+        if (logoClicks === 7) { unlockAch('logo', 'Любопытный'); showQuote("🎉 СЕКРЕТ РАЗБЛОКИРОВАН! Кодовое слово: PYOS2026", "PyOS Team"); }
+    });
+    
+    var quoteClicks = 0;
+    document.querySelectorAll('.ref-item').forEach(function(item) {
+        item.addEventListener('click', function() {
+            var quote = item.dataset.quote;
+            var author = item.dataset.author;
+            showQuote('"' + quote + '"', author);
+            quoteClicks++;
+            if (quoteClicks === 3) unlockAch('quote', 'Цитатник');
+        });
+    });
+    
+    function showQuote(text, author) {
+        var popup = document.getElementById('quotePopup');
+        popup.innerHTML = text + '<div class="quote-author">— ' + author + '</div>';
+        popup.classList.add('show');
+        setTimeout(function() { popup.classList.remove('show'); }, 4000);
+    }
+    
+    // ===== ТЕРМИНАЛ =====
+    var termInput = document.getElementById('terminalInput');
+    var termOutput = document.getElementById('terminalOutput');
+    var terminalUsed = false;
+    
+    var commands = {
+        help: function() { return 'Доступные команды:\n  help      - показать список команд\n  about     - о команде PyOS\n  games     - список наших игр\n  play      - запустить игру (neon/cube)\n  matrix    - включить режим Матрицы 🟢\n  retro     - включить ретро-стиль Windows 95\n  hack      - взломать Пентагон (шутка)\n  clear     - очистить терминал\n  quote     - случайная цитата из игры\n  konami    - активировать Konami Code\n  easter    - показать все пасхалки\n  version   - версия сайта\n  exit      - выйти из режимов'; },
+        about: function() { return 'PyOS Team — независимая студия разработки.\nМы создаём игры и софт с душой.\nВдохновляемся: Valve, Rockstar, Nintendo, Mojang, Toby Fox.\nEmail: pyos_official@mail.ru'; },
+        games: function() { return '🎮 Наши продукты:\n  🌆 Neon City 1     — 2D экшен (ИГРАЙ ПРЯМО НА САЙТЕ!)\n  💻 PyOS            — симулятор ОС в стиле Win95\n  🎨 Pixel Box       — 2D песочница\n  🚗 Future Drive    — гонки Frutiger Aero\n  🎯 Cube Warfare    — мобильный шутер (ИГРАЙ ПРЯМО НА САЙТЕ!)\n  🌐 Optical Browser — быстрый браузер'; },
+        play: function(args) {
+            var game = (args[1] || '').toLowerCase();
+            if (game === 'neon') { openGame('neon'); return '🌆 Запускаю Neon City 1...'; }
+            if (game === 'cube') { openGame('cube'); return '🎯 Запускаю Cube Warfare...'; }
+            return 'Использование: play neon или play cube';
+        },
+        matrix: function() { document.getElementById('matrix-canvas').style.display = 'block'; document.body.classList.add('matrix-mode'); startMatrix(); return '🟢 Матрица активирована. Введи "exit" чтобы выйти.'; },
+        retro: function() { document.body.classList.toggle('retro-mode'); return document.body.classList.contains('retro-mode') ? '💾 Ретро-режим Windows 95 активирован!' : '🖥️ Возврат к современному виду'; },
+        hack: function() { return 'Инициализация взлома Пентагона...\n████████████████████ 100%\nШучу! Мы же хорошие ребята 😄\nНо ачивку "Хакер" ты получил!'; },
+        clear: function() { termOutput.textContent = ''; return ''; },
+        quote: function() {
+            var quotes = [
+                ['The cake is a lie.', 'GLaDOS, Portal'],
+                ['Press F to pay respects.', 'Call of Duty'],
+                ['It\'s dangerous to go alone! Take this.', 'Zelda'],
+                ['Wake up, samurai.', 'Cyberpunk 2077'],
+                ['But nobody came.', 'Undertale'],
+                ['All your base are belong to us.', 'Zero Wing'],
+                ['Would you kindly?', 'BioShock'],
+                ['War... war never changes.', 'Fallout'],
+                ['Hey! Listen!', 'Navi, Zelda'],
+                ['Finish Him!', 'Mortal Kombat'],
+            ];
+            var q = quotes[Math.floor(Math.random()*quotes.length)];
+            return '"' + q[0] + '"\n— ' + q[1];
+        },
+        konami: function() { triggerKonami(); return '🎮 Konami Code активирован!'; },
+        easter: function() { return '🥚 Пасхалки на сайте:\n  1. Кликни на логотип 7 раз\n  2. Введи Konami Code: ↑↑↓↓←→←→BA\n  3. Кликни на 3 карточки отсылок\n  4. Поиграй в "Поймай баг"\n  5. Введи команду в терминале\n  6. Проскролль до конца сайта\n  7. Открой консоль браузера (F12)\n  8. НАЖМИ "ИГРАТЬ" НА NEON CITY ИЛИ CUBE WARFARE!'; },
+        version: function() { return 'PyOS Team Website v1.3.0\nBuild: 2026.11.28\nEngine: Pure HTML/CSS/JS\nGames: Neon City v8, Cube Warfare CS:Mobile\nInspired by: Steam, GitHub Pages'; },
+        exit: function() { document.getElementById('matrix-canvas').style.display='none'; document.body.classList.remove('matrix-mode','retro-mode'); return 'Выход...'; },
+    };
+    
+    termInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            var parts = termInput.value.trim().split(/\s+/);
+            var cmd = parts[0].toLowerCase();
+            termInput.value = '';
+            if (!terminalUsed) { terminalUsed = true; unlockAch('terminal', 'Хакер'); }
+            termOutput.textContent += 'C:\\PyOS> ' + parts.join(' ') + '\n';
+            if (commands[cmd]) {
+                var result = commands[cmd](parts);
+                if (result) termOutput.textContent += result + '\n';
+            } else if (cmd) {
+                termOutput.textContent += '\'' + cmd + '\' не является командой. Введите \'help\'.\n';
             }
+            termOutput.textContent += '\n';
+            termOutput.scrollTop = termOutput.scrollHeight;
         }
-        function animateStars() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            stars.forEach(star => {
-                star.opacity += (Math.random()-0.5)*0.05;
-                star.opacity = Math.max(0.2, Math.min(1, star.opacity));
-                star.y += star.speed;
-                if (star.y > canvas.height) { star.y = 0; star.x = Math.random()*canvas.width; }
-                ctx.fillStyle = \`rgba(255,255,255,\${star.opacity})\`;
-                ctx.beginPath(); ctx.arc(star.x, star.y, star.size, 0, Math.PI*2); ctx.fill();
-            });
-            requestAnimationFrame(animateStars);
-        }
-        resizeCanvas(); createStars(); animateStars();
-        window.addEventListener('resize', () => { resizeCanvas(); createStars(); });
+    });
+    
+    // ===== МИНИ-ИГРА "ПОЙМАЙ БАГ" =====
+    var bugScore = 0, bugTime = 30, bugInterval, bugTimer, bugRecord = parseInt(localStorage.getItem('bugRecord') || '0');
+    document.getElementById('bugRecord').textContent = bugRecord;
+    
+    function startBugGame() {
+        var game = document.getElementById('bugGame');
+        game.innerHTML = ''; bugScore = 0; bugTime = 30;
+        document.getElementById('bugScore').textContent = '0';
+        document.getElementById('bugTime').textContent = '30';
+        clearInterval(bugInterval); clearInterval(bugTimer);
         
-        // ===== ПЕЧАТАЮЩИЙСЯ ТЕКСТ =====
-        const phrases = ["Создаём игры мечты...", "Пишем код с любовью...", "Тестируем на прочность...", "Готовим релизы...", "PyOS Team в деле! 🚀", "Вдохновляемся Valve, Rockstar и Nintendo...", "🎮 Neon City и Cube Warfare playable прямо на сайте!"];
-        let phraseIndex = 0, charIndex = 0, isDeleting = false;
-        const typingEl = document.getElementById('typing');
-        function typeEffect() {
-            const current = phrases[phraseIndex];
-            if (isDeleting) {
-                typingEl.textContent = current.substring(0, charIndex--);
-                if (charIndex < 0) { isDeleting = false; phraseIndex = (phraseIndex+1) % phrases.length; setTimeout(typeEffect, 500); return; }
-            } else {
-                typingEl.textContent = current.substring(0, charIndex++);
-                if (charIndex > current.length) { isDeleting = true; setTimeout(typeEffect, 2000); return; }
+        bugTimer = setInterval(function() {
+            bugTime--;
+            document.getElementById('bugTime').textContent = bugTime;
+            if (bugTime <= 0) {
+                clearInterval(bugTimer); clearInterval(bugInterval);
+                game.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100%;color:#00ffff;font-size:1.5rem;">Игра окончена! Счёт: ' + bugScore + '</div>';
+                if (bugScore > bugRecord) { bugRecord = bugScore; try { localStorage.setItem('bugRecord', bugRecord); } catch(e) {} document.getElementById('bugRecord').textContent = bugRecord; }
+                if (bugScore >= 10) unlockAch('bug', 'Баг-хантер');
             }
-            setTimeout(typeEffect, isDeleting ? 30 : 80);
-        }
-        typeEffect();
+        }, 1000);
         
-        // ===== ОБРАТНЫЙ ОТСЧЁТ (МСК = UTC+3) =====
-        const releaseDate = new Date('2026-12-09T21:00:00Z').getTime();
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = releaseDate - now;
-            const cd = document.getElementById('countdown');
-            if (distance < 0) { cd.innerHTML = '<h2 style="color: #00ffff; font-size: 2.5rem;">🎉 NEON CITY 1 PC ВЫШЕЛ! 🎉</h2>'; return; }
-            document.getElementById('days').textContent = String(Math.floor(distance/86400000)).padStart(2,'0');
-            document.getElementById('hours').textContent = String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');
-            document.getElementById('minutes').textContent = String(Math.floor((distance%3600000)/60000)).padStart(2,'0');
-            document.getElementById('seconds').textContent = String(Math.floor((distance%60000)/1000)).padStart(2,'0');
-        }
-        updateCountdown(); setInterval(updateCountdown, 1000);
-        
-        // ===== АНИМАЦИЯ КАРТОЧЕК =====
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, i) => {
-                if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i*100); }
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.product-card, .stat-card').forEach(el => observer.observe(el));
-        
-        // ===== АНИМАЦИЯ СЧЁТЧИКОВ =====
-        const statObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target; const target = parseInt(el.dataset.target);
-                    let current = 0; const step = target/50;
-                    const timer = setInterval(() => {
-                        current += step;
-                        if (current >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
-                        else { el.textContent = Math.floor(current).toLocaleString(); }
-                    }, 30);
-                    statObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-        document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
-        
-        // ===== КНОПКА НАВЕРХ =====
-        const backToTop = document.getElementById('backToTop');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) backToTop.classList.add('show');
-            else backToTop.classList.remove('show');
-        });
-        
-        // ===== АЧИВКИ =====
-        const unlockedAch = new Set();
-        function unlockAch(id, title) {
-            if (unlockedAch.has(id)) return;
-            unlockedAch.add(id);
-            const el = document.getElementById('ach-'+id);
-            if (el) el.classList.add('unlocked');
-            const popup = document.getElementById('achPopup');
-            popup.innerHTML = \`🏆 Ачивка разблокирована!<br><b>\${title}</b>\`;
-            popup.classList.add('show');
-            setTimeout(() => popup.classList.remove('show'), 3000);
-            document.getElementById('achCount').textContent = unlockedAch.size;
-            localStorage.setItem('pyos_achievements', JSON.stringify([...unlockedAch]));
-        }
-        try {
-            const saved = JSON.parse(localStorage.getItem('pyos_achievements') || '[]');
-            saved.forEach(id => { unlockedAch.add(id); const el = document.getElementById('ach-'+id); if (el) el.classList.add('unlocked'); });
-            document.getElementById('achCount').textContent = unlockedAch.size;
-        } catch(e) {}
-        
-        setTimeout(() => unlockAch('welcome', 'Добро пожаловать'), 1000);
-        
-        let scrollAchDone = false;
-        window.addEventListener('scroll', () => {
-            if (!scrollAchDone && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
-                scrollAchDone = true; unlockAch('scroll', 'Исследователь');
-            }
-        });
-        
-        let logoClicks = 0;
-        document.getElementById('logo').addEventListener('click', () => {
-            logoClicks++;
-            if (logoClicks === 3) showQuote("Секретный факт: PyOS написан на Python, как и подсказывает название! 🐍", "PyOS Team");
-            if (logoClicks === 5) showQuote("Ты нашёл половину пути к секрету! Ещё 2 клика...", "???");
-            if (logoClicks === 7) { unlockAch('logo', 'Любопытный'); showQuote("🎉 СЕКРЕТ РАЗБЛОКИРОВАН! Кодовое слово: PYOS2026", "PyOS Team"); }
-        });
-        
-        let quoteClicks = 0;
-        document.querySelectorAll('.ref-item').forEach(item => {
-            item.addEventListener('click', () => {
-                const quote = item.dataset.quote;
-                const author = item.dataset.author;
-                showQuote(\`"\${quote}"\`, author);
-                quoteClicks++;
-                if (quoteClicks === 3) unlockAch('quote', 'Цитатник');
-            });
-        });
-        
-        function showQuote(text, author) {
-            const popup = document.getElementById('quotePopup');
-            popup.innerHTML = \`\${text}<div class="quote-author">— \${author}</div>\`;
-            popup.classList.add('show');
-            setTimeout(() => popup.classList.remove('show'), 4000);
-        }
-        
-        // ===== ТЕРМИНАЛ =====
-        const termInput = document.getElementById('terminalInput');
-        const termOutput = document.getElementById('terminalOutput');
-        let terminalUsed = false;
-        
-        const commands = {
-            help: () => \`Доступные команды:
-  help      - показать список команд
-  about     - о команде PyOS
-  games     - список наших игр
-  play      - запустить игру (neon/cube)
-  matrix    - включить режим Матрицы 🟢
-  retro     - включить ретро-стиль Windows 95
-  hack      - взломать Пентагон (шутка)
-  clear     - очистить терминал
-  quote     - случайная цитата из игры
-  konami    - активировать Konami Code
-  easter    - показать все пасхалки
-  version   - версия сайта
-  exit      - выйти из режимов\`,
-            about: () => \`PyOS Team — независимая студия разработки.
-Мы создаём игры и софт с душой.
-Вдохновляемся: Valve, Rockstar, Nintendo, Mojang, Toby Fox.
-Email: pyos_official@mail.ru\`,
-            games: () => \`🎮 Наши продукты:
-  🌆 Neon City 1     — 2D экшен (ИГРАЙ ПРЯМО НА САЙТЕ!)
-  💻 PyOS            — симулятор ОС в стиле Win95
-  🎨 Pixel Box       — 2D песочница
-  🚗 Future Drive    — гонки Frutiger Aero
-  🎯 Cube Warfare    — мобильный шутер (ИГРАЙ ПРЯМО НА САЙТЕ!)
-  🌐 Optical Browser — быстрый браузер\`,
-            play: (args) => {
-                const game = (args[1] || '').toLowerCase();
-                if (game === 'neon') { openGame('neon'); return '🌆 Запускаю Neon City 1...'; }
-                if (game === 'cube') { openGame('cube'); return '🎯 Запускаю Cube Warfare...'; }
-                return 'Использование: play neon или play cube';
-            },
-            matrix: () => { document.getElementById('matrix-canvas').style.display = 'block'; document.body.classList.add('matrix-mode'); startMatrix(); return '🟢 Матрица активирована. Введи "exit" чтобы выйти.'; },
-            retro: () => { document.body.classList.toggle('retro-mode'); return document.body.classList.contains('retro-mode') ? '💾 Ретро-режим Windows 95 активирован!' : '🖥️ Возврат к современному виду'; },
-            hack: () => \`Инициализация взлома Пентагона...
-████████████████████ 100%
-Шучу! Мы же хорошие ребята 😄
-Но ачивку "Хакер" ты получил!\`,
-            clear: () => { termOutput.textContent = ''; return ''; },
-            quote: () => {
-                const quotes = [
-                    ['The cake is a lie.', 'GLaDOS, Portal'],
-                    ['Press F to pay respects.', 'Call of Duty'],
-                    ['It\'s dangerous to go alone! Take this.', 'Zelda'],
-                    ['Wake up, samurai.', 'Cyberpunk 2077'],
-                    ['But nobody came.', 'Undertale'],
-                    ['All your base are belong to us.', 'Zero Wing'],
-                    ['Would you kindly?', 'BioShock'],
-                    ['War... war never changes.', 'Fallout'],
-                    ['Hey! Listen!', 'Navi, Zelda'],
-                    ['Finish Him!', 'Mortal Kombat'],
-                ];
-                const q = quotes[Math.floor(Math.random()*quotes.length)];
-                return \`"\${q[0]}"\\n— \${q[1]}\`;
-            },
-            konami: () => { triggerKonami(); return '🎮 Konami Code активирован!'; },
-            easter: () => \`🥚 Пасхалки на сайте:
-  1. Кликни на логотип 7 раз
-  2. Введи Konami Code: ↑↑↓↓←→←→BA
-  3. Кликни на 3 карточки отсылок
-  4. Поиграй в "Поймай баг"
-  5. Введи команду в терминале
-  6. Проскролль до конца сайта
-  7. Открой консоль браузера (F12)
-  8. НАЖМИ "ИГРАТЬ" НА NEON CITY ИЛИ CUBE WARFARE!\`,
-            version: () => \`PyOS Team Website v1.3.0
-Build: 2026.11.28
-Engine: Pure HTML/CSS/JS
-Games: Neon City v8, Cube Warfare CS:Mobile
-Inspired by: Steam, GitHub Pages\`,
-            exit: () => { document.getElementById('matrix-canvas').style.display='none'; document.body.classList.remove('matrix-mode','retro-mode'); return 'Выход...'; },
-        };
-        
-        termInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                const parts = termInput.value.trim().split(/\\s+/);
-                const cmd = parts[0].toLowerCase();
-                termInput.value = '';
-                if (!terminalUsed) { terminalUsed = true; unlockAch('terminal', 'Хакер'); }
-                termOutput.textContent += \`C:\\\\PyOS> \${parts.join(' ')}\\n\`;
-                if (commands[cmd]) {
-                    const result = commands[cmd](parts);
-                    if (result) termOutput.textContent += result + '\\n';
-                } else if (cmd) {
-                    termOutput.textContent += \`'\${cmd}' не является командой. Введите 'help'.\\n\`;
-                }
-                termOutput.textContent += '\\n';
-                termOutput.scrollTop = termOutput.scrollHeight;
-            }
-        });
-        
-        // ===== МИНИ-ИГРА "ПОЙМАЙ БАГ" =====
-        let bugScore = 0, bugTime = 30, bugInterval, bugTimer, bugRecord = parseInt(localStorage.getItem('bugRecord') || '0');
-        document.getElementById('bugRecord').textContent = bugRecord;
-        
-        function startBugGame() {
-            const game = document.getElementById('bugGame');
-            game.innerHTML = ''; bugScore = 0; bugTime = 30;
-            document.getElementById('bugScore').textContent = '0';
-            document.getElementById('bugTime').textContent = '30';
-            clearInterval(bugInterval); clearInterval(bugTimer);
-            
-            bugTimer = setInterval(() => {
-                bugTime--;
-                document.getElementById('bugTime').textContent = bugTime;
-                if (bugTime <= 0) {
-                    clearInterval(bugTimer); clearInterval(bugInterval);
-                    game.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100%;color:#00ffff;font-size:1.5rem;">Игра окончена! Счёт: ' + bugScore + '</div>';
-                    if (bugScore > bugRecord) { bugRecord = bugScore; localStorage.setItem('bugRecord', bugRecord); document.getElementById('bugRecord').textContent = bugRecord; }
-                    if (bugScore >= 10) unlockAch('bug', 'Баг-хантер');
-                }
-            }, 1000);
-            
-            bugInterval = setInterval(() => {
-                if (bugTime <= 0) return;
-                const bug = document.createElement('div');
-                bug.className = 'bug';
-                bug.textContent = ['🐛','🐜','🪲','🦟','🕷️'][Math.floor(Math.random()*5)];
-                bug.style.left = Math.random()*(game.offsetWidth-40) + 'px';
-                bug.style.top = Math.random()*(game.offsetHeight-40) + 'px';
-                bug.onclick = () => { bugScore++; document.getElementById('bugScore').textContent = bugScore; bug.remove(); if (bugScore >= 10) unlockAch('bug', 'Баг-хантер'); };
-                game.appendChild(bug);
-                setTimeout(() => { if (bug.parentNode) bug.remove(); }, 1500);
-            }, 600);
-        }
-        
-        // ===== KONAMI CODE =====
-        const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
-        let konamiIndex = 0;
-        document.addEventListener('keydown', (e) => {
-            if (e.code === konamiCode[konamiIndex]) { konamiIndex++; if (konamiIndex === konamiCode.length) { triggerKonami(); konamiIndex = 0; } }
-            else { konamiIndex = 0; }
-        });
-        
-        function triggerKonami() {
-            document.getElementById('konamiOverlay').classList.add('show');
-            unlockAch('konami', 'Олдскульщик');
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => {
-                    const conf = document.createElement('div');
+        bugInterval = setInterval(function() {
+            if (bugTime <= 0) return;
+            var bug = document.createElement('div');
+            bug.className = 'bug';
+            bug.textContent = ['🐛','🐜','🪲','🦟','🕷️'][Math.floor(Math.random()*5)];
+            bug.style.left = Math.random()*(game.offsetWidth-40) + 'px';
+            bug.style.top = Math.random()*(game.offsetHeight-40) + 'px';
+            bug.onclick = function() { bugScore++; document.getElementById('bugScore').textContent = bugScore; bug.remove(); if (bugScore >= 10) unlockAch('bug', 'Баг-хантер'); };
+            game.appendChild(bug);
+            setTimeout(function() { if (bug.parentNode) bug.remove(); }, 1500);
+        }, 600);
+    }
+    
+    // ===== KONAMI CODE =====
+    var konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
+    var konamiIndex = 0;
+    document.addEventListener('keydown', function(e) {
+        if (e.code === konamiCode[konamiIndex]) { konamiIndex++; if (konamiIndex === konamiCode.length) { triggerKonami(); konamiIndex = 0; } }
+        else { konamiIndex = 0; }
+    });
+    
+    function triggerKonami() {
+        document.getElementById('konamiOverlay').classList.add('show');
+        unlockAch('konami', 'Олдскульщик');
+        for (var i = 0; i < 50; i++) {
+            (function(idx) {
+                setTimeout(function() {
+                    var conf = document.createElement('div');
                     conf.textContent = ['🎉','🎊','✨','⭐','🌟'][Math.floor(Math.random()*5)];
-                    conf.style.cssText = \`position:fixed;top:-50px;left:\${Math.random()*100}%;font-size:2rem;z-index:10000;pointer-events:none;animation:fall \${2+Math.random()*2}s linear forwards;\`;
+                    conf.style.cssText = 'position:fixed;top:-50px;left:' + (Math.random()*100) + '%;font-size:2rem;z-index:10000;pointer-events:none;animation:fall ' + (2+Math.random()*2) + 's linear forwards;';
                     document.body.appendChild(conf);
-                    setTimeout(() => conf.remove(), 4000);
-                }, i*50);
+                    setTimeout(function() { conf.remove(); }, 4000);
+                }, idx*50);
+            })(i);
+        }
+    }
+    
+    var style = document.createElement('style');
+    style.textContent = '@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }';
+    document.head.appendChild(style);
+    
+    // ===== МАТРИЦА =====
+    var matrixInterval;
+    function startMatrix() {
+        var mc = document.getElementById('matrix-canvas');
+        var mctx = mc.getContext('2d');
+        mc.width = window.innerWidth; mc.height = window.innerHeight;
+        var chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF';
+        var fontSize = 14;
+        var columns = Math.floor(mc.width / fontSize);
+        var drops = Array(columns).fill(1);
+        clearInterval(matrixInterval);
+        matrixInterval = setInterval(function() {
+            mctx.fillStyle = 'rgba(0,0,0,0.05)';
+            mctx.fillRect(0, 0, mc.width, mc.height);
+            mctx.fillStyle = '#00ff00';
+            mctx.font = fontSize + 'px monospace';
+            for (var i = 0; i < drops.length; i++) {
+                var text = chars[Math.floor(Math.random()*chars.length)];
+                mctx.fillText(text, i*fontSize, drops[i]*fontSize);
+                if (drops[i]*fontSize > mc.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
             }
-        }
-        
-        const style = document.createElement('style');
-        style.textContent = '@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }';
-        document.head.appendChild(style);
-        
-        // ===== МАТРИЦА =====
-        let matrixInterval;
-        function startMatrix() {
-            const mc = document.getElementById('matrix-canvas');
-            const mctx = mc.getContext('2d');
-            mc.width = window.innerWidth; mc.height = window.innerHeight;
-            const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF';
-            const fontSize = 14;
-            const columns = mc.width / fontSize;
-            const drops = Array(Math.floor(columns)).fill(1);
-            clearInterval(matrixInterval);
-            matrixInterval = setInterval(() => {
-                mctx.fillStyle = 'rgba(0,0,0,0.05)';
-                mctx.fillRect(0, 0, mc.width, mc.height);
-                mctx.fillStyle = '#00ff00';
-                mctx.font = fontSize + 'px monospace';
-                for (let i = 0; i < drops.length; i++) {
-                    const text = chars[Math.floor(Math.random()*chars.length)];
-                    mctx.fillText(text, i*fontSize, drops[i]*fontSize);
-                    if (drops[i]*fontSize > mc.height && Math.random() > 0.975) drops[i] = 0;
-                    drops[i]++;
-                }
-            }, 50);
-        }
-        
-        // ===== EASTER EGG В КОНСОЛИ =====
-        console.log('%c🎮 PyOS Team', 'font-size: 40px; font-weight: bold; color: #00ffff; text-shadow: 2px 2px #ff1493;');
-        console.log('%cПривет, любопытный разработчик! 👋', 'font-size: 16px; color: #ff1493;');
-        console.log('%cЕсли хочешь к нам в команду — пиши на pyos_official@mail.ru', 'font-size: 14px; color: #00ff88;');
-        console.log('%c📦 Продуктов: 6 | 🐛 Багов: ∞ | ☕ Кофе: много', 'font-size: 12px; color: #888;');
-        console.log('%c🥚 Попробуй Konami Code: ↑↑↓↓←→←→BA', 'font-size: 12px; color: #ffd700;');
-        console.log('%c🎮 Вдохновлено: Valve, Rockstar, Nintendo, Mojang, Toby Fox, CDPR', 'font-size: 12px; color: #00ffff;');
-        console.log('%c🎯 Neon City и Cube Warfare теперь играбельны прямо на сайте!', 'font-size: 12px; color: #ff1493;');
+        }, 50);
+    }
+    
+    // ===== EASTER EGG В КОНСОЛИ =====
+    console.log('%c🎮 PyOS Team', 'font-size: 40px; font-weight: bold; color: #00ffff; text-shadow: 2px 2px #ff1493;');
+    console.log('%cПривет, любопытный разработчик! 👋', 'font-size: 16px; color: #ff1493;');
+    console.log('%cЕсли хочешь к нам в команду — пиши на pyos_official@mail.ru', 'font-size: 14px; color: #00ff88;');
+    console.log('%c📦 Продуктов: 6 | 🐛 Багов: ∞ | ☕ Кофе: много', 'font-size: 12px; color: #888;');
+    console.log('%c🥚 Попробуй Konami Code: ↑↑↓↓←→←→BA', 'font-size: 12px; color: #ffd700;');
+    console.log('%c🎮 Вдохновлено: Valve, Rockstar, Nintendo, Mojang, Toby Fox, CDPR', 'font-size: 12px; color: #00ffff;');
+    console.log('%c🎯 Neon City и Cube Warfare теперь играбельны прямо на сайте!', 'font-size: 12px; color: #ff1493;');
     </script>
 </body>
 </html>
