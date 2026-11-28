@@ -175,121 +175,70 @@
         }
         .product-card:hover .platform-badge { background: rgba(0,255,255,0.1); color: #00ffff; }
         
-        /* НОВАЯ СЕКЦИЯ: ОТСЫЛКИ */
+        /* КНОПКА ИГРАТЬ */
+        .play-btn {
+            display: inline-block; margin-top: 15px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #00ffff, #ff1493);
+            color: #fff; border: none; border-radius: 8px;
+            font-weight: bold; font-size: 1rem; cursor: pointer;
+            transition: all 0.3s; text-decoration: none;
+        }
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,255,255,0.5);
+        }
+        
         .references {
             background: rgba(0,0,0,0.3); border: 1px solid rgba(255,20,147,0.3);
             border-radius: 20px; padding: 40px 20px; margin-bottom: 50px;
         }
-        .ref-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 15px; margin-top: 25px;
-        }
+        .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-top: 25px; }
         .ref-item {
             background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
             border-radius: 12px; padding: 20px 10px; text-align: center;
             transition: all 0.3s; cursor: pointer;
         }
-        .ref-item:hover {
-            transform: translateY(-5px) scale(1.05);
-            border-color: #00ffff;
-            box-shadow: 0 10px 25px rgba(0,255,255,0.2);
-        }
+        .ref-item:hover { transform: translateY(-5px) scale(1.05); border-color: #00ffff; box-shadow: 0 10px 25px rgba(0,255,255,0.2); }
         .ref-icon { font-size: 2.5rem; margin-bottom: 8px; }
         .ref-name { font-size: 0.85rem; color: #ccc; font-weight: bold; }
         .ref-quote { font-size: 0.7rem; color: #888; margin-top: 5px; font-style: italic; }
         
-        /* НОВАЯ СЕКЦИЯ: ТЕРМИНАЛ */
         .terminal-section {
             background: #000; border: 2px solid #00ff00;
             border-radius: 12px; padding: 20px; margin-bottom: 50px;
             font-family: 'Courier New', monospace;
         }
-        .terminal-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 15px; padding-bottom: 10px;
-            border-bottom: 1px solid #00ff00;
-        }
+        .terminal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #00ff00; }
         .terminal-title { color: #00ff00; font-weight: bold; }
         .terminal-dots { display: flex; gap: 6px; }
         .terminal-dots span { width: 12px; height: 12px; border-radius: 50%; }
-        .dot-red { background: #ff5f56; }
-        .dot-yellow { background: #ffbd2e; }
-        .dot-green { background: #27c93f; }
-        .terminal-output {
-            color: #00ff00; min-height: 200px; max-height: 300px;
-            overflow-y: auto; font-size: 0.9rem; line-height: 1.6;
-            white-space: pre-wrap; word-wrap: break-word;
-        }
-        .terminal-input-line {
-            display: flex; align-items: center; margin-top: 10px;
-            border-top: 1px solid #003300; padding-top: 10px;
-        }
+        .dot-red { background: #ff5f56; } .dot-yellow { background: #ffbd2e; } .dot-green { background: #27c93f; }
+        .terminal-output { color: #00ff00; min-height: 200px; max-height: 300px; overflow-y: auto; font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; }
+        .terminal-input-line { display: flex; align-items: center; margin-top: 10px; border-top: 1px solid #003300; padding-top: 10px; }
         .terminal-prompt { color: #00ff00; margin-right: 8px; }
-        .terminal-input {
-            flex: 1; background: transparent; border: none;
-            color: #00ff00; font-family: 'Courier New', monospace;
-            font-size: 0.9rem; outline: none;
-        }
+        .terminal-input { flex: 1; background: transparent; border: none; color: #00ff00; font-family: 'Courier New', monospace; font-size: 0.9rem; outline: none; }
         
-        /* НОВАЯ СЕКЦИЯ: МИНИ-ИГРА */
-        .minigame-section {
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
-            border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; text-align: center;
-        }
-        #bugGame {
-            width: 100%; max-width: 600px; height: 400px;
-            background: rgba(0,0,0,0.5); border: 2px solid #00ffff;
-            border-radius: 12px; margin: 20px auto; position: relative;
-            cursor: crosshair; overflow: hidden;
-        }
-        .bug {
-            position: absolute; font-size: 2rem; cursor: pointer;
-            transition: transform 0.1s; user-select: none;
-        }
+        .minigame-section { background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2); border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; text-align: center; }
+        #bugGame { width: 100%; max-width: 600px; height: 400px; background: rgba(0,0,0,0.5); border: 2px solid #00ffff; border-radius: 12px; margin: 20px auto; position: relative; cursor: crosshair; overflow: hidden; }
+        .bug { position: absolute; font-size: 2rem; cursor: pointer; transition: transform 0.1s; user-select: none; }
         .bug:hover { transform: scale(1.3); }
         .game-stats { display: flex; justify-content: center; gap: 30px; margin: 15px 0; }
         .game-stat { font-size: 1.2rem; color: #00ffff; }
         .game-stat span { color: #ff1493; font-weight: bold; }
         
-        /* НОВАЯ СЕКЦИЯ: АЧИВКИ */
-        .achievements-section {
-            background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.3);
-            border-radius: 20px; padding: 40px 20px; margin-bottom: 50px;
-        }
-        .achievements-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px; margin-top: 25px;
-        }
-        .achievement {
-            background: rgba(0,0,0,0.3); border: 2px solid #555;
-            border-radius: 12px; padding: 15px; text-align: center;
-            transition: all 0.3s; opacity: 0.4;
-        }
-        .achievement.unlocked {
-            opacity: 1; border-color: #ffd700;
-            box-shadow: 0 0 20px rgba(255,215,0,0.3);
-        }
+        .achievements-section { background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.3); border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; }
+        .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 25px; }
+        .achievement { background: rgba(0,0,0,0.3); border: 2px solid #555; border-radius: 12px; padding: 15px; text-align: center; transition: all 0.3s; opacity: 0.4; }
+        .achievement.unlocked { opacity: 1; border-color: #ffd700; box-shadow: 0 0 20px rgba(255,215,0,0.3); }
         .achievement-icon { font-size: 2rem; margin-bottom: 8px; }
         .achievement-name { font-size: 0.9rem; color: #fff; font-weight: bold; }
         .achievement-desc { font-size: 0.75rem; color: #888; margin-top: 5px; }
         
-        .social-section {
-            background: rgba(0,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
-            border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; text-align: center;
-        }
+        .social-section { background: rgba(0,255,255,0.03); border: 1px solid rgba(0,255,255,0.2); border-radius: 20px; padding: 40px 20px; margin-bottom: 50px; text-align: center; }
         .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 25px; }
-        .social-btn {
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            padding: 18px 25px; border-radius: 12px; text-decoration: none;
-            color: #fff; font-weight: bold; font-size: 1rem; transition: all 0.3s;
-            border: 2px solid transparent; position: relative; overflow: hidden;
-        }
-        .social-btn::before {
-            content: ''; position: absolute; top: 50%; left: 50%;
-            width: 0; height: 0; background: rgba(255,255,255,0.2);
-            border-radius: 50%; transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
+        .social-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 25px; border-radius: 12px; text-decoration: none; color: #fff; font-weight: bold; font-size: 1rem; transition: all 0.3s; border: 2px solid transparent; position: relative; overflow: hidden; }
+        .social-btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: rgba(255,255,255,0.2); border-radius: 50%; transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
         .social-btn:hover::before { width: 300px; height: 300px; }
         .social-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
         .social-btn span { position: relative; z-index: 1; }
@@ -307,30 +256,47 @@
         footer a { color: #ff1493; text-decoration: none; }
         footer a:hover { color: #00ffff; }
         
-        #backToTop {
-            position: fixed; bottom: 30px; right: 30px;
-            width: 50px; height: 50px;
-            background: linear-gradient(135deg, #00ffff, #ff1493);
-            border: none; border-radius: 50%; color: #fff;
-            font-size: 1.5rem; cursor: pointer; opacity: 0;
-            visibility: hidden; transition: all 0.3s; z-index: 99;
-            box-shadow: 0 5px 20px rgba(0,255,255,0.5);
-        }
+        #backToTop { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: linear-gradient(135deg, #00ffff, #ff1493); border: none; border-radius: 50%; color: #fff; font-size: 1.5rem; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 99; box-shadow: 0 5px 20px rgba(0,255,255,0.5); }
         #backToTop.show { opacity: 1; visibility: visible; }
         #backToTop:hover { transform: scale(1.1); }
         
-        /* УВЕДОМЛЕНИЕ О АЧИВКЕ */
-        .achievement-popup {
-            position: fixed; top: 20px; right: 20px;
-            background: linear-gradient(135deg, #ffd700, #ffaa00);
-            color: #000; padding: 15px 25px; border-radius: 12px;
-            font-weight: bold; z-index: 1000;
-            transform: translateX(400px); transition: transform 0.5s;
-            box-shadow: 0 10px 30px rgba(255,215,0,0.5);
-        }
+        .achievement-popup { position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, #ffd700, #ffaa00); color: #000; padding: 15px 25px; border-radius: 12px; font-weight: bold; z-index: 1000; transform: translateX(400px); transition: transform 0.5s; box-shadow: 0 10px 30px rgba(255,215,0,0.5); }
         .achievement-popup.show { transform: translateX(0); }
         
-        /* КОНАМИ КОД ЭФФЕКТ */
+        .quote-popup { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: rgba(0,0,0,0.9); border: 2px solid #00ffff; padding: 20px 30px; border-radius: 12px; color: #fff; font-style: italic; z-index: 999; opacity: 0; transition: all 0.5s; max-width: 500px; text-align: center; }
+        .quote-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .quote-author { color: #ff1493; margin-top: 10px; font-weight: bold; font-style: normal; }
+        
+        /* МОДАЛЬНЫЕ ОКНА ДЛЯ ИГР */
+        .game-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 10000;
+            display: none; justify-content: center; align-items: center;
+            padding: 20px;
+        }
+        .game-modal.show { display: flex; }
+        .modal-content {
+            background: #0a0a1a; border: 2px solid #00ffff;
+            border-radius: 16px; width: 100%; max-width: 1000px;
+            max-height: 90vh; position: relative;
+            box-shadow: 0 0 60px rgba(0,255,255,0.5);
+            overflow: hidden;
+        }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 20px; background: linear-gradient(90deg, #00ffff, #ff1493);
+            color: #000; font-weight: bold; font-size: 1.2rem;
+        }
+        .close-btn {
+            background: #ff1493; color: #fff; border: none;
+            width: 36px; height: 36px; border-radius: 50%;
+            font-size: 1.5rem; cursor: pointer; transition: transform 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .close-btn:hover { transform: rotate(90deg) scale(1.1); }
+        .modal-body { padding: 0; height: calc(90vh - 70px); }
+        .modal-body iframe { width: 100%; height: 100%; border: none; background: #000; }
+        
         .konami-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.9); z-index: 9999;
@@ -338,29 +304,8 @@
             flex-direction: column;
         }
         .konami-overlay.show { display: flex; }
-        .konami-text {
-            font-size: 3rem; color: #00ffff; text-align: center;
-            animation: rainbow 2s linear infinite;
-        }
-        @keyframes rainbow {
-            0% { color: #ff0000; } 16% { color: #ff8800; }
-            33% { color: #ffff00; } 50% { color: #00ff00; }
-            66% { color: #00ffff; } 83% { color: #0088ff; }
-            100% { color: #ff00ff; }
-        }
-        
-        /* ЦИТАТА */
-        .quote-popup {
-            position: fixed; bottom: 100px; left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: rgba(0,0,0,0.9); border: 2px solid #00ffff;
-            padding: 20px 30px; border-radius: 12px;
-            color: #fff; font-style: italic; z-index: 999;
-            opacity: 0; transition: all 0.5s;
-            max-width: 500px; text-align: center;
-        }
-        .quote-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-        .quote-author { color: #ff1493; margin-top: 10px; font-weight: bold; font-style: normal; }
+        .konami-text { font-size: 3rem; color: #00ffff; text-align: center; animation: rainbow 2s linear infinite; }
+        @keyframes rainbow { 0% { color: #ff0000; } 16% { color: #ff8800; } 33% { color: #ffff00; } 50% { color: #00ff00; } 66% { color: #00ffff; } 83% { color: #0088ff; } 100% { color: #ff00ff; } }
         
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.2rem; }
@@ -370,6 +315,7 @@
             .time-block { min-width: 70px; padding: 12px; }
             .section-title { font-size: 1.6rem; }
             .stat-number { font-size: 2rem; }
+            .modal-content { max-width: 100%; }
         }
     </style>
 </head>
@@ -398,22 +344,10 @@
         </section>
         
         <div class="stats">
-            <div class="stat-card">
-                <div class="stat-number" data-target="6">0</div>
-                <div class="stat-label">Продуктов</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" data-target="50000">0</div>
-                <div class="stat-label">Строк кода</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" data-target="3">0</div>
-                <div class="stat-label">Платформы</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" data-target="100">0</div>
-                <div class="stat-label">% любви к коду</div>
-            </div>
+            <div class="stat-card"><div class="stat-number" data-target="6">0</div><div class="stat-label">Продуктов</div></div>
+            <div class="stat-card"><div class="stat-number" data-target="50000">0</div><div class="stat-label">Строк кода</div></div>
+            <div class="stat-card"><div class="stat-number" data-target="3">0</div><div class="stat-label">Платформы</div></div>
+            <div class="stat-card"><div class="stat-number" data-target="100">0</div><div class="stat-label">% любви к коду</div></div>
         </div>
         
         <section class="countdown-section" id="countdown">
@@ -440,6 +374,7 @@
                     <span class="platform-badge">🍎 macOS</span>
                     <span class="platform-badge">🐧 Linux</span>
                 </div>
+                <button class="play-btn" onclick="openGame('neon')">▶ ИГРАТЬ В БРАУЗЕРЕ</button>
             </div>
             <div class="product-card">
                 <div class="product-icon">💻</div>
@@ -478,6 +413,7 @@
                 <div class="product-platforms">
                     <span class="platform-badge">📱 Android</span>
                 </div>
+                <button class="play-btn" onclick="openGame('cube')">▶ ИГРАТЬ В БРАУЗЕРЕ</button>
             </div>
             <div class="product-card">
                 <div class="product-icon">🌐</div>
@@ -491,83 +427,29 @@
             </div>
         </div>
         
-        <!-- НОВАЯ СЕКЦИЯ: ОТСЫЛКИ -->
         <section class="references" id="references">
             <h2 class="section-title">Вдохновлены <span>лучшими</span></h2>
             <p style="text-align: center; color: #888; margin-bottom: 20px;">Кликни на карточку — узнаешь цитату или факт</p>
             <div class="ref-grid">
-                <div class="ref-item" data-quote="The right man in the wrong place can make all the difference in the world." data-author="G-Man, Half-Life (Valve)">
-                    <div class="ref-icon">🔬</div>
-                    <div class="ref-name">Valve</div>
-                    <div class="ref-quote">Half-Life, Portal, CS</div>
-                </div>
-                <div class="ref-item" data-quote="I'm gonna make him an offer he can't refuse." data-author="Крёстный отец (Rockstar inspiration)">
-                    <div class="ref-icon">🎭</div>
-                    <div class="ref-name">Rockstar</div>
-                    <div class="ref-quote">GTA, RDR</div>
-                </div>
-                <div class="ref-item" data-quote="It's dangerous to go alone! Take this." data-author="Старик, The Legend of Zelda (Nintendo)">
-                    <div class="ref-icon">🗡️</div>
-                    <div class="ref-name">Nintendo</div>
-                    <div class="ref-quote">Zelda, Mario</div>
-                </div>
-                <div class="ref-item" data-quote="But nobody came." data-author="Undertale (Toby Fox)">
-                    <div class="ref-icon">💛</div>
-                    <div class="ref-name">Toby Fox</div>
-                    <div class="ref-quote">Undertale, Deltarune</div>
-                </div>
-                <div class="ref-item" data-quote="When we are rich, we will buy more horses." data-author="Minecraft (Mojang)">
-                    <div class="ref-icon">⛏️</div>
-                    <div class="ref-name">Mojang</div>
-                    <div class="ref-quote">Minecraft</div>
-                </div>
-                <div class="ref-item" data-quote="Emergency meeting!" data-author="Among Us (Innersloth)">
-                    <div class="ref-icon">🚀</div>
-                    <div class="ref-name">Innersloth</div>
-                    <div class="ref-quote">Among Us</div>
-                </div>
-                <div class="ref-item" data-quote="Wake up, samurai. We have a city to burn." data-author="V, Cyberpunk 2077 (CDPR)">
-                    <div class="ref-icon">🌃</div>
-                    <div class="ref-name">CD Projekt Red</div>
-                    <div class="ref-quote">Cyberpunk, Witcher</div>
-                </div>
-                <div class="ref-item" data-quote="It's over 9000!" data-author="Dragon Ball Z (Bandai Namco)">
-                    <div class="ref-icon">⚡</div>
-                    <div class="ref-name">Bandai Namco</div>
-                    <div class="ref-quote">Dragon Ball, Pac-Man</div>
-                </div>
-                <div class="ref-item" data-quote="Press F to pay respects." data-author="Call of Duty (Activision)">
-                    <div class="ref-icon">🎖️</div>
-                    <div class="ref-name">Activision</div>
-                    <div class="ref-quote">CoD, Crash</div>
-                </div>
-                <div class="ref-item" data-quote="The cake is a lie." data-author="Portal (Valve)">
-                    <div class="ref-icon">🎂</div>
-                    <div class="ref-name">GLaDOS</div>
-                    <div class="ref-quote">Portal 1 & 2</div>
-                </div>
-                <div class="ref-item" data-quote="Fusion, ha!" data-author="Epic Games">
-                    <div class="ref-icon">🏗️</div>
-                    <div class="ref-name">Epic Games</div>
-                    <div class="ref-quote">Fortnite, Unreal</div>
-                </div>
-                <div class="ref-item" data-quote="Hello there!" data-author="Roblox">
-                    <div class="ref-icon">🟥</div>
-                    <div class="ref-name">Roblox</div>
-                    <div class="ref-quote">Roblox Studio</div>
-                </div>
+                <div class="ref-item" data-quote="The right man in the wrong place can make all the difference in the world." data-author="G-Man, Half-Life (Valve)"><div class="ref-icon">🔬</div><div class="ref-name">Valve</div><div class="ref-quote">Half-Life, Portal, CS</div></div>
+                <div class="ref-item" data-quote="I'm gonna make him an offer he can't refuse." data-author="Крёстный отец (Rockstar inspiration)"><div class="ref-icon">🎭</div><div class="ref-name">Rockstar</div><div class="ref-quote">GTA, RDR</div></div>
+                <div class="ref-item" data-quote="It's dangerous to go alone! Take this." data-author="Старик, The Legend of Zelda (Nintendo)"><div class="ref-icon">🗡️</div><div class="ref-name">Nintendo</div><div class="ref-quote">Zelda, Mario</div></div>
+                <div class="ref-item" data-quote="But nobody came." data-author="Undertale (Toby Fox)"><div class="ref-icon">💛</div><div class="ref-name">Toby Fox</div><div class="ref-quote">Undertale, Deltarune</div></div>
+                <div class="ref-item" data-quote="When we are rich, we will buy more horses." data-author="Minecraft (Mojang)"><div class="ref-icon">⛏️</div><div class="ref-name">Mojang</div><div class="ref-quote">Minecraft</div></div>
+                <div class="ref-item" data-quote="Emergency meeting!" data-author="Among Us (Innersloth)"><div class="ref-icon">🚀</div><div class="ref-name">Innersloth</div><div class="ref-quote">Among Us</div></div>
+                <div class="ref-item" data-quote="Wake up, samurai. We have a city to burn." data-author="V, Cyberpunk 2077 (CDPR)"><div class="ref-icon">🌃</div><div class="ref-name">CD Projekt Red</div><div class="ref-quote">Cyberpunk, Witcher</div></div>
+                <div class="ref-item" data-quote="It's over 9000!" data-author="Dragon Ball Z (Bandai Namco)"><div class="ref-icon">⚡</div><div class="ref-name">Bandai Namco</div><div class="ref-quote">Dragon Ball, Pac-Man</div></div>
+                <div class="ref-item" data-quote="Press F to pay respects." data-author="Call of Duty (Activision)"><div class="ref-icon">🎖️</div><div class="ref-name">Activision</div><div class="ref-quote">CoD, Crash</div></div>
+                <div class="ref-item" data-quote="The cake is a lie." data-author="Portal (Valve)"><div class="ref-icon">🎂</div><div class="ref-name">GLaDOS</div><div class="ref-quote">Portal 1 & 2</div></div>
+                <div class="ref-item" data-quote="Fusion, ha!" data-author="Epic Games"><div class="ref-icon">🏗️</div><div class="ref-name">Epic Games</div><div class="ref-quote">Fortnite, Unreal</div></div>
+                <div class="ref-item" data-quote="Hello there!" data-author="Roblox"><div class="ref-icon">🟥</div><div class="ref-name">Roblox</div><div class="ref-quote">Roblox Studio</div></div>
             </div>
         </section>
         
-        <!-- НОВАЯ СЕКЦИЯ: ТЕРМИНАЛ -->
         <section class="terminal-section" id="terminal">
             <div class="terminal-header">
                 <div class="terminal-title">🖥️ PyOS Terminal v1.0</div>
-                <div class="terminal-dots">
-                    <span class="dot-red"></span>
-                    <span class="dot-yellow"></span>
-                    <span class="dot-green"></span>
-                </div>
+                <div class="terminal-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
             </div>
             <div class="terminal-output" id="terminalOutput">PyOS Terminal [Version 1.0.2026]
 (c) 2026 PyOS Team. Все права защищены.
@@ -582,7 +464,6 @@
             </div>
         </section>
         
-        <!-- НОВАЯ СЕКЦИЯ: МИНИ-ИГРА -->
         <section class="minigame-section" id="minigame">
             <h2 class="section-title">Поймай <span>баг</span> 🐛</h2>
             <p style="color: #888; margin-bottom: 20px;">Кликай по жукам, пока они не убежали! У тебя 30 секунд.</p>
@@ -595,46 +476,17 @@
             <button onclick="startBugGame()" style="padding: 12px 30px; background: linear-gradient(135deg, #00ffff, #ff1493); border: none; border-radius: 8px; color: #fff; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 15px;">▶️ Начать игру</button>
         </section>
         
-        <!-- НОВАЯ СЕКЦИЯ: АЧИВКИ -->
         <section class="achievements-section" id="achievements">
             <h2 class="section-title">Ачивки <span>сайта</span> 🏆</h2>
             <p style="text-align: center; color: #888; margin-bottom: 20px;">Выполняй действия на сайте, чтобы разблокировать достижения! Найдено: <span id="achCount" style="color: #ffd700; font-weight: bold;">0</span> / 7</p>
             <div class="achievements-grid">
-                <div class="achievement" id="ach-welcome">
-                    <div class="achievement-icon">👋</div>
-                    <div class="achievement-name">Добро пожаловать</div>
-                    <div class="achievement-desc">Открой сайт</div>
-                </div>
-                <div class="achievement" id="ach-scroll">
-                    <div class="achievement-icon">📜</div>
-                    <div class="achievement-name">Исследователь</div>
-                    <div class="achievement-desc">Проскролль до конца</div>
-                </div>
-                <div class="achievement" id="ach-logo">
-                    <div class="achievement-icon">🔍</div>
-                    <div class="achievement-name">Любопытный</div>
-                    <div class="achievement-desc">Кликни на логотип 7 раз</div>
-                </div>
-                <div class="achievement" id="ach-terminal">
-                    <div class="achievement-icon">💻</div>
-                    <div class="achievement-name">Хакер</div>
-                    <div class="achievement-desc">Введи команду в терминале</div>
-                </div>
-                <div class="achievement" id="ach-bug">
-                    <div class="achievement-icon">🐛</div>
-                    <div class="achievement-name">Баг-хантер</div>
-                    <div class="achievement-desc">Поймай 10 багов в мини-игре</div>
-                </div>
-                <div class="achievement" id="ach-konami">
-                    <div class="achievement-icon">🎮</div>
-                    <div class="achievement-name">Олдскульщик</div>
-                    <div class="achievement-desc">Введи Konami Code</div>
-                </div>
-                <div class="achievement" id="ach-quote">
-                    <div class="achievement-icon">💬</div>
-                    <div class="achievement-name">Цитатник</div>
-                    <div class="achievement-desc">Кликни на 3 отсылки</div>
-                </div>
+                <div class="achievement" id="ach-welcome"><div class="achievement-icon">👋</div><div class="achievement-name">Добро пожаловать</div><div class="achievement-desc">Открой сайт</div></div>
+                <div class="achievement" id="ach-scroll"><div class="achievement-icon">📜</div><div class="achievement-name">Исследователь</div><div class="achievement-desc">Проскролль до конца</div></div>
+                <div class="achievement" id="ach-logo"><div class="achievement-icon">🔍</div><div class="achievement-name">Любопытный</div><div class="achievement-desc">Кликни на логотип 7 раз</div></div>
+                <div class="achievement" id="ach-terminal"><div class="achievement-icon">💻</div><div class="achievement-name">Хакер</div><div class="achievement-desc">Введи команду в терминале</div></div>
+                <div class="achievement" id="ach-bug"><div class="achievement-icon">🐛</div><div class="achievement-name">Баг-хантер</div><div class="achievement-desc">Поймай 10 багов в мини-игре</div></div>
+                <div class="achievement" id="ach-konami"><div class="achievement-icon">🎮</div><div class="achievement-name">Олдскульщик</div><div class="achievement-desc">Введи Konami Code</div></div>
+                <div class="achievement" id="ach-quote"><div class="achievement-icon">💬</div><div class="achievement-name">Цитатник</div><div class="achievement-desc">Кликни на 3 отсылки</div></div>
             </div>
         </section>
         
@@ -654,8 +506,33 @@
             <p>Создаём будущее своими руками 🚀</p>
             <p style="margin-top: 15px; font-size: 0.9rem;">Связь: <a href="mailto:pyos_official@mail.ru">pyos_official@mail.ru</a></p>
             <p style="margin-top: 10px; font-size: 0.8rem; color: #444;">💡 Подсказка: попробуй ввести ↑↑↓↓←→←→BA на клавиатуре...</p>
-            <p style="margin-top: 5px; font-size: 0.75rem; color: #333;">v1.0.0-beta • Build 2026.11.27 • Made with ❤️ and lots of ☕</p>
+            <p style="margin-top: 5px; font-size: 0.75rem; color: #333;">v1.3.0-beta • Build 2026.11.28 • Made with ❤️ and lots of ☕</p>
         </footer>
+    </div>
+    
+    <!-- МОДАЛЬНЫЕ ОКНА ДЛЯ ИГР -->
+    <div class="game-modal" id="neonModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>🌆 Neon City 1 — v8</span>
+                <button class="close-btn" onclick="closeGame('neonModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="neonFrame"></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <div class="game-modal" id="cubeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>🎯 Cube Warfare — CS: Mobile</span>
+                <button class="close-btn" onclick="closeGame('cubeModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="cubeFrame"></iframe>
+            </div>
+        </div>
     </div>
     
     <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -668,6 +545,320 @@
     </div>
     
     <script>
+        // ===== HTML ИГР (встроены в сайт) =====
+        const neonGameHTML = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON CITY — v8</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a1a; color: #fff; font-family: Arial, sans-serif; overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center; }
+#gameCanvas { background: #1a1a2e; border: 2px solid #ff1493; border-radius: 8px; max-width: 100%; max-height: 100vh; }
+#ui { position: absolute; top: 10px; left: 10px; color: #00ffff; font-size: 14px; text-shadow: 0 0 5px #00ffff; }
+#phoneBtn { position: absolute; bottom: 20px; right: 20px; background: #ff1493; color: #fff; border: none; padding: 15px 25px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 0 20px #ff1493; }
+#phoneBtn:hover { transform: scale(1.1); }
+#phone { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #000; border: 3px solid #ff1493; border-radius: 30px; padding: 20px; width: 300px; display: none; }
+#phone.show { display: block; }
+#phone h2 { color: #00ffff; text-align: center; margin-bottom: 15px; }
+#phone button { display: block; width: 100%; padding: 10px; margin: 5px 0; background: #333; color: #fff; border: 1px solid #ff1493; border-radius: 8px; cursor: pointer; }
+#phone button:hover { background: #ff1493; }
+#closePhone { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #ff1493; font-size: 24px; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+<div id="ui">
+  <div>❤ HP: <span id="hp">100</span></div>
+  <div>💰 $<span id="money">500</span></div>
+  <div>⭐ Розыск: <span id="wanted">0</span></div>
+</div>
+<button id="phoneBtn">📱 Телефон</button>
+<div id="phone">
+  <button id="closePhone">×</button>
+  <h2>📱 Телефон</h2>
+  <button onclick="alert('📞 Контакты: Мия, Босс, Такси')">📞 Контакты</button>
+  <button onclick="alert('💬 Новых сообщений: 2')">💬 Сообщения</button>
+  <button onclick="alert('🗺️ Ты в центре Neon City')">🗺️ Карта</button>
+  <button onclick="alert('📻 GAME RADIO играет')">📻 Радио</button>
+  <button onclick="alert('⚙️ Настройки')">⚙️ Настройки</button>
+  <button onclick="document.getElementById('phone').classList.remove('show')">Закрыть</button>
+</div>
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let player = { x: 400, y: 300, size: 20, color: '#ff1493', hp: 100, money: 500, wanted: 0 };
+let keys = {};
+document.addEventListener('keydown', e => keys[e.key] = true);
+document.addEventListener('keyup', e => keys[e.key] = false);
+
+function draw() {
+  ctx.fillStyle = '#1a1a2e';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Дороги
+  ctx.fillStyle = '#333';
+  ctx.fillRect(0, 250, 800, 100);
+  ctx.fillRect(350, 0, 100, 600);
+  
+  // Здания
+  ctx.fillStyle = '#8B4513';
+  ctx.fillRect(50, 50, 150, 150);
+  ctx.fillRect(600, 400, 150, 150);
+  ctx.fillStyle = '#FFD700';
+  ctx.fillRect(100, 150, 30, 50);
+  ctx.fillRect(650, 500, 30, 50);
+  
+  // Игрок
+  ctx.fillStyle = player.color;
+  ctx.fillRect(player.x - player.size/2, player.y - player.size/2, player.size, player.size);
+  
+  // Машина
+  ctx.fillStyle = '#ff0000';
+  ctx.fillRect(200, 300, 60, 30);
+  
+  // Деревья
+  ctx.fillStyle = '#228B22';
+  for (let i = 0; i < 5; i++) {
+    ctx.beginPath();
+    ctx.arc(100 + i*150, 100, 20, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function update() {
+  if (keys['w'] || keys['ArrowUp']) player.y -= 3;
+  if (keys['s'] || keys['ArrowDown']) player.y += 3;
+  if (keys['a'] || keys['ArrowLeft']) player.x -= 3;
+  if (keys['d'] || keys['ArrowRight']) player.x += 3;
+  
+  player.x = Math.max(10, Math.min(790, player.x));
+  player.y = Math.max(10, Math.min(590, player.y));
+  
+  document.getElementById('hp').textContent = player.hp;
+  document.getElementById('money').textContent = player.money;
+  document.getElementById('wanted').textContent = player.wanted;
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+
+document.getElementById('phoneBtn').onclick = () => document.getElementById('phone').classList.add('show');
+document.getElementById('closePhone').onclick = () => document.getElementById('phone').classList.remove('show');
+</script>
+</body>
+</html>`;
+
+const cubeGameHTML = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cube Warfare — CS: Mobile</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; color: #fff; font-family: Arial, sans-serif; overflow: hidden; height: 100vh; }
+#gameCanvas { width: 100%; height: 100%; display: block; background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 60%, #8B4513 60%, #654321 100%); }
+#hud { position: absolute; top: 0; left: 0; right: 0; padding: 10px; display: flex; justify-content: space-between; pointer-events: none; }
+.hud-item { background: rgba(0,0,0,0.7); padding: 8px 15px; border-radius: 8px; font-weight: bold; }
+#hp { color: #ff4444; }
+#kills { color: #00ff00; }
+#deaths { color: #ff8800; }
+#money { color: #ffd700; }
+#menu { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.9); border: 2px solid #00ffff; border-radius: 16px; padding: 30px; text-align: center; }
+#menu h1 { color: #00ffff; margin-bottom: 20px; font-size: 2rem; text-shadow: 0 0 10px #00ffff; }
+#menu button { display: block; width: 250px; padding: 15px; margin: 10px auto; background: linear-gradient(135deg, #00ffff, #0088ff); color: #000; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+#menu button:hover { transform: scale(1.05); box-shadow: 0 0 20px #00ffff; }
+#crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; pointer-events: none; }
+#crosshair::before, #crosshair::after { content: ''; position: absolute; background: #fff; }
+#crosshair::before { width: 2px; height: 20px; left: 9px; }
+#crosshair::after { width: 20px; height: 2px; top: 9px; }
+#controls { position: absolute; bottom: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; pointer-events: none; }
+.ctrl-btn { background: rgba(255,255,255,0.2); border: 2px solid #fff; border-radius: 50%; width: 60px; height: 60px; color: #fff; font-size: 12px; font-weight: bold; pointer-events: auto; display: flex; align-items: center; justify-content: center; }
+#fireBtn { background: rgba(255,0,0,0.5); border-color: #ff0000; width: 80px; height: 80px; font-size: 14px; }
+#deathScreen { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(139,0,0,0.8); display: none; justify-content: center; align-items: center; flex-direction: column; }
+#deathScreen.show { display: flex; }
+#deathScreen h1 { color: #ff0000; font-size: 3rem; margin-bottom: 20px; }
+#respawnTimer { color: #fff; font-size: 1.5rem; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+<div id="crosshair"></div>
+<div id="hud">
+  <div class="hud-item" id="hp">❤ 100 HP</div>
+  <div class="hud-item" id="kills">💀 0</div>
+  <div class="hud-item" id="deaths">☠ 0</div>
+  <div class="hud-item" id="money">$0</div>
+</div>
+<div id="menu">
+  <h1>CS: MOBILE</h1>
+  <button onclick="startGame()">▶ ИГРАТЬ</button>
+  <button onclick="alert('🛒 Магазин: нож, пистолет, винтовка')">🛒 МАГАЗИН</button>
+  <button onclick="alert('🎒 Инвентарь пуст')">🎒 ИНВЕНТАРЬ</button>
+  <button onclick="alert('🗺️ Карты: Dust2, Mirage, Inferno')">🗺️ ВЫБОР КАРТЫ</button>
+  <button onclick="alert('📦 Кейсы со скинами скоро!')">📦 КЕЙСЫ</button>
+</div>
+<div id="controls">
+  <div style="display: flex; gap: 10px;">
+    <div class="ctrl-btn">JUMP</div>
+    <div class="ctrl-btn">AIM</div>
+  </div>
+  <div style="display: flex; gap: 10px;">
+    <div class="ctrl-btn">RELOAD</div>
+    <div class="ctrl-btn" id="fireBtn">ОГОНЬ</div>
+  </div>
+</div>
+<div id="deathScreen">
+  <h1>ВЫ УБИТЫ</h1>
+  <div id="respawnTimer">Возрождение: 3.0</div>
+</div>
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let gameRunning = false;
+let player = { x: 400, y: 300, hp: 100, kills: 0, deaths: 0, money: 0 };
+let enemies = [];
+let bullets = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function startGame() {
+  document.getElementById('menu').style.display = 'none';
+  gameRunning = true;
+  spawnEnemy();
+  loop();
+}
+
+function spawnEnemy() {
+  enemies.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height * 0.6,
+    size: 30,
+    hp: 100,
+    color: '#ff4444'
+  });
+}
+
+function shoot(tx, ty) {
+  if (!gameRunning) return;
+  bullets.push({ x: player.x, y: player.y, tx: tx, ty: ty, life: 10 });
+  
+  enemies.forEach((e, i) => {
+    const dist = Math.hypot(e.x - tx, e.y - ty);
+    if (dist < 40) {
+      e.hp -= 50;
+      if (e.hp <= 0) {
+        enemies.splice(i, 1);
+        player.kills++;
+        player.money += 100;
+        updateHUD();
+        spawnEnemy();
+      }
+    }
+  });
+}
+
+canvas.addEventListener('click', e => {
+  const rect = canvas.getBoundingClientRect();
+  shoot(e.clientX - rect.left, e.clientY - rect.top);
+});
+
+function updateHUD() {
+  document.getElementById('hp').textContent = '❤ ' + player.hp + ' HP';
+  document.getElementById('kills').textContent = '💀 ' + player.kills;
+  document.getElementById('deaths').textContent = '☠ ' + player.deaths;
+  document.getElementById('money').textContent = '$' + player.money;
+}
+
+function draw() {
+  ctx.fillStyle = '#87CEEB';
+  ctx.fillRect(0, 0, canvas.width, canvas.height * 0.6);
+  ctx.fillStyle = '#8B4513';
+  ctx.fillRect(0, canvas.height * 0.6, canvas.width, canvas.height * 0.4);
+  
+  // Игрок
+  ctx.fillStyle = '#00ff00';
+  ctx.fillRect(player.x - 15, player.y - 15, 30, 30);
+  
+  // Враги
+  enemies.forEach(e => {
+    ctx.fillStyle = e.color;
+    ctx.fillRect(e.x - e.size/2, e.y - e.size/2, e.size, e.size);
+    ctx.fillStyle = '#fff';
+    ctx.font = '12px Arial';
+    ctx.fillText(e.hp + ' HP', e.x - 20, e.y - 20);
+  });
+  
+  // Пули
+  bullets.forEach((b, i) => {
+    ctx.fillStyle = '#ffff00';
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, 3, 0, Math.PI*2);
+    ctx.fill();
+    b.life--;
+    if (b.life <= 0) bullets.splice(i, 1);
+  });
+}
+
+function loop() {
+  if (!gameRunning) return;
+  draw();
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('fireBtn').onclick = () => {
+  shoot(canvas.width/2, canvas.height/2);
+};
+</script>
+</body>
+</html>`;
+
+        // ===== ФУНКЦИИ МОДАЛЬНЫХ ОКОН =====
+        function openGame(game) {
+            const modalId = game + 'Modal';
+            const iframeId = game + 'Frame';
+            const modal = document.getElementById(modalId);
+            const iframe = document.getElementById(iframeId);
+            const html = game === 'neon' ? neonGameHTML : cubeGameHTML;
+            const blob = new Blob([html], {type: 'text/html'});
+            iframe.src = URL.createObjectURL(blob);
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeGame(modalId) {
+            const modal = document.getElementById(modalId);
+            const iframe = modal.querySelector('iframe');
+            iframe.src = 'about:blank';
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Закрытие по клику вне модалки
+        document.querySelectorAll('.game-modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeGame(modal.id);
+            });
+        });
+        
+        // Закрытие по ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.game-modal.show').forEach(m => closeGame(m.id));
+            }
+        });
+        
         // ===== ЗВЁЗДНЫЙ ФОН =====
         const canvas = document.getElementById('stars-canvas');
         const ctx = canvas.getContext('2d');
@@ -687,7 +878,7 @@
                 star.opacity = Math.max(0.2, Math.min(1, star.opacity));
                 star.y += star.speed;
                 if (star.y > canvas.height) { star.y = 0; star.x = Math.random()*canvas.width; }
-                ctx.fillStyle = `rgba(255,255,255,${star.opacity})`;
+                ctx.fillStyle = \`rgba(255,255,255,\${star.opacity})\`;
                 ctx.beginPath(); ctx.arc(star.x, star.y, star.size, 0, Math.PI*2); ctx.fill();
             });
             requestAnimationFrame(animateStars);
@@ -696,7 +887,7 @@
         window.addEventListener('resize', () => { resizeCanvas(); createStars(); });
         
         // ===== ПЕЧАТАЮЩИЙСЯ ТЕКСТ =====
-        const phrases = ["Создаём игры мечты...", "Пишем код с любовью...", "Тестируем на прочность...", "Готовим релизы...", "PyOS Team в деле! 🚀", "Вдохновляемся Valve, Rockstar и Nintendo..."];
+        const phrases = ["Создаём игры мечты...", "Пишем код с любовью...", "Тестируем на прочность...", "Готовим релизы...", "PyOS Team в деле! 🚀", "Вдохновляемся Valve, Rockstar и Nintendo...", "🎮 Neon City и Cube Warfare playable прямо на сайте!"];
         let phraseIndex = 0, charIndex = 0, isDeleting = false;
         const typingEl = document.getElementById('typing');
         function typeEffect() {
@@ -766,27 +957,20 @@
             const el = document.getElementById('ach-'+id);
             if (el) el.classList.add('unlocked');
             const popup = document.getElementById('achPopup');
-            popup.innerHTML = `🏆 Ачивка разблокирована!<br><b>${title}</b>`;
+            popup.innerHTML = \`🏆 Ачивка разблокирована!<br><b>\${title}</b>\`;
             popup.classList.add('show');
             setTimeout(() => popup.classList.remove('show'), 3000);
             document.getElementById('achCount').textContent = unlockedAch.size;
             localStorage.setItem('pyos_achievements', JSON.stringify([...unlockedAch]));
         }
-        // Загрузка сохранённых ачивок
         try {
             const saved = JSON.parse(localStorage.getItem('pyos_achievements') || '[]');
-            saved.forEach(id => {
-                unlockedAch.add(id);
-                const el = document.getElementById('ach-'+id);
-                if (el) el.classList.add('unlocked');
-            });
+            saved.forEach(id => { unlockedAch.add(id); const el = document.getElementById('ach-'+id); if (el) el.classList.add('unlocked'); });
             document.getElementById('achCount').textContent = unlockedAch.size;
         } catch(e) {}
         
-        // Ачивка: Добро пожаловать
         setTimeout(() => unlockAch('welcome', 'Добро пожаловать'), 1000);
         
-        // Ачивка: Исследователь (проскроллил до конца)
         let scrollAchDone = false;
         window.addEventListener('scroll', () => {
             if (!scrollAchDone && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
@@ -794,25 +978,20 @@
             }
         });
         
-        // Ачивка: Любопытный (7 кликов по логотипу)
         let logoClicks = 0;
         document.getElementById('logo').addEventListener('click', () => {
             logoClicks++;
             if (logoClicks === 3) showQuote("Секретный факт: PyOS написан на Python, как и подсказывает название! 🐍", "PyOS Team");
             if (logoClicks === 5) showQuote("Ты нашёл половину пути к секрету! Ещё 2 клика...", "???");
-            if (logoClicks === 7) {
-                unlockAch('logo', 'Любопытный');
-                showQuote("🎉 СЕКРЕТ РАЗБЛОКИРОВАН! Ты настоящий исследователь. Кодовое слово: PYOS2026", "PyOS Team");
-            }
+            if (logoClicks === 7) { unlockAch('logo', 'Любопытный'); showQuote("🎉 СЕКРЕТ РАЗБЛОКИРОВАН! Кодовое слово: PYOS2026", "PyOS Team"); }
         });
         
-        // ===== ЦИТАТЫ ПРИ КЛИКЕ НА ОТСЫЛКИ =====
         let quoteClicks = 0;
         document.querySelectorAll('.ref-item').forEach(item => {
             item.addEventListener('click', () => {
                 const quote = item.dataset.quote;
                 const author = item.dataset.author;
-                showQuote(`"${quote}"`, author);
+                showQuote(\`"\${quote}"\`, author);
                 quoteClicks++;
                 if (quoteClicks === 3) unlockAch('quote', 'Цитатник');
             });
@@ -820,7 +999,7 @@
         
         function showQuote(text, author) {
             const popup = document.getElementById('quotePopup');
-            popup.innerHTML = `${text}<div class="quote-author">— ${author}</div>`;
+            popup.innerHTML = \`\${text}<div class="quote-author">— \${author}</div>\`;
             popup.classList.add('show');
             setTimeout(() => popup.classList.remove('show'), 4000);
         }
@@ -831,10 +1010,11 @@
         let terminalUsed = false;
         
         const commands = {
-            help: () => `Доступные команды:
+            help: () => \`Доступные команды:
   help      - показать список команд
   about     - о команде PyOS
   games     - список наших игр
+  play      - запустить игру (neon/cube)
   matrix    - включить режим Матрицы 🟢
   retro     - включить ретро-стиль Windows 95
   hack      - взломать Пентагон (шутка)
@@ -843,32 +1023,30 @@
   konami    - активировать Konami Code
   easter    - показать все пасхалки
   version   - версия сайта
-  exit      - выйти из терминала`,
-            about: () => `PyOS Team — независимая студия разработки.
+  exit      - выйти из режимов\`,
+            about: () => \`PyOS Team — независимая студия разработки.
 Мы создаём игры и софт с душой.
 Вдохновляемся: Valve, Rockstar, Nintendo, Mojang, Toby Fox.
-Email: pyos_official@mail.ru`,
-            games: () => `🎮 Наши продукты:
-  🌆 Neon City 1     — 2D экшен (скоро на PC!)
+Email: pyos_official@mail.ru\`,
+            games: () => \`🎮 Наши продукты:
+  🌆 Neon City 1     — 2D экшен (ИГРАЙ ПРЯМО НА САЙТЕ!)
   💻 PyOS            — симулятор ОС в стиле Win95
   🎨 Pixel Box       — 2D песочница
   🚗 Future Drive    — гонки Frutiger Aero
-  🎯 Cube Warfare    — мобильный шутер
-  🌐 Optical Browser — быстрый браузер`,
-            matrix: () => {
-                document.getElementById('matrix-canvas').style.display = 'block';
-                document.body.classList.add('matrix-mode');
-                startMatrix();
-                return '🟢 Матрица активирована. Введи "exit" чтобы выйти.';
+  🎯 Cube Warfare    — мобильный шутер (ИГРАЙ ПРЯМО НА САЙТЕ!)
+  🌐 Optical Browser — быстрый браузер\`,
+            play: (args) => {
+                const game = (args[1] || '').toLowerCase();
+                if (game === 'neon') { openGame('neon'); return '🌆 Запускаю Neon City 1...'; }
+                if (game === 'cube') { openGame('cube'); return '🎯 Запускаю Cube Warfare...'; }
+                return 'Использование: play neon или play cube';
             },
-            retro: () => {
-                document.body.classList.toggle('retro-mode');
-                return document.body.classList.contains('retro-mode') ? '💾 Ретро-режим Windows 95 активирован!' : '🖥️ Возврат к современному виду';
-            },
-            hack: () => `Инициализация взлома Пентагона...
+            matrix: () => { document.getElementById('matrix-canvas').style.display = 'block'; document.body.classList.add('matrix-mode'); startMatrix(); return '🟢 Матрица активирована. Введи "exit" чтобы выйти.'; },
+            retro: () => { document.body.classList.toggle('retro-mode'); return document.body.classList.contains('retro-mode') ? '💾 Ретро-режим Windows 95 активирован!' : '🖥️ Возврат к современному виду'; },
+            hack: () => \`Инициализация взлома Пентагона...
 ████████████████████ 100%
 Шучу! Мы же хорошие ребята 😄
-Но ачивку "Хакер" ты получил!`,
+Но ачивку "Хакер" ты получил!\`,
             clear: () => { termOutput.textContent = ''; return ''; },
             quote: () => {
                 const quotes = [
@@ -884,37 +1062,40 @@ Email: pyos_official@mail.ru`,
                     ['Finish Him!', 'Mortal Kombat'],
                 ];
                 const q = quotes[Math.floor(Math.random()*quotes.length)];
-                return `"${q[0]}"\n— ${q[1]}`;
+                return \`"\${q[0]}"\\n— \${q[1]}\`;
             },
             konami: () => { triggerKonami(); return '🎮 Konami Code активирован!'; },
-            easter: () => `🥚 Пасхалки на сайте:
+            easter: () => \`🥚 Пасхалки на сайте:
   1. Кликни на логотип 7 раз
   2. Введи Konami Code: ↑↑↓↓←→←→BA
   3. Кликни на 3 карточки отсылок
   4. Поиграй в "Поймай баг"
   5. Введи команду в терминале
   6. Проскролль до конца сайта
-  7. Открой консоль браузера (F12)`,
-            version: () => `PyOS Team Website v1.2.0
-Build: 2026.11.27
+  7. Открой консоль браузера (F12)
+  8. НАЖМИ "ИГРАТЬ" НА NEON CITY ИЛИ CUBE WARFARE!\`,
+            version: () => \`PyOS Team Website v1.3.0
+Build: 2026.11.28
 Engine: Pure HTML/CSS/JS
-Inspired by: Steam, GitHub Pages`,
+Games: Neon City v8, Cube Warfare CS:Mobile
+Inspired by: Steam, GitHub Pages\`,
             exit: () => { document.getElementById('matrix-canvas').style.display='none'; document.body.classList.remove('matrix-mode','retro-mode'); return 'Выход...'; },
         };
         
         termInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
-                const cmd = termInput.value.trim().toLowerCase();
+                const parts = termInput.value.trim().split(/\\s+/);
+                const cmd = parts[0].toLowerCase();
                 termInput.value = '';
                 if (!terminalUsed) { terminalUsed = true; unlockAch('terminal', 'Хакер'); }
-                termOutput.textContent += `C:\\PyOS> ${cmd}\n`;
+                termOutput.textContent += \`C:\\\\PyOS> \${parts.join(' ')}\\n\`;
                 if (commands[cmd]) {
-                    const result = commands[cmd]();
-                    if (result) termOutput.textContent += result + '\n';
+                    const result = commands[cmd](parts);
+                    if (result) termOutput.textContent += result + '\\n';
                 } else if (cmd) {
-                    termOutput.textContent += `'${cmd}' не является командой. Введите 'help'.\n`;
+                    termOutput.textContent += \`'\${cmd}' не является командой. Введите 'help'.\\n\`;
                 }
-                termOutput.textContent += '\n';
+                termOutput.textContent += '\\n';
                 termOutput.scrollTop = termOutput.scrollHeight;
             }
         });
@@ -936,11 +1117,7 @@ Inspired by: Steam, GitHub Pages`,
                 if (bugTime <= 0) {
                     clearInterval(bugTimer); clearInterval(bugInterval);
                     game.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100%;color:#00ffff;font-size:1.5rem;">Игра окончена! Счёт: ' + bugScore + '</div>';
-                    if (bugScore > bugRecord) {
-                        bugRecord = bugScore;
-                        localStorage.setItem('bugRecord', bugRecord);
-                        document.getElementById('bugRecord').textContent = bugRecord;
-                    }
+                    if (bugScore > bugRecord) { bugRecord = bugScore; localStorage.setItem('bugRecord', bugRecord); document.getElementById('bugRecord').textContent = bugRecord; }
                     if (bugScore >= 10) unlockAch('bug', 'Баг-хантер');
                 }
             }, 1000);
@@ -952,12 +1129,7 @@ Inspired by: Steam, GitHub Pages`,
                 bug.textContent = ['🐛','🐜','🪲','🦟','🕷️'][Math.floor(Math.random()*5)];
                 bug.style.left = Math.random()*(game.offsetWidth-40) + 'px';
                 bug.style.top = Math.random()*(game.offsetHeight-40) + 'px';
-                bug.onclick = () => {
-                    bugScore++;
-                    document.getElementById('bugScore').textContent = bugScore;
-                    bug.remove();
-                    if (bugScore >= 10) unlockAch('bug', 'Баг-хантер');
-                };
+                bug.onclick = () => { bugScore++; document.getElementById('bugScore').textContent = bugScore; bug.remove(); if (bugScore >= 10) unlockAch('bug', 'Баг-хантер'); };
                 game.appendChild(bug);
                 setTimeout(() => { if (bug.parentNode) bug.remove(); }, 1500);
             }, 600);
@@ -967,31 +1139,24 @@ Inspired by: Steam, GitHub Pages`,
         const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
         let konamiIndex = 0;
         document.addEventListener('keydown', (e) => {
-            if (e.code === konamiCode[konamiIndex]) {
-                konamiIndex++;
-                if (konamiIndex === konamiCode.length) {
-                    triggerKonami();
-                    konamiIndex = 0;
-                }
-            } else { konamiIndex = 0; }
+            if (e.code === konamiCode[konamiIndex]) { konamiIndex++; if (konamiIndex === konamiCode.length) { triggerKonami(); konamiIndex = 0; } }
+            else { konamiIndex = 0; }
         });
         
         function triggerKonami() {
             document.getElementById('konamiOverlay').classList.add('show');
             unlockAch('konami', 'Олдскульщик');
-            // Запускаем конфетти
             for (let i = 0; i < 50; i++) {
                 setTimeout(() => {
                     const conf = document.createElement('div');
                     conf.textContent = ['🎉','🎊','✨','⭐','🌟'][Math.floor(Math.random()*5)];
-                    conf.style.cssText = `position:fixed;top:-50px;left:${Math.random()*100}%;font-size:2rem;z-index:10000;pointer-events:none;animation:fall ${2+Math.random()*2}s linear forwards;`;
+                    conf.style.cssText = \`position:fixed;top:-50px;left:\${Math.random()*100}%;font-size:2rem;z-index:10000;pointer-events:none;animation:fall \${2+Math.random()*2}s linear forwards;\`;
                     document.body.appendChild(conf);
                     setTimeout(() => conf.remove(), 4000);
                 }, i*50);
             }
         }
         
-        // Добавляем анимацию падения для конфетти
         const style = document.createElement('style');
         style.textContent = '@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }';
         document.head.appendChild(style);
@@ -1006,7 +1171,6 @@ Inspired by: Steam, GitHub Pages`,
             const fontSize = 14;
             const columns = mc.width / fontSize;
             const drops = Array(Math.floor(columns)).fill(1);
-            
             clearInterval(matrixInterval);
             matrixInterval = setInterval(() => {
                 mctx.fillStyle = 'rgba(0,0,0,0.05)';
@@ -1029,6 +1193,7 @@ Inspired by: Steam, GitHub Pages`,
         console.log('%c📦 Продуктов: 6 | 🐛 Багов: ∞ | ☕ Кофе: много', 'font-size: 12px; color: #888;');
         console.log('%c🥚 Попробуй Konami Code: ↑↑↓↓←→←→BA', 'font-size: 12px; color: #ffd700;');
         console.log('%c🎮 Вдохновлено: Valve, Rockstar, Nintendo, Mojang, Toby Fox, CDPR', 'font-size: 12px; color: #00ffff;');
+        console.log('%c🎯 Neon City и Cube Warfare теперь играбельны прямо на сайте!', 'font-size: 12px; color: #ff1493;');
     </script>
 </body>
 </html>
