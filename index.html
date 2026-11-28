@@ -26,8 +26,8 @@ nav a{color:#ccc;text-decoration:none;font-size:0.9rem;transition:color 0.3s;pos
 nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#00ffff;transition:width 0.3s}
 nav a:hover{color:#00ffff}
 nav a:hover::after{width:100%}
-#themeToggle,#searchToggle{background:none;border:2px solid #00ffff;color:#00ffff;padding:8px 15px;border-radius:20px;cursor:pointer;font-size:0.9rem;transition:all 0.3s}
-#themeToggle:hover,#searchToggle:hover{background:#00ffff;color:#000}
+#themeToggle,#searchToggle,#userBtn{background:none;border:2px solid #00ffff;color:#00ffff;padding:8px 15px;border-radius:20px;cursor:pointer;font-size:0.9rem;transition:all 0.3s}
+#themeToggle:hover,#searchToggle:hover,#userBtn:hover{background:#00ffff;color:#000}
 #searchBox{display:none;position:absolute;top:70px;right:20px;background:rgba(0,0,0,0.9);border:2px solid #00ffff;border-radius:12px;padding:15px;z-index:200}
 body.light-theme #searchBox{background:rgba(255,255,255,0.95)}
 #searchBox input{background:transparent;border:1px solid #00ffff;color:#fff;padding:10px;border-radius:8px;width:250px;font-size:1rem;outline:none}
@@ -75,8 +75,8 @@ body.light-theme #searchBox{background:rgba(255,255,255,0.95)}
 .product-platforms{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}
 .platform-badge{padding:3px 10px;background:rgba(255,255,255,0.05);border-radius:6px;font-size:0.75rem;color:#888;transition:all 0.3s}
 .product-card:hover .platform-badge{background:rgba(0,255,255,0.1);color:#00ffff}
-.team-section,.blog-section,.roadmap-section,.gallery-section,.faq-section,.reviews-section,.detailed-stats-section,.partners-section,.careers-section,.contact-section,.tech-section,.poll-section,.achievements-site-section{background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,255,0.2);border-radius:20px;padding:40px 20px;margin-bottom:50px}
-body.light-theme .team-section,body.light-theme .blog-section,body.light-theme .roadmap-section,body.light-theme .gallery-section,body.light-theme .faq-section,body.light-theme .reviews-section,body.light-theme .detailed-stats-section,body.light-theme .partners-section,body.light-theme .careers-section,body.light-theme .contact-section,body.light-theme .tech-section,body.light-theme .poll-section,body.light-theme .achievements-site-section{background:rgba(0,0,0,0.05)}
+.team-section,.blog-section,.roadmap-section,.gallery-section,.faq-section,.reviews-section,.detailed-stats-section,.partners-section,.careers-section,.contact-section,.tech-section,.poll-section,.achievements-site-section,.event-section,.boxes-section,.inventory-section{background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,255,0.2);border-radius:20px;padding:40px 20px;margin-bottom:50px}
+body.light-theme .team-section,body.light-theme .blog-section,body.light-theme .roadmap-section,body.light-theme .gallery-section,body.light-theme .faq-section,body.light-theme .reviews-section,body.light-theme .detailed-stats-section,body.light-theme .partners-section,body.light-theme .careers-section,body.light-theme .contact-section,body.light-theme .tech-section,body.light-theme .poll-section,body.light-theme .achievements-site-section,body.light-theme .event-section,body.light-theme .boxes-section,body.light-theme .inventory-section{background:rgba(0,0,0,0.05)}
 .team-grid,.blog-grid,.gallery-grid,.partners-grid,.careers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:25px}
 .team-member,.blog-post,.gallery-item,.partner-card,.career-card{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:20px;transition:all 0.3s}
 body.light-theme .team-member,body.light-theme .blog-post,body.light-theme .gallery-item,body.light-theme .partner-card,body.light-theme .career-card{background:rgba(255,255,255,0.8)}
@@ -143,8 +143,6 @@ footer a:hover{color:#00ffff}
 .konami-text{font-size:3rem;color:#00ffff;text-align:center;animation:rainbow 2s linear infinite}
 @keyframes rainbow{0%{color:#ff0000}16%{color:#ff8800}33%{color:#ffff00}50%{color:#00ff00}66%{color:#00ffff}83%{color:#0088ff}100%{color:#ff00ff}}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-
-/* НОВЫЕ СЕКЦИИ */
 .tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:25px}
 .tech-item{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:20px;text-align:center;transition:all 0.3s}
 body.light-theme .tech-item{background:rgba(255,255,255,0.8)}
@@ -180,6 +178,70 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 #chatInput{display:flex;padding:10px;border-top:1px solid rgba(0,255,255,0.2)}
 #chatInput input{flex:1;background:transparent;border:none;color:#fff;padding:10px;outline:none;font-size:0.9rem}
 #chatInput button{background:#00ffff;color:#000;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:bold}
+
+/* НОВЫЕ СТИЛИ ДЛЯ ИВЕНТА, БОКСОВ И РЕГИСТРАЦИИ */
+.event-banner{background:linear-gradient(135deg,#ff1493,#00ffff);border-radius:16px;padding:30px;text-align:center;margin-bottom:30px;position:relative;overflow:hidden;animation:eventGlow 2s ease-in-out infinite alternate}
+@keyframes eventGlow{from{box-shadow:0 0 20px rgba(255,20,147,0.5)}to{box-shadow:0 0 40px rgba(0,255,255,0.5)}}
+.event-banner h2{font-size:2rem;color:#fff;margin-bottom:10px;text-shadow:0 0 10px rgba(0,0,0,0.5)}
+.event-banner p{color:#fff;font-size:1.1rem;margin-bottom:15px}
+.event-timer{display:flex;justify-content:center;gap:15px;margin:20px 0}
+.event-time-block{background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:12px;padding:15px 20px;min-width:80px}
+.event-time-value{font-size:2rem;font-weight:900;color:#fff;font-family:'Courier New',monospace}
+.event-time-label{font-size:0.8rem;color:#fff;text-transform:uppercase}
+.event-prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px}
+.event-prize{background:rgba(255,255,255,0.2);border-radius:12px;padding:15px;text-align:center;backdrop-filter:blur(10px)}
+.event-prize-icon{font-size:2.5rem;margin-bottom:10px}
+.event-prize-name{color:#fff;font-weight:bold;font-size:0.9rem}
+.auth-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:10001;display:none;justify-content:center;align-items:center}
+.auth-modal.show{display:flex}
+.auth-content{background:#0a0a1a;border:2px solid #00ffff;border-radius:16px;padding:40px;max-width:400px;width:90%;position:relative}
+.auth-content h2{color:#00ffff;text-align:center;margin-bottom:20px}
+.auth-content input{width:100%;padding:12px;margin:10px 0;background:rgba(0,0,0,0.5);border:1px solid rgba(0,255,255,0.3);border-radius:8px;color:#fff;font-size:1rem;outline:none}
+.auth-content input:focus{border-color:#00ffff}
+.auth-content button{width:100%;padding:12px;margin:10px 0;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:8px;color:#fff;font-size:1rem;font-weight:bold;cursor:pointer;transition:transform 0.3s}
+.auth-content button:hover{transform:scale(1.05)}
+.auth-close{position:absolute;top:15px;right:15px;background:none;border:none;color:#ff1493;font-size:1.5rem;cursor:pointer}
+.auth-switch{text-align:center;color:#888;margin-top:15px}
+.auth-switch a{color:#00ffff;cursor:pointer;text-decoration:underline}
+.user-panel{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:20px;margin-bottom:20px}
+.user-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.user-name{color:#00ffff;font-weight:bold;font-size:1.1rem}
+.user-coins{color:#ffd700;font-weight:bold}
+.user-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.user-stat{background:rgba(0,0,0,0.3);padding:10px;border-radius:8px}
+.user-stat-value{color:#00ffff;font-size:1.3rem;font-weight:bold}
+.user-stat-label{color:#888;font-size:0.8rem}
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:25px}
+.box-card{background:rgba(0,0,0,0.3);border:2px solid rgba(0,255,255,0.3);border-radius:16px;padding:25px;text-align:center;transition:all 0.3s;cursor:pointer}
+body.light-theme .box-card{background:rgba(255,255,255,0.8)}
+.box-card:hover{transform:translateY(-5px);border-color:#ff1493;box-shadow:0 10px 30px rgba(255,20,147,0.3)}
+.box-icon{font-size:4rem;margin-bottom:15px;animation:boxFloat 3s ease-in-out infinite}
+@keyframes boxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.box-name{color:#00ffff;font-weight:bold;font-size:1.1rem;margin-bottom:10px}
+.box-price{color:#ffd700;font-size:0.9rem;margin-bottom:15px}
+.box-button{background:linear-gradient(135deg,#00ffff,#ff1493);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer;transition:transform 0.3s}
+.box-button:hover{transform:scale(1.05)}
+.box-button:disabled{background:#555;cursor:not-allowed}
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:25px}
+.inventory-item{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:15px;text-align:center;transition:all 0.3s}
+body.light-theme .inventory-item{background:rgba(255,255,255,0.8)}
+.inventory-item:hover{border-color:#ff1493;transform:scale(1.05)}
+.inventory-icon{font-size:2.5rem;margin-bottom:10px}
+.inventory-name{color:#00ffff;font-size:0.9rem;font-weight:bold}
+.inventory-rarity{font-size:0.75rem;margin-top:5px}
+.rarity-common{color:#888}
+.rarity-rare{color:#0096ff}
+.rarity-epic{color:#a855f7}
+.rarity-legendary{color:#ffd700}
+.coupon-code{background:rgba(0,0,0,0.5);border:2px dashed #00ffff;border-radius:8px;padding:15px;text-align:center;margin:15px 0;font-family:'Courier New',monospace;font-size:1.2rem;color:#00ffff;letter-spacing:2px}
+.box-opening{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:10002;display:none;justify-content:center;align-items:center;flex-direction:column}
+.box-opening.show{display:flex}
+.box-opening-content{text-align:center;animation:boxOpen 1s ease-out}
+@keyframes boxOpen{0%{transform:scale(0) rotate(0deg)}50%{transform:scale(1.2) rotate(180deg)}100%{transform:scale(1) rotate(360deg)}}
+.box-opening-icon{font-size:8rem;margin-bottom:20px}
+.box-opening-name{color:#00ffff;font-size:2rem;font-weight:bold;margin-bottom:10px}
+.box-opening-rarity{font-size:1.2rem;margin-bottom:20px}
+.box-opening-close{background:linear-gradient(135deg,#00ffff,#ff1493);color:#fff;border:none;padding:15px 30px;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer}
 @media(max-width:768px){.hero h1{font-size:2.2rem}.logo{font-size:1.5rem}nav{display:none}.time-value{font-size:2rem}.time-block{min-width:70px;padding:12px}.section-title{font-size:1.6rem}.stat-number{font-size:2rem}#chatWindow{width:90%;right:5%}}
 </style>
 </head>
@@ -193,26 +255,44 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="logo" id="logo">PyOS<span>Team</span></div>
 <nav>
 <a href="#products">Продукты</a>
+<a href="#event">Ивент</a>
+<a href="#boxes">Боксы</a>
+<a href="#inventory">Инвентарь</a>
 <a href="#team">Команда</a>
 <a href="#tech">Технологии</a>
 <a href="#blog">Блог</a>
 <a href="#roadmap">Планы</a>
 <a href="#poll">Опрос</a>
-<a href="#gallery">Галерея</a>
-<a href="#faq">FAQ</a>
-<a href="#reviews">Отзывы</a>
-<a href="#stats">Статистика</a>
-<a href="#partners">Партнёры</a>
-<a href="#careers">Вакансии</a>
 <a href="#achievements-site">Ачивки</a>
 <a href="#contact">Контакты</a>
 <button id="searchToggle">🔍</button>
 <button id="themeToggle">🌙</button>
+<button id="userBtn" onclick="openAuth()">👤 Войти</button>
 </nav>
 <div id="searchBox">
 <input type="text" id="searchInput" placeholder="Поиск по сайту...">
 </div>
 </header>
+
+<!-- ИВЕНТ БАННЕР -->
+<section class="event-section" id="event">
+<div class="event-banner">
+<h2>🎉 ИВЕНТ: 20 ПОДПИСЧИКОВ! 🎉</h2>
+<p>Празднуем вместе с нами! Эксклюзивные награды, боксы и купоны!</p>
+<div class="event-timer">
+<div class="event-time-block"><div class="event-time-value" id="eventDays">00</div><div class="event-time-label">Дней</div></div>
+<div class="event-time-block"><div class="event-time-value" id="eventHours">00</div><div class="event-time-label">Часов</div></div>
+<div class="event-time-block"><div class="event-time-value" id="eventMinutes">00</div><div class="event-time-label">Минут</div></div>
+<div class="event-time-block"><div class="event-time-value" id="eventSeconds">00</div><div class="event-time-label">Секунд</div></div>
+</div>
+<div class="event-prizes">
+<div class="event-prize"><div class="event-prize-icon">🎁</div><div class="event-prize-name">Легендарный бокс</div></div>
+<div class="event-prize"><div class="event-prize-icon">💰</div><div class="event-prize-name">1000 монет</div></div>
+<div class="event-prize"><div class="event-prize-icon">🎟️</div><div class="event-prize-name">Купон -50%</div></div>
+<div class="event-prize"><div class="event-prize-icon">⭐</div><div class="event-prize-name">VIP статус</div></div>
+</div>
+</div>
+</section>
 
 <section class="hero">
 <h1>PyOS Team</h1>
@@ -237,6 +317,21 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="time-block"><div class="time-value" id="seconds">00</div><div class="time-label">Секунд</div></div>
 </div>
 </section>
+
+<!-- ПАНЕЛЬ ПОЛЬЗОВАТЕЛЯ -->
+<div id="userPanel" style="display:none">
+<div class="user-panel">
+<div class="user-info">
+<div class="user-name">👤 <span id="userName">Гость</span></div>
+<div class="user-coins">💰 <span id="userCoins">0</span> монет</div>
+</div>
+<div class="user-stats">
+<div class="user-stat"><div class="user-stat-value" id="userBoxes">0</div><div class="user-stat-label">Боксов открыто</div></div>
+<div class="user-stat"><div class="user-stat-value" id="userItems">0</div><div class="user-stat-label">Предметов</div></div>
+<div class="user-stat"><div class="user-stat-value" id="userAch">0</div><div class="user-stat-label">Ачивок</div></div>
+</div>
+</div>
+</div>
 
 <h2 class="section-title" id="products">Наши <span>продукты</span></h2>
 <div class="products">
@@ -302,7 +397,6 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 </div>
 </div>
 
-<!-- СЕКЦИЯ КОМАНДЫ (ИСПРАВЛЕНА) -->
 <section class="team-section" id="team">
 <h2 class="section-title">Наша <span>команда</span> 👥</h2>
 <p style="text-align:center;color:#888;margin-bottom:20px">Люди, которые создают магию</p>
@@ -311,13 +405,13 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="team-avatar">👨‍💻</div>
 <div class="team-name">iam banane</div>
 <div class="team-role">Программист / Администратор</div>
-<p style="color:#bbb;margin-top:10px;font-size:0.9rem;text-align:center">Ведущий разработчик PyOS Team. Создаёт игры, пишет код и управляет проектами. Вдохновляется киберпанком и ретро-эстетикой.</p>
+<p style="color:#bbb;margin-top:10px;font-size:0.9rem;text-align:center">Ведущий разработчик PyOS Team. Создаёт игры, пишет код и управляет проектами.</p>
 </div>
 <div class="team-member">
 <div class="team-avatar">🎨</div>
 <div class="team-name">Артём</div>
 <div class="team-role">Game Designer / Artist</div>
-<p style="color:#bbb;margin-top:10px;font-size:0.9rem;text-align:center">Рисует текстуры и придумывает механики. Фанат пиксель-арта и ретро-графики.</p>
+<p style="color:#bbb;margin-top:10px;font-size:0.9rem;text-align:center">Рисует текстуры и придумывает механики. Фанат пиксель-арта.</p>
 </div>
 <div class="team-member">
 <div class="team-avatar">🎵</div>
@@ -334,7 +428,6 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 </div>
 </section>
 
-<!-- НОВАЯ СЕКЦИЯ: ТЕХНОЛОГИИ -->
 <section class="tech-section" id="tech">
 <h2 class="section-title">Наши <span>технологии</span> ⚙️</h2>
 <p style="text-align:center;color:#888;margin-bottom:20px">Инструменты, которые мы используем</p>
@@ -350,31 +443,18 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 </div>
 </section>
 
-<!-- НОВАЯ СЕКЦИЯ: ОПРОС -->
 <section class="poll-section" id="poll">
 <h2 class="section-title">Опрос <span>сообщества</span> 📊</h2>
 <p style="text-align:center;color:#888;margin-bottom:20px">Какую игру вы ждёте больше всего?</p>
 <div class="poll-container">
 <div class="poll-question">Какой наш продукт вам наиболее интересен?</div>
-<div class="poll-option" onclick="vote(this, 0)">
-<span>🌆 Neon City 1 PC</span>
-<span class="poll-percent">0%</span>
-</div>
+<div class="poll-option" onclick="vote(this, 0)"><span>🌆 Neon City 1 PC</span><span class="poll-percent">0%</span></div>
 <div class="poll-bar"><div class="poll-bar-fill" style="width:0%"></div></div>
-<div class="poll-option" onclick="vote(this, 1)">
-<span>🎯 Cube Warfare Мультиплеер</span>
-<span class="poll-percent">0%</span>
-</div>
+<div class="poll-option" onclick="vote(this, 1)"><span>🎯 Cube Warfare Мультиплеер</span><span class="poll-percent">0%</span></div>
 <div class="poll-bar"><div class="poll-bar-fill" style="width:0%"></div></div>
-<div class="poll-option" onclick="vote(this, 2)">
-<span>🚗 Future Drive</span>
-<span class="poll-percent">0%</span>
-</div>
+<div class="poll-option" onclick="vote(this, 2)"><span>🚗 Future Drive</span><span class="poll-percent">0%</span></div>
 <div class="poll-bar"><div class="poll-bar-fill" style="width:0%"></div></div>
-<div class="poll-option" onclick="vote(this, 3)">
-<span>🌐 Optical Browser</span>
-<span class="poll-percent">0%</span>
-</div>
+<div class="poll-option" onclick="vote(this, 3)"><span>🌐 Optical Browser</span><span class="poll-percent">0%</span></div>
 <div class="poll-bar"><div class="poll-bar-fill" style="width:0%"></div></div>
 </div>
 </section>
@@ -386,22 +466,17 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="blog-post">
 <div class="blog-date">28 ноября 2026</div>
 <div class="blog-title">🎮 Neon City 1 PC — дата релиза!</div>
-<div class="blog-excerpt">Рады объявить, что ПК-версия Neon City 1 выйдет 10 декабря 2026 года. Вас ждут новые механики, улучшенная графика и поддержка всех платформ.</div>
+<div class="blog-excerpt">Рады объявить, что ПК-версия Neon City 1 выйдет 10 декабря 2026 года.</div>
 </div>
 <div class="blog-post">
 <div class="blog-date">25 ноября 2026</div>
 <div class="blog-title">🚗 Cube Warfare — обновление 1.2</div>
-<div class="blog-excerpt">Добавлены новые карты, оружие и система кейсов со скинами. Исправлено более 50 багов.</div>
+<div class="blog-excerpt">Добавлены новые карты, оружие и система кейсов со скинами.</div>
 </div>
 <div class="blog-post">
 <div class="blog-date">20 ноября 2026</div>
 <div class="blog-title">💻 PyOS — симулятор ОС</div>
-<div class="blog-excerpt">Представляем PyOS — наш новый проект. Симулятор операционной системы в стиле Windows 95 с рабочими приложениями.</div>
-</div>
-<div class="blog-post">
-<div class="blog-date">15 ноября 2026</div>
-<div class="blog-title">🎨 Pixel Box — релиз!</div>
-<div class="blog-excerpt">Наша 2D песочница официально вышла! Стройте, разрушайте и экспериментируйте с физикой.</div>
+<div class="blog-excerpt">Представляем PyOS — симулятор операционной системы в стиле Windows 95.</div>
 </div>
 </div>
 </section>
@@ -412,27 +487,17 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="roadmap-item">
 <div class="roadmap-date">Декабрь 2026</div>
 <div class="roadmap-title">🌆 Neon City 1 PC — Релиз</div>
-<div class="roadmap-desc">Полноценный релиз ПК-версии с поддержкой Windows, macOS и Linux. Новые механики, улучшенная графика.</div>
+<div class="roadmap-desc">Полноценный релиз ПК-версии с поддержкой Windows, macOS и Linux.</div>
 </div>
 <div class="roadmap-item">
 <div class="roadmap-date">Январь 2027</div>
 <div class="roadmap-title">🎯 Cube Warfare — Мультиплеер</div>
-<div class="roadmap-desc">Добавление PvP-режимов, рейтинговой системы и турниров. Новые карты и оружие.</div>
+<div class="roadmap-desc">Добавление PvP-режимов, рейтинговой системы и турниров.</div>
 </div>
 <div class="roadmap-item">
 <div class="roadmap-date">Февраль 2027</div>
 <div class="roadmap-title">🚗 Future Drive — Открытая бета</div>
-<div class="roadmap-desc">Запуск открытого бета-тестирования гоночной игры. 20+ автомобилей, 10 трасс.</div>
-</div>
-<div class="roadmap-item">
-<div class="roadmap-date">Март 2027</div>
-<div class="roadmap-title">🌐 Optical Browser — Релиз</div>
-<div class="roadmap-desc">Официальный релиз браузера для Windows и Linux. Фокус на приватности и скорости.</div>
-</div>
-<div class="roadmap-item">
-<div class="roadmap-date">Апрель 2027</div>
-<div class="roadmap-title">🎮 Новый проект — секретный</div>
-<div class="roadmap-desc">Анонс совершенно новой игры. Следите за обновлениями!</div>
+<div class="roadmap-desc">Запуск открытого бета-тестирования гоночной игры.</div>
 </div>
 </section>
 
@@ -454,23 +519,15 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <p style="text-align:center;color:#888;margin-bottom:20px">Ответы на популярные вопросы</p>
 <div class="faq-item">
 <div class="faq-question" onclick="toggleFaq(this)">Когда выйдет Neon City 1 PC?<span>+</span></div>
-<div class="faq-answer">Релиз запланирован на 10 декабря 2026 года. Игра будет доступна на Windows, macOS и Linux.</div>
+<div class="faq-answer">Релиз запланирован на 10 декабря 2026 года.</div>
 </div>
 <div class="faq-item">
 <div class="faq-question" onclick="toggleFaq(this)">Будет ли мультиплеер в Cube Warfare?<span>+</span></div>
-<div class="faq-answer">Да! Мультиплеер планируется в обновлении 1.3 в январе 2027 года. Будут PvP-режимы и рейтинговая система.</div>
+<div class="faq-answer">Да! Мультиплеер планируется в обновлении 1.3 в январе 2027 года.</div>
 </div>
 <div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">Как связаться с поддержкой?<span>+</span></div>
-<div class="faq-answer">Напишите нам на pyos_official@mail.ru или в наши соцсети (VK, TikTok, Max). Мы отвечаем в течение 24 часов.</div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">Можно ли стать частью команды?<span>+</span></div>
-<div class="faq-answer">Да! Мы всегда ищем талантливых разработчиков, художников и тестировщиков. Смотрите раздел "Вакансии".</div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">Игры бесплатные?<span>+</span></div>
-<div class="faq-answer">Большинство наших игр бесплатны или имеют бесплатную версию. Premium-контент доступен за небольшую плату.</div>
+<div class="faq-question" onclick="toggleFaq(this)">Как получить призы ивента?<span>+</span></div>
+<div class="faq-answer">Зарегистрируйтесь, участвуйте в мини-играх, открывайте боксы и выполняйте ачивки!</div>
 </div>
 </section>
 
@@ -479,22 +536,12 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <p style="text-align:center;color:#888;margin-bottom:20px">Что говорят о нас</p>
 <div class="review-card">
 <div class="review-author">Александр К.</div>
-<div class="review-text">"Neon City — это лучшая 2D GTA, в которую я играл! Атмосфера киберпанка просто невероятная. Жду ПК-версию!"</div>
+<div class="review-text">"Neon City — это лучшая 2D GTA! Атмосфера киберпанка невероятная."</div>
 <div class="review-rating">⭐⭐⭐⭐⭐</div>
 </div>
 <div class="review-card">
 <div class="review-author">Мария С.</div>
-<div class="review-text">"Cube Warfare затянул меня на несколько часов! Система кейсов и скинов — огонь. Надеюсь, скоро добавите мультиплеер."</div>
-<div class="review-rating">⭐⭐⭐⭐⭐</div>
-</div>
-<div class="review-card">
-<div class="review-author">Дмитрий В.</div>
-<div class="review-text">"Pixel Box — идеальная песочница для расслабления. Физика работает отлично, графика красивая. Рекомендую!"</div>
-<div class="review-rating">⭐⭐⭐⭐⭐</div>
-</div>
-<div class="review-card">
-<div class="review-author">Елена П.</div>
-<div class="review-text">"PyOS — ностальгия по 90-м! Очень круто сделано, все приложения работают. Жду новых функций."</div>
+<div class="review-text">"Cube Warfare затянул на несколько часов! Система кейсов — огонь."</div>
 <div class="review-rating">⭐⭐⭐⭐⭐</div>
 </div>
 </section>
@@ -505,11 +552,7 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="stat-detail"><span class="stat-detail-label">Всего продуктов</span><span class="stat-detail-value">6</span></div>
 <div class="stat-detail"><span class="stat-detail-label">Строк кода написано</span><span class="stat-detail-value">50,000+</span></div>
 <div class="stat-detail"><span class="stat-detail-label">Багов исправлено</span><span class="stat-detail-value">1,247</span></div>
-<div class="stat-detail"><span class="stat-detail-label">Чашек кофе выпито</span><span class="stat-detail-value">∞</span></div>
-<div class="stat-detail"><span class="stat-detail-label">Часов работы</span><span class="stat-detail-value">5,000+</span></div>
 <div class="stat-detail"><span class="stat-detail-label">Довольных игроков</span><span class="stat-detail-value">10,000+</span></div>
-<div class="stat-detail"><span class="stat-detail-label">Платформ поддерживается</span><span class="stat-detail-value">5</span></div>
-<div class="stat-detail"><span class="stat-detail-label">Языков программирования</span><span class="stat-detail-value">4</span></div>
 </section>
 
 <section class="partners-section" id="partners">
@@ -519,22 +562,14 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="partner-card" style="text-align:center;padding:30px">
 <div style="font-size:3rem;margin-bottom:10px">🎮</div>
 <div style="color:#00ffff;font-weight:bold">IndieDev Alliance</div>
-<div style="color:#888;font-size:0.9rem;margin-top:5px">Ассоциация инди-разработчиков</div>
 </div>
 <div class="partner-card" style="text-align:center;padding:30px">
 <div style="font-size:3rem;margin-bottom:10px">🚀</div>
 <div style="color:#00ffff;font-weight:bold">GameJam Pro</div>
-<div style="color:#888;font-size:0.9rem;margin-top:5px">Платформа для геймджемов</div>
 </div>
 <div class="partner-card" style="text-align:center;padding:30px">
 <div style="font-size:3rem;margin-bottom:10px">💻</div>
 <div style="color:#00ffff;font-weight:bold">OpenSource Foundation</div>
-<div style="color:#888;font-size:0.9rem;margin-top:5px">Фонд открытого кода</div>
-</div>
-<div class="partner-card" style="text-align:center;padding:30px">
-<div style="font-size:3rem;margin-bottom:10px">🎨</div>
-<div style="color:#00ffff;font-weight:bold">PixelArt Studio</div>
-<div style="color:#888;font-size:0.9rem;margin-top:5px">Студия пиксельной графики</div>
 </div>
 </div>
 </section>
@@ -545,46 +580,73 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="careers-grid">
 <div class="career-card">
 <h3 style="color:#00ffff;margin-bottom:10px">🎮 Game Developer</h3>
-<p style="color:#bbb;margin-bottom:15px">Разработка игр на Python/Pygame. Опыт от 1 года.</p>
-<div style="color:#888;font-size:0.9rem">📍 Удалённо | 💰 По договорённости</div>
+<p style="color:#bbb;margin-bottom:15px">Разработка игр на Python/Pygame.</p>
 <button style="margin-top:15px;padding:10px 20px;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer">Откликнуться</button>
 </div>
 <div class="career-card">
 <h3 style="color:#00ffff;margin-bottom:10px">🎨 2D Artist</h3>
-<p style="color:#bbb;margin-bottom:15px">Создание спрайтов и текстур для игр. Пиксель-арт приветствуется.</p>
-<div style="color:#888;font-size:0.9rem">📍 Удалённо | 💰 По договорённости</div>
-<button style="margin-top:15px;padding:10px 20px;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer">Откликнуться</button>
-</div>
-<div class="career-card">
-<h3 style="color:#00ffff;margin-bottom:10px">🧪 QA Tester</h3>
-<p style="color:#bbb;margin-bottom:15px">Тестирование игр, поиск и документирование багов.</p>
-<div style="color:#888;font-size:0.9rem">📍 Удалённо | 💰 По договорённости</div>
-<button style="margin-top:15px;padding:10px 20px;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer">Откликнуться</button>
-</div>
-<div class="career-card">
-<h3 style="color:#00ffff;margin-bottom:10px">🎵 Sound Designer</h3>
-<p style="color:#bbb;margin-bottom:15px">Создание музыки и звуковых эффектов для игр.</p>
-<div style="color:#888;font-size:0.9rem">📍 Удалённо | 💰 По договорённости</div>
+<p style="color:#bbb;margin-bottom:15px">Создание спрайтов и текстур.</p>
 <button style="margin-top:15px;padding:10px 20px;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer">Откликнуться</button>
 </div>
 </div>
 </section>
 
-<!-- НОВАЯ СЕКЦИЯ: АЧИВКИ САЙТА -->
+<!-- БОКСЫ -->
+<section class="boxes-section" id="boxes">
+<h2 class="section-title">Боксы <span>с призами</span> 🎁</h2>
+<p style="text-align:center;color:#888;margin-bottom:20px">Открывайте боксы и получайте виртуальные призы! Зарабатывайте монеты в мини-играх и за ачивки.</p>
+<div class="box-grid">
+<div class="box-card" onclick="openBox('common')">
+<div class="box-icon">📦</div>
+<div class="box-name">Обычный бокс</div>
+<div class="box-price">💰 100 монет</div>
+<button class="box-button">Открыть</button>
+</div>
+<div class="box-card" onclick="openBox('rare')">
+<div class="box-icon">🎁</div>
+<div class="box-name">Редкий бокс</div>
+<div class="box-price">💰 500 монет</div>
+<button class="box-button">Открыть</button>
+</div>
+<div class="box-card" onclick="openBox('epic')">
+<div class="box-icon">🎀</div>
+<div class="box-name">Эпический бокс</div>
+<div class="box-price">💰 1000 монет</div>
+<button class="box-button">Открыть</button>
+</div>
+<div class="box-card" onclick="openBox('legendary')">
+<div class="box-icon">👑</div>
+<div class="box-name">Легендарный бокс</div>
+<div class="box-price">💰 2500 монет</div>
+<button class="box-button">Открыть</button>
+</div>
+</div>
+</section>
+
+<!-- ИНВЕНТАРЬ -->
+<section class="inventory-section" id="inventory">
+<h2 class="section-title">Ваш <span>инвентарь</span> 🎒</h2>
+<p style="text-align:center;color:#888;margin-bottom:20px">Ваши виртуальные призы и купоны</p>
+<div id="inventoryContent">
+<p style="text-align:center;color:#888;padding:40px">Инвентарь пуст. Откройте боксы или получите награды за ачивки!</p>
+</div>
+</section>
+
+<!-- АЧИВКИ -->
 <section class="achievements-site-section" id="achievements-site">
 <h2 class="section-title">Ачивки <span>сайта</span> 🏆</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Разблокируйте достижения, исследуя сайт! Найдено: <span id="achCount" style="color:#ffd700;font-weight:bold">0</span> / 10</p>
+<p style="text-align:center;color:#888;margin-bottom:20px">Разблокируйте достижения и получайте награды! Найдено: <span id="achCount" style="color:#ffd700;font-weight:bold">0</span> / 10</p>
 <div class="achievements-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-<div class="achievement-site" id="ach-welcome"><div class="achievement-site-icon">👋</div><div class="achievement-site-name">Добро пожаловать</div><div class="achievement-site-desc">Откройте сайт</div></div>
-<div class="achievement-site" id="ach-scroll"><div class="achievement-site-icon">📜</div><div class="achievement-site-name">Исследователь</div><div class="achievement-site-desc">Проскролльте до конца</div></div>
-<div class="achievement-site" id="ach-logo"><div class="achievement-site-icon">🔍</div><div class="achievement-site-name">Любопытный</div><div class="achievement-site-desc">Кликните на логотип 7 раз</div></div>
-<div class="achievement-site" id="ach-theme"><div class="achievement-site-icon">🎨</div><div class="achievement-site-name">Дизайнер</div><div class="achievement-site-desc">Переключите тему</div></div>
-<div class="achievement-site" id="ach-poll"><div class="achievement-site-icon">📊</div><div class="achievement-site-name">Голос</div><div class="achievement-site-desc">Проголосуйте в опросе</div></div>
-<div class="achievement-site" id="ach-faq"><div class="achievement-site-icon">❓</div><div class="achievement-site-name">Знаток</div><div class="achievement-site-desc">Откройте 3 FAQ</div></div>
-<div class="achievement-site" id="ach-chat"><div class="achievement-site-icon">💬</div><div class="achievement-site-name">Общительный</div><div class="achievement-site-desc">Напишите в чат</div></div>
-<div class="achievement-site" id="ach-search"><div class="achievement-site-icon">🔎</div><div class="achievement-site-name">Детектив</div><div class="achievement-site-desc">Используйте поиск</div></div>
-<div class="achievement-site" id="ach-terminal"><div class="achievement-site-icon">💻</div><div class="achievement-site-name">Хакер</div><div class="achievement-site-desc">Введите команду</div></div>
-<div class="achievement-site" id="ach-konami"><div class="achievement-site-icon">🎮</div><div class="achievement-site-name">Олдскульщик</div><div class="achievement-site-desc">Konami Code</div></div>
+<div class="achievement-site" id="ach-welcome"><div class="achievement-site-icon">👋</div><div class="achievement-site-name">Добро пожаловать</div><div class="achievement-site-desc">Откройте сайт<br><span style="color:#ffd700">+50 монет</span></div></div>
+<div class="achievement-site" id="ach-scroll"><div class="achievement-site-icon">📜</div><div class="achievement-site-name">Исследователь</div><div class="achievement-site-desc">Проскролльте до конца<br><span style="color:#ffd700">+100 монет</span></div></div>
+<div class="achievement-site" id="ach-logo"><div class="achievement-site-icon">🔍</div><div class="achievement-site-name">Любопытный</div><div class="achievement-site-desc">Кликните на логотип 7 раз<br><span style="color:#ffd700">+200 монет</span></div></div>
+<div class="achievement-site" id="ach-theme"><div class="achievement-site-icon">🎨</div><div class="achievement-site-name">Дизайнер</div><div class="achievement-site-desc">Переключите тему<br><span style="color:#ffd700">+50 монет</span></div></div>
+<div class="achievement-site" id="ach-poll"><div class="achievement-site-icon">📊</div><div class="achievement-site-name">Голос</div><div class="achievement-site-desc">Проголосуйте в опросе<br><span style="color:#ffd700">+100 монет</span></div></div>
+<div class="achievement-site" id="ach-faq"><div class="achievement-site-icon">❓</div><div class="achievement-site-name">Знаток</div><div class="achievement-site-desc">Откройте 3 FAQ<br><span style="color:#ffd700">+150 монет</span></div></div>
+<div class="achievement-site" id="ach-chat"><div class="achievement-site-icon">💬</div><div class="achievement-site-name">Общительный</div><div class="achievement-site-desc">Напишите в чат<br><span style="color:#ffd700">+100 монет</span></div></div>
+<div class="achievement-site" id="ach-search"><div class="achievement-site-icon">🔎</div><div class="achievement-site-name">Детектив</div><div class="achievement-site-desc">Используйте поиск<br><span style="color:#ffd700">+50 монет</span></div></div>
+<div class="achievement-site" id="ach-terminal"><div class="achievement-site-icon">💻</div><div class="achievement-site-name">Хакер</div><div class="achievement-site-desc">Введите команду<br><span style="color:#ffd700">+300 монет</span></div></div>
+<div class="achievement-site" id="ach-konami"><div class="achievement-site-icon">🎮</div><div class="achievement-site-name">Олдскульщик</div><div class="achievement-site-desc">Konami Code<br><span style="color:#ffd700">+500 монет</span></div></div>
 </div>
 </section>
 
@@ -598,9 +660,6 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <textarea placeholder="Ваше сообщение..." required></textarea>
 <button type="submit">Отправить сообщение</button>
 </form>
-<div style="text-align:center;margin-top:30px;color:#888">
-<p>Или напишите нам напрямую: <a href="mailto:pyos_official@mail.ru" style="color:#00ffff">pyos_official@mail.ru</a></p>
-</div>
 </section>
 
 <section class="social-section" id="social">
@@ -618,8 +677,7 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <div class="team">© 2026 PyOS Team</div>
 <p>Создаём будущее своими руками 🚀</p>
 <p style="margin-top:15px;font-size:0.9rem">Связь: <a href="mailto:pyos_official@mail.ru">pyos_official@mail.ru</a></p>
-<p style="margin-top:10px;font-size:0.8rem;color:#444">💡 Подсказка: попробуй ввести ↑↑↓↓←→←→BA на клавиатуре...</p>
-<p style="margin-top:5px;font-size:0.75rem;color:#333">v2.1.0 • Build 2026.11.28 • Made with ❤️ by iam banane and team</p>
+<p style="margin-top:5px;font-size:0.75rem;color:#333">v2.2.0 • Build 2026.11.28 • Made with ❤️ by iam banane and team</p>
 </footer>
 </div>
 
@@ -636,15 +694,209 @@ body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
 <button onclick="sendChatMessage()">➤</button>
 </div>
 </div>
+
+<!-- МОДАЛКА АВТОРИЗАЦИИ -->
+<div class="auth-modal" id="authModal">
+<div class="auth-content">
+<button class="auth-close" onclick="closeAuth()">×</button>
+<h2 id="authTitle">Вход в аккаунт</h2>
+<input type="text" id="authUsername" placeholder="Имя пользователя">
+<input type="password" id="authPassword" placeholder="Пароль">
+<button onclick="authAction()" id="authButton">Войти</button>
+<div class="auth-switch">
+<span id="authSwitchText">Нет аккаунта?</span>
+<a onclick="switchAuthMode()" id="authSwitchLink">Зарегистрироваться</a>
+</div>
+</div>
+</div>
+
+<!-- ОТКРЫТИЕ БОКСА -->
+<div class="box-opening" id="boxOpening">
+<div class="box-opening-content">
+<div class="box-opening-icon" id="boxOpeningIcon">🎁</div>
+<div class="box-opening-name" id="boxOpeningName">Название приза</div>
+<div class="box-opening-rarity" id="boxOpeningRarity">Редкость</div>
+<button class="box-opening-close" onclick="closeBoxOpening()">Забрать</button>
+</div>
+</div>
+
 <div class="achievement-popup" id="achPopup"></div>
 <div class="quote-popup" id="quotePopup"></div>
 <div class="konami-overlay" id="konamiOverlay" onclick="this.classList.remove('show')">
 <div class="konami-text">🎮 KONAMI CODE ACTIVATED! 🎮</div>
 <div style="color:#fff;margin-top:20px;font-size:1.2rem">Ты настоящий олдскульщик! +100 к уважению</div>
-<div style="color:#888;margin-top:10px">(кликни чтобы закрыть)</div>
 </div>
 
 <script>
+// ===== СИСТЕМА ПОЛЬЗОВАТЕЛЕЙ =====
+var currentUser=null;
+var authMode='login';
+
+function openAuth(){
+if(currentUser){
+if(confirm('Выйти из аккаунта '+currentUser.username+'?')){
+currentUser=null;
+localStorage.removeItem('currentUser');
+updateUserUI();
+}
+return;
+}
+document.getElementById('authModal').classList.add('show');
+}
+function closeAuth(){document.getElementById('authModal').classList.remove('show')}
+function switchAuthMode(){
+authMode=authMode==='login'?'register':'login';
+document.getElementById('authTitle').textContent=authMode==='login'?'Вход в аккаунт':'Регистрация';
+document.getElementById('authButton').textContent=authMode==='login'?'Войти':'Зарегистрироваться';
+document.getElementById('authSwitchText').textContent=authMode==='login'?'Нет аккаунта?':'Уже есть аккаунт?';
+document.getElementById('authSwitchLink').textContent=authMode==='login'?'Зарегистрироваться':'Войти';
+}
+function authAction(){
+var username=document.getElementById('authUsername').value.trim();
+var password=document.getElementById('authPassword').value;
+if(!username||!password){alert('Заполните все поля!');return}
+var users=JSON.parse(localStorage.getItem('users')||'{}');
+if(authMode==='register'){
+if(users[username]){alert('Пользователь уже существует!');return}
+users[username]={password:password,coins:100,boxes:0,items:[],joinedAt:new Date().toISOString()};
+localStorage.setItem('users',JSON.stringify(users));
+currentUser=username;
+localStorage.setItem('currentUser',username);
+alert('🎉 Регистрация успешна! Вы получили 100 монет в подарок!');
+updateUserUI();
+closeAuth();
+}else{
+if(!users[username]||users[username].password!==password){alert('Неверное имя или пароль!');return}
+currentUser=username;
+localStorage.setItem('currentUser',username);
+updateUserUI();
+closeAuth();
+}
+}
+function updateUserUI(){
+var panel=document.getElementById('userPanel');
+var btn=document.getElementById('userBtn');
+if(currentUser){
+var users=JSON.parse(localStorage.getItem('users')||'{}');
+var user=users[currentUser];
+panel.style.display='block';
+document.getElementById('userName').textContent=currentUser;
+document.getElementById('userCoins').textContent=user.coins;
+document.getElementById('userBoxes').textContent=user.boxes;
+document.getElementById('userItems').textContent=user.items.length;
+document.getElementById('userAch').textContent=unlockedAch.size;
+btn.textContent='👤 '+currentUser;
+}else{
+panel.style.display='none';
+btn.textContent='👤 Войти';
+}
+}
+try{currentUser=localStorage.getItem('currentUser');updateUserUI()}catch(e){}
+
+// ===== ТАЙМЕР ИВЕНТА (3 ДНЯ) =====
+var eventStartDate=new Date('2026-11-28T00:00:00').getTime();
+var eventDuration=3*24*60*60*1000;
+var eventEndDate=eventStartDate+eventDuration;
+function updateEventTimer(){
+var now=new Date().getTime();
+var distance=eventEndDate-now;
+if(distance<0){
+document.getElementById('eventDays').textContent='00';
+document.getElementById('eventHours').textContent='00';
+document.getElementById('eventMinutes').textContent='00';
+document.getElementById('eventSeconds').textContent='00';
+return;
+}
+document.getElementById('eventDays').textContent=String(Math.floor(distance/86400000)).padStart(2,'0');
+document.getElementById('eventHours').textContent=String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');
+document.getElementById('eventMinutes').textContent=String(Math.floor((distance%3600000)/60000)).padStart(2,'0');
+document.getElementById('eventSeconds').textContent=String(Math.floor((distance%60000)/1000)).padStart(2,'0');
+}
+updateEventTimer();setInterval(updateEventTimer,1000);
+
+// ===== СИСТЕМА БОКСОВ =====
+var boxPrizes={
+common:[
+{name:'50 монет',icon:'💰',rarity:'common',type:'coins',value:50},
+{name:'Купон -10%',icon:'🎟️',rarity:'common',type:'coupon',value:'DISCOUNT10'},
+{name:'Обычный скин',icon:'🎨',rarity:'common',type:'skin',value:'Common Skin'}
+],
+rare:[
+{name:'200 монет',icon:'💰',rarity:'rare',type:'coins',value:200},
+{name:'Купон -25%',icon:'🎟️',rarity:'rare',type:'coupon',value:'DISCOUNT25'},
+{name:'Редкий скин',icon:'🎨',rarity:'rare',type:'skin',value:'Rare Skin'}
+],
+epic:[
+{name:'500 монет',icon:'💰',rarity:'epic',type:'coins',value:500},
+{name:'Купон -50%',icon:'🎟️',rarity:'epic',type:'coupon',value:'DISCOUNT50'},
+{name:'Эпический скин',icon:'🎨',rarity:'epic',type:'skin',value:'Epic Skin'},
+{name:'VIP статус (7 дней)',icon:'⭐',rarity:'epic',type:'vip',value:7}
+],
+legendary:[
+{name:'2000 монет',icon:'💰',rarity:'legendary',type:'coins',value:2000},
+{name:'Купон -75%',icon:'🎟️',rarity:'legendary',type:'coupon',value:'DISCOUNT75'},
+{name:'Легендарный скин',icon:'👑',rarity:'legendary',type:'skin',value:'Legendary Skin'},
+{name:'VIP статус (30 дней)',icon:'🌟',rarity:'legendary',type:'vip',value:30}
+]
+};
+var boxPrices={common:100,rare:500,epic:1000,legendary:2500};
+function openBox(type){
+if(!currentUser){alert('Сначала войдите в аккаунт!');openAuth();return}
+var users=JSON.parse(localStorage.getItem('users')||'{}');
+var user=users[currentUser];
+var price=boxPrices[type];
+if(user.coins<price){alert('Недостаточно монет! Нужно: '+price);return}
+user.coins-=price;
+user.boxes++;
+var prizes=boxPrizes[type];
+var prize=prizes[Math.floor(Math.random()*prizes.length)];
+user.items.push({name:prize.name,icon:prize.icon,rarity:prize.rarity,type:prize.type,value:prize.value,date:new Date().toISOString()});
+if(prize.type==='coins')user.coins+=prize.value;
+localStorage.setItem('users',JSON.stringify(users));
+document.getElementById('boxOpeningIcon').textContent=prize.icon;
+document.getElementById('boxOpeningName').textContent=prize.name;
+document.getElementById('boxOpeningRarity').textContent=prize.rarity.toUpperCase();
+document.getElementById('boxOpeningRarity').className='box-opening-rarity rarity-'+prize.rarity;
+document.getElementById('boxOpening').classList.add('show');
+updateUserUI();
+updateInventory();
+}
+function closeBoxOpening(){document.getElementById('boxOpening').classList.remove('show')}
+function updateInventory(){
+if(!currentUser)return;
+var users=JSON.parse(localStorage.getItem('users')||'{}');
+var user=users[currentUser];
+var content=document.getElementById('inventoryContent');
+if(user.items.length===0){
+content.innerHTML='<p style="text-align:center;color:#888;padding:40px">Инвентарь пуст. Откройте боксы или получите награды за ачивки!</p>';
+return;
+}
+var html='<div class="inventory-grid">';
+user.items.forEach(function(item,i){
+html+='<div class="inventory-item"><div class="inventory-icon">'+item.icon+'</div><div class="inventory-name">'+item.name+'</div><div class="inventory-rarity rarity-'+item.rarity+'">'+item.rarity.toUpperCase()+'</div><button onclick="useItem('+i+')" style="margin-top:10px;padding:5px 10px;background:#00ffff;border:none;border-radius:5px;cursor:pointer;font-size:0.8rem">Использовать</button></div>';
+});
+html+='</div>';
+content.innerHTML=html;
+}
+function useItem(idx){
+if(!currentUser)return;
+var users=JSON.parse(localStorage.getItem('users')||'{}');
+var user=users[currentUser];
+var item=user.items[idx];
+if(item.type==='coupon'){
+alert('🎟️ Купон активирован! Код: '+item.value);
+}else if(item.type==='vip'){
+alert('⭐ VIP статус активирован на '+item.value+' дней!');
+}else if(item.type==='skin'){
+alert('🎨 Скин "'+item.value+'" добавлен в коллекцию!');
+}
+user.items.splice(idx,1);
+localStorage.setItem('users',JSON.stringify(users));
+updateInventory();
+updateUserUI();
+}
+try{updateInventory()}catch(e){}
+
 // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ =====
 var themeToggle=document.getElementById('themeToggle');
 themeToggle.addEventListener('click',function(){
@@ -670,7 +922,7 @@ el.style.opacity=text.includes(query)?'1':'0.3';
 });
 });
 
-// ===== ПРОГРЕСС-БАР ЧТЕНИЯ =====
+// ===== ПРОГРЕСС-БАР =====
 window.addEventListener('scroll',function(){
 var winScroll=document.body.scrollTop||document.documentElement.scrollTop;
 var height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
@@ -713,7 +965,7 @@ alert('✅ Сообщение отправлено! Мы ответим в те�
 e.target.reset();
 }
 
-// ===== FAQ TOGGLE =====
+// ===== FAQ =====
 var faqOpened=0;
 function toggleFaq(el){
 el.parentElement.classList.toggle('active');
@@ -764,7 +1016,7 @@ resizeCanvas();createStars();animateStars();
 window.addEventListener('resize',function(){resizeCanvas();createStars()});
 
 // ===== ПЕЧАТАЮЩИЙСЯ ТЕКСТ =====
-var phrases=["Создаём игры мечты...","Пишем код с любовью...","Тестируем на прочность...","Готовим релизы...","PyOS Team в деле! 🚀","🎮 6 продуктов и это только начало!"];
+var phrases=["Создаём игры мечты...","Пишем код с любовью...","Тестируем на прочность...","Готовим релизы...","PyOS Team в деле! 🚀","🎉 Ивент: 20 подписчиков! Получайте призы!"];
 var phraseIndex=0,charIndex=0,isDeleting=false;
 var typingEl=document.getElementById('typing');
 function typeEffect(){
@@ -800,7 +1052,7 @@ entries.forEach(function(entry,i){
 if(entry.isIntersecting){setTimeout(function(){entry.target.classList.add('visible')},i*100)}
 });
 },{threshold:0.1});
-document.querySelectorAll('.product-card,.stat-card,.team-member,.blog-post,.roadmap-item,.faq-item,.review-card,.partner-card,.career-card,.tech-item,.achievement-site').forEach(function(el){observer.observe(el)});
+document.querySelectorAll('.product-card,.stat-card,.team-member,.blog-post,.roadmap-item,.faq-item,.review-card,.partner-card,.career-card,.tech-item,.achievement-site,.box-card').forEach(function(el){observer.observe(el)});
 
 // ===== АНИМАЦИЯ СЧЁТЧИКОВ =====
 var statObserver=new IntersectionObserver(function(entries){
@@ -826,18 +1078,28 @@ if(window.scrollY>300)backToTop.classList.add('show');
 else backToTop.classList.remove('show');
 });
 
-// ===== АЧИВКИ САЙТА =====
+// ===== АЧИВКИ С МОНЕТАМИ =====
 var unlockedAch=new Set();
+var achRewards={welcome:50,scroll:100,logo:200,theme:50,poll:100,faq:150,chat:100,search:50,terminal:300,konami:500};
 function unlockAch(id,title){
 if(unlockedAch.has(id))return;
 unlockedAch.add(id);
 var el=document.getElementById('ach-'+id);
 if(el)el.classList.add('unlocked');
 var popup=document.getElementById('achPopup');
-popup.innerHTML='🏆 Ачивка разблокирована!<br><b>'+title+'</b>';
+var reward=achRewards[id]||0;
+popup.innerHTML='🏆 Ачивка разблокирована!<br><b>'+title+'</b><br><span style="color:#ffd700">+'+reward+' монет</span>';
 popup.classList.add('show');
 setTimeout(function(){popup.classList.remove('show')},3000);
 document.getElementById('achCount').textContent=unlockedAch.size;
+if(currentUser){
+var users=JSON.parse(localStorage.getItem('users')||'{}');
+if(users[currentUser]){
+users[currentUser].coins+=reward;
+localStorage.setItem('users',JSON.stringify(users));
+updateUserUI();
+}
+}
 try{localStorage.setItem('pyos_achievements',JSON.stringify(Array.from(unlockedAch)))}catch(e){}
 }
 try{
@@ -872,7 +1134,7 @@ var termOutput=document.getElementById('terminalOutput');
 var terminalUsed=false;
 var commands={
 help:function(){return'Доступные команды:\n  help      - список команд\n  about     - о PyOS Team\n  games     - список игр\n  matrix    - режим Матрицы 🟢\n  retro     - стиль Windows 95\n  hack      - взломать Пентагон (шутка)\n  clear     - очистить терминал\n  quote     - случайная цитата\n  konami    - Konami Code\n  easter    - все пасхалки\n  version   - версия сайта\n  exit      - выйти из режимов'},
-about:function(){return'PyOS Team — независимая студия.\nLead Developer & Admin: iam banane\nМы создаём игры и софт с душой.\nВдохновляемся: Valve, Rockstar, Nintendo, Mojang, Toby Fox.\nEmail: pyos_official@mail.ru'},
+about:function(){return'PyOS Team — независимая студия.\nLead Developer & Admin: iam banane\nМы создаём игры и софт с душой.\nEmail: pyos_official@mail.ru'},
 games:function(){return'🎮 Наши продукты:\n  🌆 Neon City 1     — 2D экшен (релиз 10.12.2026)\n  💻 PyOS            — симулятор ОС Win95\n  🎨 Pixel Box       — 2D песочница\n  🚗 Future Drive    — гонки Frutiger Aero\n  🎯 Cube Warfare    — мобильный шутер\n  🌐 Optical Browser — браузер'},
 matrix:function(){document.getElementById('matrix-canvas').style.display='block';document.body.classList.add('matrix-mode');startMatrix();return'🟢 Матрица активирована. Введи "exit".'},
 retro:function(){document.body.classList.toggle('retro-mode');return document.body.classList.contains('retro-mode')?'💾 Ретро-режим Windows 95!':'🖥️ Возврат к современному виду'},
@@ -892,7 +1154,7 @@ return'"'+q[0]+'"\n— '+q[1];
 },
 konami:function(){triggerKonami();return'🎮 Konami Code!'},
 easter:function(){return'🥚 Пасхалки:\n  1. Кликни на логотип 7 раз\n  2. Konami Code: ↑↑↓↓←→←→BA\n  3. Переключите тему\n  4. Проголосуйте в опросе\n  5. Откройте 3 FAQ\n  6. Напишите в чат\n  7. Используйте поиск\n  8. Введите команду в терминале\n  9. Проскролль до конца\n  10. Открой консоль (F12)'},
-version:function(){return'PyOS Team Website v2.1.0\nBuild: 2026.11.28\nLead Developer: iam banane\n10+ новых разделов и фич!'},
+version:function(){return'PyOS Team Website v2.2.0\nBuild: 2026.11.28\nLead Developer: iam banane\nИвент: 20 подписчиков!'},
 exit:function(){document.getElementById('matrix-canvas').style.display='none';document.body.classList.remove('matrix-mode','retro-mode');return'Выход...'}
 };
 termInput.addEventListener('keydown',function(e){
@@ -968,7 +1230,7 @@ drops[i]++;
 console.log('%c🎮 PyOS Team','font-size:40px;font-weight:bold;color:#00ffff;text-shadow:2px 2px #ff1493');
 console.log('%cПривет, разработчик! 👋','font-size:16px;color:#ff1493');
 console.log('%cLead Developer & Admin: iam banane','font-size:14px;color:#00ff88');
-console.log('%c🎯 Версия 2.1.0 — 10+ новых разделов и фич!','font-size:12px;color:#00ff88');
+console.log('%c🎉 Ивент: 20 подписчиков! Получайте призы!','font-size:12px;color:#ffd700');
 </script>
 </body>
 </html>
