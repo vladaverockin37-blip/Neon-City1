@@ -5,261 +5,254 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PyOS Team — Официальный сайт</title>
 <style>
+:root{
+  --bg:#0a0a1a;--bg2:rgba(255,255,255,0.03);--text:#fff;--text2:#aaa;--accent:#00ffff;--accent2:#ff1493;
+  --card:rgba(0,0,0,0.3);--border:rgba(0,255,255,0.2);--glow:rgba(0,255,255,0.3);
+}
+body.theme-newyear{
+  --bg:#0a1a0a;--bg2:rgba(255,0,0,0.05);--accent:#ff3333;--accent2:#00cc44;
+  --border:rgba(255,0,0,0.3);--glow:rgba(255,0,0,0.3);
+}
+body.theme-event20{
+  --bg:#1a0a1a;--bg2:rgba(255,140,0,0.05);--accent:#ff8c00;--accent2:#9932cc;
+  --border:rgba(255,140,0,0.3);--glow:rgba(255,140,0,0.3);
+}
+body.theme-neoncity{
+  --bg:#050510;--bg2:rgba(255,0,128,0.05);--accent:#ff0080;--accent2:#00ff80;
+  --border:rgba(255,0,128,0.3);--glow:rgba(255,0,128,0.3);
+}
+body.light-theme{
+  --bg:#f0f0f0;--bg2:rgba(0,0,0,0.05);--text:#1a1a2e;--text2:#666;--card:rgba(255,255,255,0.8);
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0a0a1a;color:#fff;overflow-x:hidden;min-height:100vh;transition:background 0.5s,color 0.5s}
-body.light-theme{background:#f0f0f0;color:#1a1a2e}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;transition:background 0.5s,color 0.5s}
 body.matrix-mode{background:#000}
 body.retro-mode{background:#008080;font-family:'Courier New',monospace}
 body.retro-mode *{font-family:'Courier New',monospace!important}
-#stars-canvas,#matrix-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#matrix-canvas{display:none}
+#stars-canvas,#matrix-canvas,#snow-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#matrix-canvas,#snow-canvas{display:none}
 body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(rgba(0,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,20,147,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0}
 .container{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid rgba(0,255,255,0.2);margin-bottom:40px;position:sticky;top:0;background:rgba(10,10,26,0.95);backdrop-filter:blur(10px);z-index:100}
-body.light-theme header{background:rgba(240,240,240,0.95)}
-.logo{font-size:2rem;font-weight:900;background:linear-gradient(90deg,#00ffff,#ff1493);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;cursor:pointer;transition:transform 0.3s;user-select:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--border);margin-bottom:40px;position:sticky;top:0;background:var(--bg);backdrop-filter:blur(10px);z-index:100}
+.logo{font-size:2rem;font-weight:900;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;cursor:pointer;transition:transform 0.3s;user-select:none}
 .logo:hover{transform:scale(1.05)}
 .logo span{font-size:1rem;color:#888;margin-left:10px;letter-spacing:1px}
-nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
-nav a{color:#ccc;text-decoration:none;font-size:0.9rem;transition:color 0.3s;position:relative}
-nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#00ffff;transition:width 0.3s}
-nav a:hover{color:#00ffff}
-nav a:hover::after{width:100%}
-#themeToggle,#searchToggle,#userBtn{background:none;border:2px solid #00ffff;color:#00ffff;padding:8px 15px;border-radius:20px;cursor:pointer;font-size:0.9rem;transition:all 0.3s}
-#themeToggle:hover,#searchToggle:hover,#userBtn:hover{background:#00ffff;color:#000}
-#searchBox{display:none;position:absolute;top:70px;right:20px;background:rgba(0,0,0,0.9);border:2px solid #00ffff;border-radius:12px;padding:15px;z-index:200}
-body.light-theme #searchBox{background:rgba(255,255,255,0.95)}
-#searchBox input{background:transparent;border:1px solid #00ffff;color:#fff;padding:10px;border-radius:8px;width:250px;font-size:1rem;outline:none}
+nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+nav a{color:#ccc;text-decoration:none;font-size:0.85rem;transition:color 0.3s}
+nav a:hover{color:var(--accent)}
+#themeToggle,#searchToggle,#userBtn,#promoBtn{background:none;border:2px solid var(--accent);color:var(--accent);padding:8px 12px;border-radius:20px;cursor:pointer;font-size:0.85rem;transition:all 0.3s;margin-left:5px}
+#themeToggle:hover,#searchToggle:hover,#userBtn:hover,#promoBtn:hover{background:var(--accent);color:#000}
+#searchBox{display:none;position:absolute;top:70px;right:20px;background:rgba(0,0,0,0.9);border:2px solid var(--accent);border-radius:12px;padding:15px;z-index:200}
+#searchBox input{background:transparent;border:1px solid var(--accent);color:#fff;padding:10px;border-radius:8px;width:250px;font-size:1rem;outline:none}
 #searchBox.show{display:block}
-.hero{text-align:center;padding:60px 20px;background:linear-gradient(135deg,rgba(0,255,255,0.05),rgba(255,20,147,0.05));border-radius:20px;border:1px solid rgba(0,255,255,0.2);margin-bottom:50px;position:relative;overflow:hidden}
+.hero{text-align:center;padding:60px 20px;background:linear-gradient(135deg,rgba(0,255,255,0.05),rgba(255,20,147,0.05));border-radius:20px;border:1px solid var(--border);margin-bottom:50px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,255,255,0.1) 0%,transparent 70%);animation:rotate 20s linear infinite}
 @keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.hero h1{font-size:3.5rem;font-weight:900;background:linear-gradient(90deg,#00ffff,#ff1493);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px;position:relative;animation:glow 3s ease-in-out infinite alternate}
+.hero h1{font-size:3.5rem;font-weight:900;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px;position:relative;animation:glow 3s ease-in-out infinite alternate}
 @keyframes glow{from{filter:drop-shadow(0 0 20px rgba(0,255,255,0.5))}to{filter:drop-shadow(0 0 30px rgba(255,20,147,0.5))}}
-.hero p{font-size:1.3rem;color:#aaa;margin-bottom:30px;position:relative}
-.typing-text{font-size:1rem;color:#00ffff;font-family:'Courier New',monospace;position:relative;min-height:24px}
-.typing-text::after{content:'|';animation:blink 1s infinite;color:#ff1493}
+.hero p{font-size:1.3rem;color:var(--text2);margin-bottom:30px;position:relative}
+.typing-text{font-size:1rem;color:var(--accent);font-family:'Courier New',monospace;position:relative;min-height:24px}
+.typing-text::after{content:'|';animation:blink 1s infinite;color:var(--accent2)}
 @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin:40px 0}
-.stat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:25px 15px;text-align:center;transition:all 0.3s;cursor:pointer}
-.stat-card:hover{transform:translateY(-5px) scale(1.05);border-color:#ff1493;box-shadow:0 10px 30px rgba(255,20,147,0.3)}
-.stat-number{font-size:2.5rem;font-weight:900;background:linear-gradient(90deg,#00ffff,#ff1493);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:25px 15px;text-align:center;transition:all 0.3s;cursor:pointer}
+.stat-card:hover{transform:translateY(-5px) scale(1.05);border-color:var(--accent2);box-shadow:0 10px 30px var(--glow)}
+.stat-number{font-size:2.5rem;font-weight:900;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .stat-label{color:#888;font-size:0.9rem;margin-top:5px;text-transform:uppercase;letter-spacing:1px}
-.countdown-section{background:rgba(255,20,147,0.08);border:2px solid #ff1493;border-radius:20px;padding:30px 20px;margin:40px 0;text-align:center;box-shadow:0 0 40px rgba(255,20,147,0.2);position:relative;overflow:hidden}
+.countdown-section,.event-section,.team-section,.blog-section,.roadmap-section,.gallery-section,.faq-section,.reviews-section,.detailed-stats-section,.partners-section,.careers-section,.contact-section,.tech-section,.poll-section,.achievements-site-section,.boxes-section,.inventory-section,.daily-tasks-section,.leaderboard-section,.themes-section{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px 20px;margin-bottom:50px}
+.countdown-section{background:rgba(255,20,147,0.08);border:2px solid var(--accent2);box-shadow:0 0 40px var(--glow);position:relative;overflow:hidden}
 .countdown-section::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);animation:shine 3s infinite}
 @keyframes shine{to{left:100%}}
-.countdown-title{font-size:1.5rem;color:#ff1493;margin-bottom:10px;text-transform:uppercase;letter-spacing:3px;position:relative}
-.countdown-subtitle{color:#888;margin-bottom:25px;font-size:1rem;position:relative}
-.countdown{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;position:relative}
-.time-block{background:rgba(0,0,0,0.6);border:2px solid #00ffff;border-radius:12px;padding:15px 20px;min-width:90px;box-shadow:0 0 20px rgba(0,255,255,0.3);transition:transform 0.3s}
-.time-block:hover{transform:scale(1.1)}
-.time-value{font-size:2.5rem;font-weight:900;color:#00ffff;font-family:'Courier New',monospace}
-.time-label{font-size:0.8rem;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-top:5px}
-.section-title{font-size:2.2rem;font-weight:900;color:#00ffff;margin-bottom:30px;text-align:center;text-transform:uppercase;letter-spacing:3px}
-.section-title span{color:#ff1493}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:25px;margin-bottom:60px}
-.product-card{background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,255,0.2);border-radius:16px;padding:30px 25px;transition:all 0.4s;position:relative;overflow:hidden;opacity:0;transform:translateY(30px)}
+.countdown-title{font-size:1.5rem;color:var(--accent2);margin-bottom:10px;text-transform:uppercase;letter-spacing:3px;position:relative;text-align:center}
+.countdown-subtitle{color:#888;margin-bottom:25px;font-size:1rem;position:relative;text-align:center}
+.countdown,.event-timer{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;position:relative}
+.time-block,.event-time-block{background:rgba(0,0,0,0.6);border:2px solid var(--accent);border-radius:12px;padding:15px 20px;min-width:90px;box-shadow:0 0 20px var(--glow);transition:transform 0.3s}
+.time-block:hover,.event-time-block:hover{transform:scale(1.1)}
+.time-value,.event-time-value{font-size:2.5rem;font-weight:900;color:var(--accent);font-family:'Courier New',monospace}
+.time-label,.event-time-label{font-size:0.8rem;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-top:5px;text-align:center}
+.section-title{font-size:2.2rem;font-weight:900;color:var(--accent);margin-bottom:30px;text-align:center;text-transform:uppercase;letter-spacing:3px}
+.section-title span{color:var(--accent2)}
+.products,.team-grid,.blog-grid,.gallery-grid,.partners-grid,.careers-grid,.tech-grid,.achievements-grid,.box-grid,.inventory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:25px}
+.product-card,.team-member,.blog-post,.partner-card,.career-card,.tech-item,.achievement-site,.box-card,.inventory-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:all 0.3s}
+.product-card{opacity:0;transform:translateY(30px)}
 .product-card.visible{opacity:1;transform:translateY(0)}
-.product-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#00ffff,#ff1493);transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
-.product-card:hover{transform:translateY(-8px);border-color:#ff1493;box-shadow:0 15px 40px rgba(255,20,147,0.3)}
-.product-card:hover::before{transform:scaleX(1)}
-.product-icon{font-size:3rem;margin-bottom:15px;display:inline-block;transition:transform 0.3s}
-.product-card:hover .product-icon{transform:scale(1.2) rotate(10deg)}
-.product-card h3{color:#00ffff;font-size:1.5rem;margin-bottom:10px}
+.product-card:hover,.team-member:hover,.blog-post:hover,.partner-card:hover,.career-card:hover,.tech-item:hover,.box-card:hover,.inventory-item:hover{transform:translateY(-5px);border-color:var(--accent2);box-shadow:0 10px 30px var(--glow)}
+.product-icon,.tech-icon{font-size:3rem;margin-bottom:15px;display:inline-block;transition:transform 0.3s}
+.product-card:hover .product-icon,.tech-item:hover .tech-icon{transform:scale(1.2) rotate(10deg)}
+.product-card h3,.team-name,.tech-name{color:var(--accent);font-size:1.3rem;margin-bottom:10px}
+.team-name{text-align:center}
 .product-tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
 .tag-released{background:rgba(0,200,0,0.2);color:#00ff88;border:1px solid #00ff88}
 .tag-soon{background:rgba(255,200,0,0.2);color:#ffc800;border:1px solid #ffc800}
 .tag-beta{background:rgba(0,150,255,0.2);color:#0096ff;border:1px solid #0096ff}
-.product-card p{color:#bbb;line-height:1.6;font-size:0.95rem}
+.product-card p,.team-role,.blog-excerpt{color:var(--text2);line-height:1.6;font-size:0.9rem}
+.team-role{text-align:center}
 .product-platforms{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}
-.platform-badge{padding:3px 10px;background:rgba(255,255,255,0.05);border-radius:6px;font-size:0.75rem;color:#888;transition:all 0.3s}
-.product-card:hover .platform-badge{background:rgba(0,255,255,0.1);color:#00ffff}
-.team-section,.blog-section,.roadmap-section,.gallery-section,.faq-section,.reviews-section,.detailed-stats-section,.partners-section,.careers-section,.contact-section,.tech-section,.poll-section,.achievements-site-section,.event-section,.boxes-section,.inventory-section,.daily-tasks-section,.leaderboard-section{background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,255,0.2);border-radius:20px;padding:40px 20px;margin-bottom:50px}
-body.light-theme .team-section,body.light-theme .blog-section,body.light-theme .roadmap-section,body.light-theme .gallery-section,body.light-theme .faq-section,body.light-theme .reviews-section,body.light-theme .detailed-stats-section,body.light-theme .partners-section,body.light-theme .careers-section,body.light-theme .contact-section,body.light-theme .tech-section,body.light-theme .poll-section,body.light-theme .achievements-site-section,body.light-theme .event-section,body.light-theme .boxes-section,body.light-theme .inventory-section,body.light-theme .daily-tasks-section,body.light-theme .leaderboard-section{background:rgba(0,0,0,0.05)}
-.team-grid,.blog-grid,.gallery-grid,.partners-grid,.careers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:25px}
-.team-member,.blog-post,.gallery-item,.partner-card,.career-card{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:20px;transition:all 0.3s}
-body.light-theme .team-member,body.light-theme .blog-post,body.light-theme .gallery-item,body.light-theme .partner-card,body.light-theme .career-card{background:rgba(255,255,255,0.8)}
-.team-member:hover,.blog-post:hover,.gallery-item:hover,.partner-card:hover,.career-card:hover{transform:translateY(-5px);border-color:#ff1493;box-shadow:0 10px 30px rgba(255,20,147,0.3)}
-.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#00ffff,#ff1493);margin:0 auto 15px;display:flex;align-items:center;justify-content:center;font-size:2rem}
-.team-name{color:#00ffff;font-weight:bold;margin-bottom:5px;text-align:center}
-.team-role{color:#888;font-size:0.9rem;text-align:center}
-.blog-date{color:#ff1493;font-size:0.85rem;margin-bottom:10px}
-.blog-title{color:#00ffff;font-size:1.2rem;margin-bottom:10px}
-.blog-excerpt{color:#bbb;font-size:0.9rem;line-height:1.5}
-.roadmap-item{background:rgba(0,0,0,0.3);border-left:4px solid #00ffff;padding:20px;margin-bottom:15px;border-radius:0 12px 12px 0;transition:all 0.3s}
-body.light-theme .roadmap-item{background:rgba(255,255,255,0.8)}
-.roadmap-item:hover{border-left-color:#ff1493;transform:translateX(5px)}
-.roadmap-date{color:#ff1493;font-weight:bold;margin-bottom:5px}
-.roadmap-title{color:#00ffff;font-size:1.1rem;margin-bottom:10px}
-.roadmap-desc{color:#bbb;font-size:0.9rem}
-.faq-item{background:rgba(0,0,0,0.3);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:all 0.3s}
-body.light-theme .faq-item{background:rgba(255,255,255,0.8)}
-.faq-question{padding:20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:#00ffff;font-weight:bold}
-.faq-question:hover{background:rgba(0,255,255,0.1)}
-.faq-answer{padding:0 20px;max-height:0;overflow:hidden;transition:all 0.3s;color:#bbb}
-.faq-item.active .faq-answer{padding:0 20px 20px;max-height:200px}
-.review-card{background:rgba(0,0,0,0.3);border-radius:12px;padding:20px;margin-bottom:15px;border-left:4px solid #ffd700}
-body.light-theme .review-card{background:rgba(255,255,255,0.8)}
-.review-author{color:#00ffff;font-weight:bold;margin-bottom:10px}
-.review-text{color:#bbb;font-style:italic;line-height:1.6}
-.review-rating{color:#ffd700;margin-top:10px}
-.stat-detail{display:flex;justify-content:space-between;padding:15px;background:rgba(0,0,0,0.3);border-radius:8px;margin-bottom:10px}
-body.light-theme .stat-detail{background:rgba(255,255,255,0.8)}
-.stat-detail-label{color:#888}
-.stat-detail-value{color:#00ffff;font-weight:bold}
-.contact-form{display:grid;gap:15px;max-width:600px;margin:0 auto}
-.contact-form input,.contact-form textarea{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.3);border-radius:8px;padding:15px;color:#fff;font-size:1rem;outline:none;transition:border-color 0.3s}
-body.light-theme .contact-form input,body.light-theme .contact-form textarea{background:rgba(255,255,255,0.8);color:#000}
-.contact-form input:focus,.contact-form textarea:focus{border-color:#00ffff}
-.contact-form textarea{min-height:150px;resize:vertical}
-.contact-form button{background:linear-gradient(135deg,#00ffff,#ff1493);color:#fff;border:none;padding:15px;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer;transition:transform 0.3s}
-.contact-form button:hover{transform:scale(1.05)}
-.social-section{background:rgba(0,255,255,0.03);border:1px solid rgba(0,255,255,0.2);border-radius:20px;padding:40px 20px;margin-bottom:50px;text-align:center}
-.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:25px}
-.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 25px;border-radius:12px;text-decoration:none;color:#fff;font-weight:bold;font-size:1rem;transition:all 0.3s;border:2px solid transparent;position:relative;overflow:hidden}
-.social-btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.2);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.6s,height 0.6s}
-.social-btn:hover::before{width:300px;height:300px}
-.social-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,0.3)}
-.social-btn span{position:relative;z-index:1}
-.btn-max{background:linear-gradient(135deg,#ff6b35,#f7931e)}.btn-max:hover{border-color:#ff6b35}
-.btn-vk{background:linear-gradient(135deg,#0077ff,#0055cc)}.btn-vk:hover{border-color:#0077ff}
-.btn-tiktok{background:linear-gradient(135deg,#000,#25f4ee)}.btn-tiktok:hover{border-color:#25f4ee}
-.btn-support{background:linear-gradient(135deg,#ff1493,#c71585)}.btn-support:hover{border-color:#ff1493}
-footer{text-align:center;padding:40px 20px;border-top:1px solid rgba(255,20,147,0.3);color:#666}
-footer .team{font-size:1.2rem;color:#00ffff;margin-bottom:10px;font-weight:bold}
-footer a{color:#ff1493;text-decoration:none}
-footer a:hover{color:#00ffff}
-#backToTop{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:50%;color:#fff;font-size:1.5rem;cursor:pointer;opacity:0;visibility:hidden;transition:all 0.3s;z-index:99;box-shadow:0 5px 20px rgba(0,255,255,0.5)}
-#backToTop.show{opacity:1;visibility:visible}
-#backToTop:hover{transform:scale(1.1)}
-.achievement-popup{position:fixed;top:20px;right:20px;background:linear-gradient(135deg,#ffd700,#ffaa00);color:#000;padding:15px 25px;border-radius:12px;font-weight:bold;z-index:1000;transform:translateX(400px);transition:transform 0.5s;box-shadow:0 10px 30px rgba(255,215,0,0.5)}
-.achievement-popup.show{transform:translateX(0)}
-.quote-popup{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(0,0,0,0.9);border:2px solid #00ffff;padding:20px 30px;border-radius:12px;color:#fff;font-style:italic;z-index:999;opacity:0;transition:all 0.5s;max-width:500px;text-align:center}
-.quote-popup.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.quote-author{color:#ff1493;margin-top:10px;font-weight:bold;font-style:normal}
-.konami-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;display:none;justify-content:center;align-items:center;flex-direction:column}
-.konami-overlay.show{display:flex}
-.konami-text{font-size:3rem;color:#00ffff;text-align:center;animation:rainbow 2s linear infinite}
-@keyframes rainbow{0%{color:#ff0000}16%{color:#ff8800}33%{color:#ffff00}50%{color:#00ff00}66%{color:#00ffff}83%{color:#0088ff}100%{color:#ff00ff}}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:25px}
-.tech-item{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:20px;text-align:center;transition:all 0.3s}
-body.light-theme .tech-item{background:rgba(255,255,255,0.8)}
-.tech-item:hover{transform:translateY(-5px);border-color:#ff1493}
-.tech-icon{font-size:2.5rem;margin-bottom:10px}
-.tech-name{color:#00ffff;font-weight:bold;font-size:0.9rem}
-.poll-container{max-width:600px;margin:0 auto}
-.poll-question{color:#00ffff;font-size:1.2rem;margin-bottom:20px;text-align:center}
-.poll-option{background:rgba(0,0,0,0.3);border:2px solid rgba(0,255,255,0.3);border-radius:8px;padding:15px;margin-bottom:10px;cursor:pointer;transition:all 0.3s;display:flex;justify-content:space-between;align-items:center}
-body.light-theme .poll-option{background:rgba(255,255,255,0.8)}
-.poll-option:hover{border-color:#ff1493;transform:translateX(5px)}
-.poll-option.voted{border-color:#00ff00}
-.poll-bar{height:8px;background:rgba(0,0,0,0.3);border-radius:4px;margin-top:10px;overflow:hidden}
-.poll-bar-fill{height:100%;background:linear-gradient(90deg,#00ffff,#ff1493);transition:width 0.5s}
-.poll-percent{color:#00ffff;font-weight:bold;margin-left:10px}
-.achievement-site{background:rgba(0,0,0,0.3);border:2px solid #555;border-radius:12px;padding:20px;text-align:center;transition:all 0.3s;opacity:0.4}
-.achievement-site.unlocked{opacity:1;border-color:#ffd700;box-shadow:0 0 20px rgba(255,215,0,0.3)}
-.achievement-site-icon{font-size:3rem;margin-bottom:10px}
-.achievement-site-name{color:#00ffff;font-weight:bold;margin-bottom:5px}
-.achievement-site-desc{color:#888;font-size:0.85rem}
-#progressBar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#00ffff,#ff1493);z-index:1000;transition:width 0.1s}
-#visitorCount{position:fixed;bottom:30px;left:30px;background:rgba(0,0,0,0.8);border:1px solid #00ffff;padding:10px 15px;border-radius:20px;font-size:0.85rem;color:#00ffff;z-index:99}
-#chatBot{position:fixed;bottom:100px;right:30px;width:60px;height:60px;background:linear-gradient(135deg,#00ffff,#ff1493);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;z-index:99;box-shadow:0 5px 20px rgba(0,255,255,0.5);transition:transform 0.3s}
-#chatBot:hover{transform:scale(1.1)}
-#chatWindow{position:fixed;bottom:170px;right:30px;width:300px;height:400px;background:rgba(10,10,26,0.95);border:2px solid #00ffff;border-radius:16px;display:none;flex-direction:column;z-index:99;overflow:hidden}
-body.light-theme #chatWindow{background:rgba(240,240,240,0.95)}
-#chatWindow.show{display:flex}
-#chatHeader{background:linear-gradient(90deg,#00ffff,#ff1493);color:#000;padding:15px;font-weight:bold}
-#chatMessages{flex:1;padding:15px;overflow-y:auto;font-size:0.9rem}
-.chat-msg{margin-bottom:10px;padding:10px;border-radius:8px;max-width:80%}
-.chat-msg.bot{background:rgba(0,255,255,0.1);align-self:flex-start}
-.chat-msg.user{background:rgba(255,20,147,0.1);align-self:flex-end;margin-left:auto}
-#chatInput{display:flex;padding:10px;border-top:1px solid rgba(0,255,255,0.2)}
-#chatInput input{flex:1;background:transparent;border:none;color:#fff;padding:10px;outline:none;font-size:0.9rem}
-#chatInput button{background:#00ffff;color:#000;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:bold}
-.event-banner{background:linear-gradient(135deg,#ff1493,#00ffff);border-radius:16px;padding:30px;text-align:center;margin-bottom:30px;position:relative;overflow:hidden;animation:eventGlow 2s ease-in-out infinite alternate}
+.platform-badge{padding:3px 10px;background:rgba(255,255,255,0.05);border-radius:6px;font-size:0.75rem;color:#888}
+.event-banner{background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:16px;padding:30px;text-align:center;margin-bottom:30px;animation:eventGlow 2s ease-in-out infinite alternate}
 @keyframes eventGlow{from{box-shadow:0 0 20px rgba(255,20,147,0.5)}to{box-shadow:0 0 40px rgba(0,255,255,0.5)}}
 .event-banner h2{font-size:2rem;color:#fff;margin-bottom:10px;text-shadow:0 0 10px rgba(0,0,0,0.5)}
 .event-banner p{color:#fff;font-size:1.1rem;margin-bottom:15px}
-.event-timer{display:flex;justify-content:center;gap:15px;margin:20px 0}
-.event-time-block{background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:12px;padding:15px 20px;min-width:80px}
-.event-time-value{font-size:2rem;font-weight:900;color:#fff;font-family:'Courier New',monospace}
-.event-time-label{font-size:0.8rem;color:#fff;text-transform:uppercase}
 .event-prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px}
 .event-prize{background:rgba(255,255,255,0.2);border-radius:12px;padding:15px;text-align:center;backdrop-filter:blur(10px)}
 .event-prize-icon{font-size:2.5rem;margin-bottom:10px}
 .event-prize-name{color:#fff;font-weight:bold;font-size:0.9rem}
-.auth-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:10001;display:none;justify-content:center;align-items:center}
-.auth-modal.show{display:flex}
-.auth-content{background:#0a0a1a;border:2px solid #00ffff;border-radius:16px;padding:40px;max-width:400px;width:90%;position:relative}
-.auth-content h2{color:#00ffff;text-align:center;margin-bottom:20px}
-.auth-content input{width:100%;padding:12px;margin:10px 0;background:rgba(0,0,0,0.5);border:1px solid rgba(0,255,255,0.3);border-radius:8px;color:#fff;font-size:1rem;outline:none}
-.auth-content input:focus{border-color:#00ffff}
-.auth-content button{width:100%;padding:12px;margin:10px 0;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:8px;color:#fff;font-size:1rem;font-weight:bold;cursor:pointer;transition:transform 0.3s}
-.auth-content button:hover{transform:scale(1.05)}
-.auth-close{position:absolute;top:15px;right:15px;background:none;border:none;color:#ff1493;font-size:1.5rem;cursor:pointer}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));margin:0 auto 15px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.blog-date{color:var(--accent2);font-size:0.85rem;margin-bottom:10px}
+.blog-title{color:var(--accent);font-size:1.2rem;margin-bottom:10px}
+.roadmap-item{background:var(--card);border-left:4px solid var(--accent);padding:20px;margin-bottom:15px;border-radius:0 12px 12px 0;transition:all 0.3s}
+.roadmap-item:hover{border-left-color:var(--accent2);transform:translateX(5px)}
+.roadmap-date{color:var(--accent2);font-weight:bold;margin-bottom:5px}
+.roadmap-title{color:var(--accent);font-size:1.1rem;margin-bottom:10px}
+.roadmap-desc{color:var(--text2);font-size:0.9rem}
+.faq-item{background:var(--card);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.faq-question{padding:20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-weight:bold}
+.faq-question:hover{background:rgba(0,255,255,0.1)}
+.faq-answer{padding:0 20px;max-height:0;overflow:hidden;transition:all 0.3s;color:var(--text2)}
+.faq-item.active .faq-answer{padding:0 20px 20px;max-height:200px}
+.review-card{background:var(--card);border-radius:12px;padding:20px;margin-bottom:15px;border-left:4px solid #ffd700}
+.review-author{color:var(--accent);font-weight:bold;margin-bottom:10px}
+.review-text{color:var(--text2);font-style:italic;line-height:1.6}
+.review-rating{color:#ffd700;margin-top:10px}
+.stat-detail{display:flex;justify-content:space-between;padding:15px;background:var(--card);border-radius:8px;margin-bottom:10px}
+.stat-detail-label{color:#888}
+.stat-detail-value{color:var(--accent);font-weight:bold}
+.contact-form{display:grid;gap:15px;max-width:600px;margin:0 auto}
+.contact-form input,.contact-form textarea{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:15px;color:var(--text);font-size:1rem;outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent)}
+.contact-form textarea{min-height:150px;resize:vertical}
+.contact-form button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:15px;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer}
+.contact-form button:hover{transform:scale(1.05)}
+.social-section{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px 20px;margin-bottom:50px;text-align:center}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:25px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 25px;border-radius:12px;text-decoration:none;color:#fff;font-weight:bold;font-size:1rem;transition:all 0.3s;border:2px solid transparent}
+.social-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,0.3)}
+.btn-max{background:linear-gradient(135deg,#ff6b35,#f7931e)}
+.btn-vk{background:linear-gradient(135deg,#0077ff,#0055cc)}
+.btn-tiktok{background:linear-gradient(135deg,#000,#25f4ee)}
+.btn-support{background:linear-gradient(135deg,var(--accent2),#c71585)}
+footer{text-align:center;padding:40px 20px;border-top:1px solid rgba(255,20,147,0.3);color:#666}
+footer .team{font-size:1.2rem;color:var(--accent);margin-bottom:10px;font-weight:bold}
+footer a{color:var(--accent2);text-decoration:none}
+#backToTop{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:50%;color:#fff;font-size:1.5rem;cursor:pointer;opacity:0;visibility:hidden;transition:all 0.3s;z-index:99}
+#backToTop.show{opacity:1;visibility:visible}
+#backToTop:hover{transform:scale(1.1)}
+.achievement-popup{position:fixed;top:20px;right:20px;background:linear-gradient(135deg,#ffd700,#ffaa00);color:#000;padding:15px 25px;border-radius:12px;font-weight:bold;z-index:1000;transform:translateX(400px);transition:transform 0.5s}
+.achievement-popup.show{transform:translateX(0)}
+.quote-popup{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(0,0,0,0.9);border:2px solid var(--accent);padding:20px 30px;border-radius:12px;color:#fff;font-style:italic;z-index:999;opacity:0;transition:all 0.5s;max-width:500px;text-align:center}
+.quote-popup.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.quote-author{color:var(--accent2);margin-top:10px;font-weight:bold;font-style:normal}
+.konami-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;display:none;justify-content:center;align-items:center;flex-direction:column}
+.konami-overlay.show{display:flex}
+.konami-text{font-size:3rem;color:var(--accent);text-align:center;animation:rainbow 2s linear infinite}
+@keyframes rainbow{0%{color:#ff0000}16%{color:#ff8800}33%{color:#ffff00}50%{color:#00ff00}66%{color:#00ffff}83%{color:#0088ff}100%{color:#ff00ff}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.poll-container{max-width:600px;margin:0 auto}
+.poll-question{color:var(--accent);font-size:1.2rem;margin-bottom:20px;text-align:center}
+.poll-option{background:var(--card);border:2px solid var(--border);border-radius:8px;padding:15px;margin-bottom:10px;cursor:pointer;transition:all 0.3s;display:flex;justify-content:space-between;align-items:center}
+.poll-option:hover{border-color:var(--accent2);transform:translateX(5px)}
+.poll-option.voted{border-color:#00ff00}
+.poll-bar{height:8px;background:rgba(0,0,0,0.3);border-radius:4px;margin-top:10px;overflow:hidden}
+.poll-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.5s}
+.poll-percent{color:var(--accent);font-weight:bold;margin-left:10px}
+.achievement-site{background:var(--card);border:2px solid #555;border-radius:12px;padding:20px;text-align:center;transition:all 0.3s;opacity:0.4}
+.achievement-site.unlocked{opacity:1;border-color:#ffd700;box-shadow:0 0 20px rgba(255,215,0,0.3)}
+.achievement-site-icon{font-size:3rem;margin-bottom:10px}
+.achievement-site-name{color:var(--accent);font-weight:bold;margin-bottom:5px}
+.achievement-site-desc{color:#888;font-size:0.85rem}
+#progressBar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width 0.1s}
+#visitorCount{position:fixed;bottom:30px;left:30px;background:rgba(0,0,0,0.8);border:1px solid var(--accent);padding:10px 15px;border-radius:20px;font-size:0.85rem;color:var(--accent);z-index:99}
+#chatBot{position:fixed;bottom:100px;right:30px;width:60px;height:60px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;z-index:99;box-shadow:0 5px 20px var(--glow)}
+#chatBot:hover{transform:scale(1.1)}
+#chatWindow{position:fixed;bottom:170px;right:30px;width:300px;height:400px;background:var(--bg);border:2px solid var(--accent);border-radius:16px;display:none;flex-direction:column;z-index:99;overflow:hidden}
+#chatWindow.show{display:flex}
+#chatHeader{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#000;padding:15px;font-weight:bold}
+#chatMessages{flex:1;padding:15px;overflow-y:auto;font-size:0.9rem}
+.chat-msg{margin-bottom:10px;padding:10px;border-radius:8px;max-width:80%}
+.chat-msg.bot{background:rgba(0,255,255,0.1);align-self:flex-start}
+.chat-msg.user{background:rgba(255,20,147,0.1);align-self:flex-end;margin-left:auto}
+#chatInput{display:flex;padding:10px;border-top:1px solid var(--border)}
+#chatInput input{flex:1;background:transparent;border:none;color:var(--text);padding:10px;outline:none;font-size:0.9rem}
+#chatInput button{background:var(--accent);color:#000;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:bold}
+.auth-modal,.promo-modal,.device-modal,.gift-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:10001;display:none;justify-content:center;align-items:center}
+.auth-modal.show,.promo-modal.show,.device-modal.show,.gift-modal.show{display:flex}
+.auth-content,.promo-content,.device-content,.gift-content{background:var(--bg);border:2px solid var(--accent);border-radius:16px;padding:40px;max-width:500px;width:90%;position:relative;max-height:90vh;overflow-y:auto}
+.auth-content h2,.promo-content h2,.device-content h2,.gift-content h2{color:var(--accent);text-align:center;margin-bottom:20px}
+.auth-content input,.promo-content input,.device-content select{width:100%;padding:12px;margin:10px 0;background:rgba(0,0,0,0.5);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:1rem;outline:none}
+.auth-content input:focus,.promo-content input:focus{border-color:var(--accent)}
+.auth-content button,.promo-content button,.device-content button,.gift-content button{width:100%;padding:12px;margin:10px 0;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:8px;color:#fff;font-size:1rem;font-weight:bold;cursor:pointer}
+.auth-close,.promo-close,.device-close,.gift-close{position:absolute;top:15px;right:15px;background:none;border:none;color:var(--accent2);font-size:1.5rem;cursor:pointer}
 .auth-switch{text-align:center;color:#888;margin-top:15px}
-.auth-switch a{color:#00ffff;cursor:pointer;text-decoration:underline}
-.user-panel{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:20px;margin-bottom:20px}
+.auth-switch a{color:var(--accent);cursor:pointer;text-decoration:underline}
+.user-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
 .user-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px}
-.user-name{color:#00ffff;font-weight:bold;font-size:1.1rem}
+.user-name{color:var(--accent);font-weight:bold;font-size:1.1rem}
 .user-coins{color:#ffd700;font-weight:bold}
-.user-level{color:#ff1493;font-weight:bold}
+.user-level{color:var(--accent2);font-weight:bold}
 .user-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
 .user-stat{background:rgba(0,0,0,0.3);padding:10px;border-radius:8px}
-.user-stat-value{color:#00ffff;font-size:1.3rem;font-weight:bold}
+.user-stat-value{color:var(--accent);font-size:1.3rem;font-weight:bold}
 .user-stat-label{color:#888;font-size:0.8rem}
-.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:25px}
-.box-card{background:rgba(0,0,0,0.3);border:2px solid rgba(0,255,255,0.3);border-radius:16px;padding:25px;text-align:center;transition:all 0.3s;cursor:pointer}
-body.light-theme .box-card{background:rgba(255,255,255,0.8)}
-.box-card:hover{transform:translateY(-5px);border-color:#ff1493;box-shadow:0 10px 30px rgba(255,20,147,0.3)}
 .box-icon{font-size:4rem;margin-bottom:15px;animation:boxFloat 3s ease-in-out infinite}
 @keyframes boxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.box-name{color:#00ffff;font-weight:bold;font-size:1.1rem;margin-bottom:10px}
+.box-name{color:var(--accent);font-weight:bold;font-size:1.1rem;margin-bottom:10px}
 .box-price{color:#ffd700;font-size:0.9rem;margin-bottom:15px}
-.box-button{background:linear-gradient(135deg,#00ffff,#ff1493);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer;transition:transform 0.3s}
+.box-button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
 .box-button:hover{transform:scale(1.05)}
-.box-button:disabled{background:#555;cursor:not-allowed}
-.inventory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:25px}
-.inventory-item{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:15px;text-align:center;transition:all 0.3s}
-body.light-theme .inventory-item{background:rgba(255,255,255,0.8)}
-.inventory-item:hover{border-color:#ff1493;transform:scale(1.05)}
+.inventory-item:hover{border-color:var(--accent2);transform:scale(1.05)}
 .inventory-icon{font-size:2.5rem;margin-bottom:10px}
-.inventory-name{color:#00ffff;font-size:0.9rem;font-weight:bold}
+.inventory-name{color:var(--accent);font-size:0.9rem;font-weight:bold}
 .inventory-rarity{font-size:0.75rem;margin-top:5px}
-.rarity-common{color:#888}
-.rarity-rare{color:#0096ff}
-.rarity-epic{color:#a855f7}
-.rarity-legendary{color:#ffd700}
+.rarity-common{color:#888}.rarity-rare{color:#0096ff}.rarity-epic{color:#a855f7}.rarity-legendary{color:#ffd700}
 .box-opening{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:10002;display:none;justify-content:center;align-items:center;flex-direction:column}
 .box-opening.show{display:flex}
 .box-opening-content{text-align:center;animation:boxOpen 1s ease-out}
 @keyframes boxOpen{0%{transform:scale(0) rotate(0deg)}50%{transform:scale(1.2) rotate(180deg)}100%{transform:scale(1) rotate(360deg)}}
 .box-opening-icon{font-size:8rem;margin-bottom:20px}
-.box-opening-name{color:#00ffff;font-size:2rem;font-weight:bold;margin-bottom:10px}
+.box-opening-name{color:var(--accent);font-size:2rem;font-weight:bold;margin-bottom:10px}
 .box-opening-rarity{font-size:1.2rem;margin-bottom:20px}
-.box-opening-close{background:linear-gradient(135deg,#00ffff,#ff1493);color:#fff;border:none;padding:15px 30px;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer}
-.daily-task{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:20px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s}
-body.light-theme .daily-task{background:rgba(255,255,255,0.8)}
-.daily-task:hover{border-color:#ff1493}
+.box-opening-close{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:15px 30px;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer}
+.daily-task{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s}
+.daily-task:hover{border-color:var(--accent2)}
 .daily-task.completed{opacity:0.5;border-color:#00ff00}
-.daily-task-name{color:#00ffff;font-weight:bold}
+.daily-task-name{color:var(--accent);font-weight:bold}
 .daily-task-reward{color:#ffd700;font-size:0.9rem}
-.daily-task button{background:linear-gradient(135deg,#00ffff,#ff1493);color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
+.daily-task button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
 .daily-task button:disabled{background:#555;cursor:not-allowed}
-.leaderboard-item{background:rgba(0,0,0,0.3);border:1px solid rgba(0,255,255,0.2);border-radius:12px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
+.leaderboard-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .leaderboard-rank{color:#ffd700;font-weight:bold;font-size:1.2rem;width:40px}
-.leaderboard-name{color:#00ffff;font-weight:bold;flex:1}
-.leaderboard-score{color:#ff1493;font-weight:bold}
-@media(max-width:768px){.hero h1{font-size:2.2rem}.logo{font-size:1.5rem}nav{display:none}.time-value{font-size:2rem}.time-block{min-width:70px;padding:12px}.section-title{font-size:1.6rem}.stat-number{font-size:2rem}#chatWindow{width:90%;right:5%}}
+.leaderboard-name{color:var(--accent);font-weight:bold;flex:1}
+.leaderboard-score{color:var(--accent2);font-weight:bold}
+.theme-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:25px;text-align:center;transition:all 0.3s;cursor:pointer;position:relative}
+.theme-card:hover{transform:translateY(-5px);border-color:var(--accent2)}
+.theme-card.active{border-color:#ffd700;box-shadow:0 0 30px rgba(255,215,0,0.5)}
+.theme-card.locked{opacity:0.5;cursor:not-allowed}
+.theme-icon{font-size:4rem;margin-bottom:15px}
+.theme-name{color:var(--accent);font-weight:bold;font-size:1.1rem;margin-bottom:10px}
+.theme-desc{color:var(--text2);font-size:0.85rem;margin-bottom:15px}
+.theme-status{font-size:0.8rem;padding:5px 10px;border-radius:12px;display:inline-block}
+.theme-status.available{background:rgba(0,255,0,0.2);color:#00ff88}
+.theme-status.locked{background:rgba(255,0,0,0.2);color:#ff4444}
+.theme-status.active-status{background:rgba(255,215,0,0.2);color:#ffd700}
+.promo-history{margin-top:20px;max-height:200px;overflow-y:auto}
+.promo-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.promo-code{color:var(--accent);font-family:'Courier New',monospace;font-weight:bold}
+.promo-reward{color:#ffd700;font-size:0.9rem}
+.promo-date{color:#888;font-size:0.75rem}
+.newyear-gift{background:linear-gradient(135deg,#ff0000,#00cc44);border-radius:16px;padding:30px;text-align:center;margin:20px 0;animation:newyearGlow 2s ease-in-out infinite alternate}
+@keyframes newyearGlow{from{box-shadow:0 0 20px rgba(255,0,0,0.5)}to{box-shadow:0 0 40px rgba(0,204,68,0.5)}}
+.newyear-gift h3{color:#fff;font-size:1.8rem;margin-bottom:15px}
+.newyear-gift p{color:#fff;font-size:1.1rem;margin-bottom:20px}
+.newyear-gift button{background:#fff;color:#ff0000;border:none;padding:15px 30px;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer}
+@media(max-width:768px){.hero h1{font-size:2.2rem}.logo{font-size:1.5rem}nav{display:none}.time-value,.event-time-value{font-size:2rem}.time-block,.event-time-block{min-width:70px;padding:12px}.section-title{font-size:1.6rem}.stat-number{font-size:2rem}#chatWindow{width:90%;right:5%}}
 </style>
 </head>
 <body>
 <div id="progressBar"></div>
 <canvas id="stars-canvas"></canvas>
 <canvas id="matrix-canvas"></canvas>
+<canvas id="snow-canvas"></canvas>
 
 <div class="container">
 <header>
@@ -267,24 +260,21 @@ body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
 <nav>
 <a href="#products">Продукты</a>
 <a href="#event">Ивент</a>
+<a href="#newyear">🎄 Новый Год</a>
+<a href="#themes">🎨 Темы</a>
 <a href="#boxes">Боксы</a>
 <a href="#inventory">Инвентарь</a>
 <a href="#daily-tasks">Задания</a>
 <a href="#leaderboard">Топ</a>
 <a href="#team">Команда</a>
-<a href="#tech">Технологии</a>
-<a href="#blog">Блог</a>
-<a href="#roadmap">Планы</a>
-<a href="#poll">Опрос</a>
 <a href="#achievements-site">Ачивки</a>
 <a href="#contact">Контакты</a>
 <button id="searchToggle">🔍</button>
+<button id="promoBtn" onclick="openPromo()">🎟️ Промокод</button>
 <button id="themeToggle">🌙</button>
 <button id="userBtn" onclick="openAuth()">👤 Войти</button>
 </nav>
-<div id="searchBox">
-<input type="text" id="searchInput" placeholder="Поиск по сайту...">
-</div>
+<div id="searchBox"><input type="text" id="searchInput" placeholder="Поиск по сайту..."></div>
 </header>
 
 <section class="event-section" id="event">
@@ -302,6 +292,32 @@ body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
 <div class="event-prize"><div class="event-prize-icon">💰</div><div class="event-prize-name">1000 монет</div></div>
 <div class="event-prize"><div class="event-prize-icon">🎟️</div><div class="event-prize-name">Купон -50%</div></div>
 <div class="event-prize"><div class="event-prize-icon">⭐</div><div class="event-prize-name">VIP статус</div></div>
+</div>
+</div>
+</section>
+
+<section class="event-section" id="newyear">
+<div class="event-banner" style="background:linear-gradient(135deg,#ff0000,#00cc44)">
+<h2>🎄 НОВОГОДНИЙ ИВЕНТ 🎅</h2>
+<p>До волшебной ночи осталось:</p>
+<div class="event-timer">
+<div class="event-time-block"><div class="event-time-value" id="nyDays">00</div><div class="event-time-label">Дней</div></div>
+<div class="event-time-block"><div class="event-time-value" id="nyHours">00</div><div class="event-time-label">Часов</div></div>
+<div class="event-time-block"><div class="event-time-value" id="nyMinutes">00</div><div class="event-time-label">Минут</div></div>
+<div class="event-time-block"><div class="event-time-value" id="nySeconds">00</div><div class="event-time-label">Секунд</div></div>
+</div>
+<div id="newyearGifts" style="display:none">
+<div class="newyear-gift">
+<h3>🎁 С НОВЫМ ГОДОМ! 🎁</h3>
+<p>Получите бесплатные подарки от PyOS Team!</p>
+<button onclick="claimNewYearGift()">🎄 Забрать подарки</button>
+</div>
+</div>
+<div class="event-prizes">
+<div class="event-prize"><div class="event-prize-icon">🎅</div><div class="event-prize-name">Новогодняя тема</div></div>
+<div class="event-prize"><div class="event-prize-icon">🎁</div><div class="event-prize-name">5000 монет</div></div>
+<div class="event-prize"><div class="event-prize-icon">⭐</div><div class="event-prize-name">Легендарный бокс</div></div>
+<div class="event-prize"><div class="event-prize-icon">🎟️</div><div class="event-prize-name">Купон -75%</div></div>
 </div>
 </div>
 </section>
@@ -342,95 +358,38 @@ body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
 <div class="user-stat"><div class="user-stat-value" id="userBoxes">0</div><div class="user-stat-label">Боксов</div></div>
 <div class="user-stat"><div class="user-stat-value" id="userAch">0</div><div class="user-stat-label">Ачивок</div></div>
 </div>
+<div style="margin-top:15px;text-align:center">
+<button onclick="openThemes()" style="background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:bold">🎨 Сменить оформление</button>
+</div>
 </div>
 </div>
 
 <h2 class="section-title" id="products">Наши <span>продукты</span></h2>
 <div class="products">
-<div class="product-card">
-<div class="product-icon">🌆</div>
-<span class="product-tag tag-soon">Скоро</span>
-<h3>Neon City 1</h3>
-<p>2D top-down экшен в стиле ретро-GTA. Исследуй огромный неоновый город, угоняй машины, стреляй, слушай радио и расправляйся с боссом мафии.</p>
-<div class="product-platforms">
-<span class="platform-badge">📱 Android</span>
-<span class="platform-badge">🪟 Windows</span>
-<span class="platform-badge">🍎 macOS</span>
-<span class="platform-badge">🐧 Linux</span>
-</div>
-</div>
-<div class="product-card">
-<div class="product-icon">💻</div>
-<span class="product-tag tag-released">Релиз</span>
-<h3>PyOS</h3>
-<p>Симулятор операционной системы, вдохновлённый Windows 95. Ретро-интерфейс, рабочие приложения, файловая система и ностальгия 90-х.</p>
-<div class="product-platforms">
-<span class="platform-badge">🌐 Web</span>
-<span class="platform-badge">🪟 Windows</span>
-</div>
-</div>
-<div class="product-card">
-<div class="product-icon">🎨</div>
-<span class="product-tag tag-released">Релиз</span>
-<h3>Pixel Box</h3>
-<p>2D песочница с пиксельной графикой. Строй, разрушай, экспериментируй с физикой и создавай свои миры без ограничений.</p>
-<div class="product-platforms">
-<span class="platform-badge">📱 Android</span>
-</div>
-</div>
-<div class="product-card">
-<div class="product-icon">🚗</div>
-<span class="product-tag tag-beta">Beta</span>
-<h3>Future Drive</h3>
-<p>Гоночная игра в эстетике Frutiger Aero. Вводи название автомобиля и погружайся в футуристические гонки с глянцевой графикой.</p>
-<div class="product-platforms">
-<span class="platform-badge">📱 Android</span>
-<span class="platform-badge">🪟 Windows</span>
-</div>
-</div>
-<div class="product-card">
-<div class="product-icon">🎯</div>
-<span class="product-tag tag-beta">Beta</span>
-<h3>Cube Warfare</h3>
-<p>Мобильный шутер с кубической графикой. Десятки видов оружия, скины, система кейсов, PvP-режимы и регулярные обновления.</p>
-<div class="product-platforms">
-<span class="platform-badge">📱 Android</span>
-</div>
-</div>
-<div class="product-card">
-<div class="product-icon">🌐</div>
-<span class="product-tag tag-beta">Beta</span>
-<h3>Optical Browser</h3>
-<p>Быстрый и минималистичный браузер от PyOS Team. Фокус на приватности, скорости загрузки и чистом интерфейсе.</p>
-<div class="product-platforms">
-<span class="platform-badge">🪟 Windows</span>
-<span class="platform-badge">🐧 Linux</span>
-</div>
-</div>
+<div class="product-card"><div class="product-icon">🌆</div><span class="product-tag tag-soon">Скоро</span><h3>Neon City 1</h3><p>2D top-down экшен в стиле ретро-GTA. Исследуй неоновый город, угоняй машины, стреляй, слушай радио.</p><div class="product-platforms"><span class="platform-badge">📱 Android</span><span class="platform-badge">🪟 Windows</span><span class="platform-badge">🍎 macOS</span><span class="platform-badge">🐧 Linux</span></div></div>
+<div class="product-card"><div class="product-icon">💻</div><span class="product-tag tag-released">Релиз</span><h3>PyOS</h3><p>Симулятор ОС в стиле Windows 95. Ретро-интерфейс, рабочие приложения, ностальгия 90-х.</p><div class="product-platforms"><span class="platform-badge">🌐 Web</span><span class="platform-badge">🪟 Windows</span></div></div>
+<div class="product-card"><div class="product-icon">🎨</div><span class="product-tag tag-released">Релиз</span><h3>Pixel Box</h3><p>2D песочница с пиксельной графикой. Строй, разрушай, экспериментируй с физикой.</p><div class="product-platforms"><span class="platform-badge">📱 Android</span></div></div>
+<div class="product-card"><div class="product-icon">🚗</div><span class="product-tag tag-beta">Beta</span><h3>Future Drive</h3><p>Гоночная игра в эстетике Frutiger Aero. Вводи название автомобиля и гоняй.</p><div class="product-platforms"><span class="platform-badge">📱 Android</span><span class="platform-badge">🪟 Windows</span></div></div>
+<div class="product-card"><div class="product-icon">🎯</div><span class="product-tag tag-beta">Beta</span><h3>Cube Warfare</h3><p>Мобильный шутер с кубической графикой. Оружие, скины, кейсы, PvP.</p><div class="product-platforms"><span class="platform-badge">📱 Android</span></div></div>
+<div class="product-card"><div class="product-icon">🌐</div><span class="product-tag tag-beta">Beta</span><h3>Optical Browser</h3><p>Быстрый и минималистичный браузер. Фокус на приватности и скорости.</p><div class="product-platforms"><span class="platform-badge">🪟 Windows</span><span class="platform-badge">🐧 Linux</span></div></div>
 </div>
 
 <section class="team-section" id="team">
 <h2 class="section-title">Наша <span>команда</span> 👥</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Люди, которые создают магию</p>
 <div class="team-grid">
-<div class="team-member">
-<div class="team-avatar">👨‍💻</div>
-<div class="team-name">iam banane</div>
-<div class="team-role">Основатель / Lead Developer / Администратор</div>
-<p style="color:#bbb;margin-top:10px;font-size:0.9rem;text-align:center">Создаёт игры, пишет код, управляет проектами и каналом. Вдохновляется киберпанком и ретро-эстетикой.</p>
+<div class="team-member"><div class="team-avatar">👨‍💻</div><div class="team-name">iam banane</div><div class="team-role">Основатель / Lead Developer / Администратор</div><p style="color:#bbb;margin-top:10px;font-size:0.9rem;text-align:center">Создаёт игры, пишет код, управляет проектами и каналом.</p></div>
+<div class="team-member"><div class="team-avatar">🎨</div><div class="team-name">Артём</div><div class="team-role">Game Designer / Artist</div><p style="color:#bbb;margin-top:10px;font-size:0.9rem;text-align:center">Рисует текстуры и придумывает механики. Фанат пиксель-арта.</p></div>
 </div>
-<div class="team-member">
-<div class="team-avatar">🎨</div>
-<div class="team-name">Артём</div>
-<div class="team-role">Game Designer / Artist</div>
-<p style="color:#bbb;margin-top:10px;font-size:0.9rem;text-align:center">Рисует текстуры и придумывает механики. Фанат пиксель-арта и ретро-графики.</p>
-</div>
-</div>
+</section>
+
+<section class="themes-section" id="themes">
+<h2 class="section-title">Оформление <span>сайта</span> 🎨</h2>
+<p style="text-align:center;color:#888;margin-bottom:20px">Выберите тему оформления. Некоторые темы можно получить за промокоды и кейсы!</p>
+<div class="products" id="themesGrid"></div>
 </section>
 
 <section class="tech-section" id="tech">
 <h2 class="section-title">Наши <span>технологии</span> ⚙️</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Инструменты, которые мы используем</p>
 <div class="tech-grid">
 <div class="tech-item"><div class="tech-icon">🐍</div><div class="tech-name">Python</div></div>
 <div class="tech-item"><div class="tech-icon">🎮</div><div class="tech-name">Pygame</div></div>
@@ -445,278 +404,107 @@ body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
 
 <section class="poll-section" id="poll">
 <h2 class="section-title">Опрос <span>сообщества</span> 📊</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Какую игру вы ждёте больше всего?</p>
 <div class="poll-container">
-<div class="poll-question">Какой наш продукт вам наиболее интересен?</div>
-<div class="poll-option" onclick="vote(this, 0)"><span>🌆 Neon City 1 PC</span><span class="poll-percent">0%</span></div>
+<div class="poll-question">Какой продукт вам наиболее интересен?</div>
+<div class="poll-option" onclick="vote(this,0)"><span>🌆 Neon City 1 PC</span><span class="poll-percent">0%</span></div>
 <div class="poll-bar"><div class="poll-bar-fill" style="width:0%"></div></div>
-<div class="poll-option" onclick="vote(this, 1)"><span>🎯 Cube Warfare Мультиплеер</span><span class="poll-percent">0%</span></div>
+<div class="poll-option" onclick="vote(this,1)"><span>🎯 Cube Warfare</span><span class="poll-percent">0%</span></div>
 <div class="poll-bar"><div class="poll-bar-fill" style="width:0%"></div></div>
-<div class="poll-option" onclick="vote(this, 2)"><span>🚗 Future Drive</span><span class="poll-percent">0%</span></div>
+<div class="poll-option" onclick="vote(this,2)"><span>🚗 Future Drive</span><span class="poll-percent">0%</span></div>
 <div class="poll-bar"><div class="poll-bar-fill" style="width:0%"></div></div>
-<div class="poll-option" onclick="vote(this, 3)"><span>🌐 Optical Browser</span><span class="poll-percent">0%</span></div>
+<div class="poll-option" onclick="vote(this,3)"><span>🌐 Optical Browser</span><span class="poll-percent">0%</span></div>
 <div class="poll-bar"><div class="poll-bar-fill" style="width:0%"></div></div>
 </div>
 </section>
 
 <section class="blog-section" id="blog">
 <h2 class="section-title">Блог и <span>новости</span> 📰</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Последние обновления из мира PyOS Team</p>
 <div class="blog-grid">
-<div class="blog-post">
-<div class="blog-date">28 ноября 2026</div>
-<div class="blog-title">🎮 Neon City 1 PC — дата релиза!</div>
-<div class="blog-excerpt">Рады объявить, что ПК-версия Neon City 1 выйдет 10 декабря 2026 года.</div>
-</div>
-<div class="blog-post">
-<div class="blog-date">25 ноября 2026</div>
-<div class="blog-title">🚗 Cube Warfare — обновление 1.2</div>
-<div class="blog-excerpt">Добавлены новые карты, оружие и система кейсов со скинами.</div>
-</div>
-<div class="blog-post">
-<div class="blog-date">20 ноября 2026</div>
-<div class="blog-title">💻 PyOS — симулятор ОС</div>
-<div class="blog-excerpt">Представляем PyOS — симулятор операционной системы в стиле Windows 95.</div>
-</div>
+<div class="blog-post"><div class="blog-date">28 ноября 2026</div><div class="blog-title">🎮 Neon City 1 PC — дата релиза!</div><div class="blog-excerpt">Релиз 10 декабря 2026 года.</div></div>
+<div class="blog-post"><div class="blog-date">25 ноября 2026</div><div class="blog-title">🚗 Cube Warfare — обновление 1.2</div><div class="blog-excerpt">Новые карты, оружие и система кейсов.</div></div>
+<div class="blog-post"><div class="blog-date">20 ноября 2026</div><div class="blog-title">💻 PyOS — симулятор ОС</div><div class="blog-excerpt">Симулятор ОС в стиле Windows 95.</div></div>
 </div>
 </section>
 
 <section class="roadmap-section" id="roadmap">
 <h2 class="section-title">Дорожная <span>карта</span> 🗺️</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Наши планы на будущее</p>
-<div class="roadmap-item">
-<div class="roadmap-date">Декабрь 2026</div>
-<div class="roadmap-title">🌆 Neon City 1 PC — Релиз</div>
-<div class="roadmap-desc">Полноценный релиз ПК-версии с поддержкой Windows, macOS и Linux.</div>
-</div>
-<div class="roadmap-item">
-<div class="roadmap-date">Январь 2027</div>
-<div class="roadmap-title">🎯 Cube Warfare — Мультиплеер</div>
-<div class="roadmap-desc">Добавление PvP-режимов, рейтинговой системы и турниров.</div>
-</div>
-<div class="roadmap-item">
-<div class="roadmap-date">Февраль 2027</div>
-<div class="roadmap-title">🚗 Future Drive — Открытая бета</div>
-<div class="roadmap-desc">Запуск открытого бета-тестирования гоночной игры.</div>
-</div>
-</section>
-
-<section class="gallery-section" id="gallery">
-<h2 class="section-title">Галерея <span>скриншотов</span> 📸</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Взгляните на наши проекты</p>
-<div class="gallery-grid">
-<div class="gallery-item" style="height:200px;background:linear-gradient(135deg,#ff1493,#00ffff);display:flex;align-items:center;justify-content:center;font-size:3rem">🌆</div>
-<div class="gallery-item" style="height:200px;background:linear-gradient(135deg,#00ff00,#0088ff);display:flex;align-items:center;justify-content:center;font-size:3rem">💻</div>
-<div class="gallery-item" style="height:200px;background:linear-gradient(135deg,#ff8800,#ff0088);display:flex;align-items:center;justify-content:center;font-size:3rem">🎨</div>
-<div class="gallery-item" style="height:200px;background:linear-gradient(135deg,#00ffff,#ff1493);display:flex;align-items:center;justify-content:center;font-size:3rem">🚗</div>
-<div class="gallery-item" style="height:200px;background:linear-gradient(135deg,#ff0000,#0000ff);display:flex;align-items:center;justify-content:center;font-size:3rem">🎯</div>
-<div class="gallery-item" style="height:200px;background:linear-gradient(135deg,#8800ff,#00ff88);display:flex;align-items:center;justify-content:center;font-size:3rem">🌐</div>
-</div>
+<div class="roadmap-item"><div class="roadmap-date">Декабрь 2026</div><div class="roadmap-title">🌆 Neon City 1 PC — Релиз</div></div>
+<div class="roadmap-item"><div class="roadmap-date">Январь 2027</div><div class="roadmap-title">🎯 Cube Warfare — Мультиплеер</div></div>
+<div class="roadmap-item"><div class="roadmap-date">Февраль 2027</div><div class="roadmap-title">🚗 Future Drive — Открытая бета</div></div>
 </section>
 
 <section class="faq-section" id="faq">
 <h2 class="section-title">Частые <span>вопросы</span> ❓</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Ответы на популярные вопросы</p>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">Когда выйдет Neon City 1 PC?<span>+</span></div>
-<div class="faq-answer">Релиз запланирован на 10 декабря 2026 года.</div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">Будет ли мультиплеер в Cube Warfare?<span>+</span></div>
-<div class="faq-answer">Да! Мультиплеер планируется в обновлении 1.3 в январе 2027 года.</div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">Как получить призы ивента?<span>+</span></div>
-<div class="faq-answer">Зарегистрируйтесь, участвуйте в мини-играх, открывайте боксы и выполняйте ачивки!</div>
-</div>
-</section>
-
-<section class="reviews-section" id="reviews">
-<h2 class="section-title">Отзывы <span>игроков</span> 💬</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Что говорят о нас</p>
-<div class="review-card">
-<div class="review-author">Александр К.</div>
-<div class="review-text">"Neon City — это лучшая 2D GTA, в которую я играл! Атмосфера киберпанка невероятная."</div>
-<div class="review-rating">⭐⭐⭐⭐⭐</div>
-</div>
-<div class="review-card">
-<div class="review-author">Мария С.</div>
-<div class="review-text">"Cube Warfare затянул меня на несколько часов! Система кейсов и скинов — огонь."</div>
-<div class="review-rating">⭐⭐⭐⭐⭐</div>
-</div>
-</section>
-
-<section class="detailed-stats-section" id="stats">
-<h2 class="section-title">Подробная <span>статистика</span> 📊</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Цифры говорят сами за себя</p>
-<div class="stat-detail"><span class="stat-detail-label">Всего продуктов</span><span class="stat-detail-value">6</span></div>
-<div class="stat-detail"><span class="stat-detail-label">Строк кода написано</span><span class="stat-detail-value">50,000+</span></div>
-<div class="stat-detail"><span class="stat-detail-label">Багов исправлено</span><span class="stat-detail-value">1,247</span></div>
-<div class="stat-detail"><span class="stat-detail-label">Довольных игроков</span><span class="stat-detail-value">10,000+</span></div>
-</section>
-
-<section class="partners-section" id="partners">
-<h2 class="section-title">Наши <span>партнёры</span> 🤝</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Компании, которые нам доверяют</p>
-<div class="partners-grid">
-<div class="partner-card" style="text-align:center;padding:30px">
-<div style="font-size:3rem;margin-bottom:10px">🎮</div>
-<div style="color:#00ffff;font-weight:bold">IndieDev Alliance</div>
-</div>
-<div class="partner-card" style="text-align:center;padding:30px">
-<div style="font-size:3rem;margin-bottom:10px">🚀</div>
-<div style="color:#00ffff;font-weight:bold">GameJam Pro</div>
-</div>
-<div class="partner-card" style="text-align:center;padding:30px">
-<div style="font-size:3rem;margin-bottom:10px">💻</div>
-<div style="color:#00ffff;font-weight:bold">OpenSource Foundation</div>
-</div>
-</div>
-</section>
-
-<section class="careers-section" id="careers">
-<h2 class="section-title">Вакансии <span>в команде</span> 💼</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Присоединяйтесь к PyOS Team!</p>
-<div class="careers-grid">
-<div class="career-card">
-<h3 style="color:#00ffff;margin-bottom:10px">🎮 Game Developer</h3>
-<p style="color:#bbb;margin-bottom:15px">Разработка игр на Python/Pygame.</p>
-<button style="margin-top:15px;padding:10px 20px;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer">Откликнуться</button>
-</div>
-<div class="career-card">
-<h3 style="color:#00ffff;margin-bottom:10px">🎨 2D Artist</h3>
-<p style="color:#bbb;margin-bottom:15px">Создание спрайтов и текстур.</p>
-<button style="margin-top:15px;padding:10px 20px;background:linear-gradient(135deg,#00ffff,#ff1493);border:none;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer">Откликнуться</button>
-</div>
-</div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Когда выйдет Neon City 1 PC?<span>+</span></div><div class="faq-answer">10 декабря 2026 года.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Как получить призы ивента?<span>+</span></div><div class="faq-answer">Зарегистрируйтесь, участвуйте в мини-играх, открывайте боксы!</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Как использовать промокод?<span>+</span></div><div class="faq-answer">Нажмите кнопку "🎟️ Промокод" в шапке сайта и введите код.</div></div>
 </section>
 
 <section class="boxes-section" id="boxes">
 <h2 class="section-title">Боксы <span>с призами</span> 🎁</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Открывайте боксы и получайте виртуальные призы! Зарабатывайте монеты в мини-играх и за ачивки.</p>
 <div class="box-grid">
-<div class="box-card" onclick="openBox('common')">
-<div class="box-icon">📦</div>
-<div class="box-name">Обычный бокс</div>
-<div class="box-price">💰 100 монет</div>
-<button class="box-button">Открыть</button>
-</div>
-<div class="box-card" onclick="openBox('rare')">
-<div class="box-icon">🎁</div>
-<div class="box-name">Редкий бокс</div>
-<div class="box-price">💰 500 монет</div>
-<button class="box-button">Открыть</button>
-</div>
-<div class="box-card" onclick="openBox('epic')">
-<div class="box-icon">🎀</div>
-<div class="box-name">Эпический бокс</div>
-<div class="box-price">💰 1000 монет</div>
-<button class="box-button">Открыть</button>
-</div>
-<div class="box-card" onclick="openBox('legendary')">
-<div class="box-icon">👑</div>
-<div class="box-name">Легендарный бокс</div>
-<div class="box-price">💰 2500 монет</div>
-<button class="box-button">Открыть</button>
-</div>
+<div class="box-card" onclick="openBox('common')"><div class="box-icon">📦</div><div class="box-name">Обычный бокс</div><div class="box-price">💰 100 монет</div></div>
+<div class="box-card" onclick="openBox('rare')"><div class="box-icon">🎁</div><div class="box-name">Редкий бокс</div><div class="box-price">💰 500 монет</div></div>
+<div class="box-card" onclick="openBox('epic')"><div class="box-icon">🎀</div><div class="box-name">Эпический бокс</div><div class="box-price">💰 1000 монет</div></div>
+<div class="box-card" onclick="openBox('legendary')"><div class="box-icon">👑</div><div class="box-name">Легендарный бокс</div><div class="box-price">💰 2500 монет</div></div>
 </div>
 </section>
 
 <section class="inventory-section" id="inventory">
 <h2 class="section-title">Ваш <span>инвентарь</span> 🎒</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Ваши виртуальные призы и купоны</p>
-<div id="inventoryContent">
-<p style="text-align:center;color:#888;padding:40px">Инвентарь пуст. Откройте боксы или получите награды за ачивки!</p>
-</div>
+<div id="inventoryContent"><p style="text-align:center;color:#888;padding:40px">Инвентарь пуст.</p></div>
 </section>
 
 <section class="daily-tasks-section" id="daily-tasks">
 <h2 class="section-title">Ежедневные <span>задания</span> 📋</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Выполняйте задания каждый день и получайте монеты!</p>
 <div id="dailyTasksContainer">
-<div class="daily-task" id="task-visit">
-<div>
-<div class="daily-task-name">🌐 Посетить сайт</div>
-<div class="daily-task-reward">+20 монет</div>
-</div>
-<button onclick="completeTask('visit', 20)">Выполнить</button>
-</div>
-<div class="daily-task" id="task-poll">
-<div>
-<div class="daily-task-name">📊 Проголосовать в опросе</div>
-<div class="daily-task-reward">+30 монет</div>
-</div>
-<button onclick="completeTask('poll', 30)">Выполнить</button>
-</div>
-<div class="daily-task" id="task-chat">
-<div>
-<div class="daily-task-name">💬 Написать в чат</div>
-<div class="daily-task-reward">+25 монет</div>
-</div>
-<button onclick="completeTask('chat', 25)">Выполнить</button>
-</div>
-<div class="daily-task" id="task-ach">
-<div>
-<div class="daily-task-name">🏆 Получить ачивку</div>
-<div class="daily-task-reward">+50 монет</div>
-</div>
-<button onclick="completeTask('ach', 50)">Выполнить</button>
-</div>
-<div class="daily-task" id="task-box">
-<div>
-<div class="daily-task-name">🎁 Открыть бокс</div>
-<div class="daily-task-reward">+40 монет</div>
-</div>
-<button onclick="completeTask('box', 40)">Выполнить</button>
-</div>
+<div class="daily-task" id="task-visit"><div><div class="daily-task-name">🌐 Посетить сайт</div><div class="daily-task-reward">+20 монет</div></div><button onclick="completeTask('visit',20)">Выполнить</button></div>
+<div class="daily-task" id="task-poll"><div><div class="daily-task-name">📊 Проголосовать</div><div class="daily-task-reward">+30 монет</div></div><button onclick="completeTask('poll',30)">Выполнить</button></div>
+<div class="daily-task" id="task-chat"><div><div class="daily-task-name">💬 Написать в чат</div><div class="daily-task-reward">+25 монет</div></div><button onclick="completeTask('chat',25)">Выполнить</button></div>
+<div class="daily-task" id="task-ach"><div><div class="daily-task-name">🏆 Получить ачивку</div><div class="daily-task-reward">+50 монет</div></div><button onclick="completeTask('ach',50)">Выполнить</button></div>
+<div class="daily-task" id="task-box"><div><div class="daily-task-name">🎁 Открыть бокс</div><div class="daily-task-reward">+40 монет</div></div><button onclick="completeTask('box',40)">Выполнить</button></div>
 </div>
 </section>
 
 <section class="leaderboard-section" id="leaderboard">
 <h2 class="section-title">Таблица <span>лидеров</span> 🏆</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Топ игроков по монетам</p>
-<div id="leaderboardContent">
-<p style="text-align:center;color:#888;padding:40px">Загрузите таблицу лидеров...</p>
-</div>
+<div id="leaderboardContent"><p style="text-align:center;color:#888;padding:40px">Загрузка...</p></div>
 </section>
 
 <section class="achievements-site-section" id="achievements-site">
 <h2 class="section-title">Ачивки <span>сайта</span> 🏆</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Разблокируйте достижения и получайте награды! Найдено: <span id="achCount" style="color:#ffd700;font-weight:bold">0</span> / 10</p>
-<div class="achievements-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-<div class="achievement-site" id="ach-welcome"><div class="achievement-site-icon">👋</div><div class="achievement-site-name">Добро пожаловать</div><div class="achievement-site-desc">Откройте сайт<br><span style="color:#ffd700">+50 монет</span></div></div>
-<div class="achievement-site" id="ach-scroll"><div class="achievement-site-icon">📜</div><div class="achievement-site-name">Исследователь</div><div class="achievement-site-desc">Проскролльте до конца<br><span style="color:#ffd700">+100 монет</span></div></div>
-<div class="achievement-site" id="ach-logo"><div class="achievement-site-icon">🔍</div><div class="achievement-site-name">Любопытный</div><div class="achievement-site-desc">Кликните на логотип 7 раз<br><span style="color:#ffd700">+200 монет</span></div></div>
-<div class="achievement-site" id="ach-theme"><div class="achievement-site-icon">🎨</div><div class="achievement-site-name">Дизайнер</div><div class="achievement-site-desc">Переключите тему<br><span style="color:#ffd700">+50 монет</span></div></div>
-<div class="achievement-site" id="ach-poll"><div class="achievement-site-icon">📊</div><div class="achievement-site-name">Голос</div><div class="achievement-site-desc">Проголосуйте в опросе<br><span style="color:#ffd700">+100 монет</span></div></div>
-<div class="achievement-site" id="ach-faq"><div class="achievement-site-icon">❓</div><div class="achievement-site-name">Знаток</div><div class="achievement-site-desc">Откройте 3 FAQ<br><span style="color:#ffd700">+150 монет</span></div></div>
-<div class="achievement-site" id="ach-chat"><div class="achievement-site-icon">💬</div><div class="achievement-site-name">Общительный</div><div class="achievement-site-desc">Напишите в чат<br><span style="color:#ffd700">+100 монет</span></div></div>
-<div class="achievement-site" id="ach-search"><div class="achievement-site-icon">🔎</div><div class="achievement-site-name">Детектив</div><div class="achievement-site-desc">Используйте поиск<br><span style="color:#ffd700">+50 монет</span></div></div>
-<div class="achievement-site" id="ach-terminal"><div class="achievement-site-icon">💻</div><div class="achievement-site-name">Хакер</div><div class="achievement-site-desc">Введите команду<br><span style="color:#ffd700">+300 монет</span></div></div>
-<div class="achievement-site" id="ach-konami"><div class="achievement-site-icon">🎮</div><div class="achievement-site-name">Олдскульщик</div><div class="achievement-site-desc">Konami Code<br><span style="color:#ffd700">+500 монет</span></div></div>
+<p style="text-align:center;color:#888;margin-bottom:20px">Найдено: <span id="achCount" style="color:#ffd700;font-weight:bold">0</span> / 10</p>
+<div class="achievements-grid">
+<div class="achievement-site" id="ach-welcome"><div class="achievement-site-icon">👋</div><div class="achievement-site-name">Добро пожаловать</div><div class="achievement-site-desc">+50 монет</div></div>
+<div class="achievement-site" id="ach-scroll"><div class="achievement-site-icon">📜</div><div class="achievement-site-name">Исследователь</div><div class="achievement-site-desc">+100 монет</div></div>
+<div class="achievement-site" id="ach-logo"><div class="achievement-site-icon">🔍</div><div class="achievement-site-name">Любопытный</div><div class="achievement-site-desc">+200 монет</div></div>
+<div class="achievement-site" id="ach-theme"><div class="achievement-site-icon">🎨</div><div class="achievement-site-name">Дизайнер</div><div class="achievement-site-desc">+50 монет</div></div>
+<div class="achievement-site" id="ach-poll"><div class="achievement-site-icon">📊</div><div class="achievement-site-name">Голос</div><div class="achievement-site-desc">+100 монет</div></div>
+<div class="achievement-site" id="ach-faq"><div class="achievement-site-icon">❓</div><div class="achievement-site-name">Знаток</div><div class="achievement-site-desc">+150 монет</div></div>
+<div class="achievement-site" id="ach-chat"><div class="achievement-site-icon">💬</div><div class="achievement-site-name">Общительный</div><div class="achievement-site-desc">+100 монет</div></div>
+<div class="achievement-site" id="ach-search"><div class="achievement-site-icon">🔎</div><div class="achievement-site-name">Детектив</div><div class="achievement-site-desc">+50 монет</div></div>
+<div class="achievement-site" id="ach-terminal"><div class="achievement-site-icon">💻</div><div class="achievement-site-name">Хакер</div><div class="achievement-site-desc">+300 монет</div></div>
+<div class="achievement-site" id="ach-konami"><div class="achievement-site-icon">🎮</div><div class="achievement-site-name">Олдскульщик</div><div class="achievement-site-desc">+500 монет</div></div>
 </div>
 </section>
 
 <section class="contact-section" id="contact">
 <h2 class="section-title">Свяжитесь <span>с нами</span> ✉️</h2>
-<p style="text-align:center;color:#888;margin-bottom:20px">Есть вопросы или предложения? Напишите нам!</p>
 <form class="contact-form" onsubmit="submitForm(event)">
 <input type="text" placeholder="Ваше имя" required>
 <input type="email" placeholder="Ваш email" required>
-<input type="text" placeholder="Тема сообщения" required>
-<textarea placeholder="Ваше сообщение..." required></textarea>
-<button type="submit">Отправить сообщение</button>
+<textarea placeholder="Сообщение..." required></textarea>
+<button type="submit">Отправить</button>
 </form>
 </section>
 
 <section class="social-section" id="social">
-<h2 class="section-title" style="margin-bottom:10px">Мы в <span>соцсетях</span></h2>
-<p style="color:#888">Подписывайся, чтобы не пропустить релизы и обновления</p>
+<h2 class="section-title">Мы в <span>соцсетях</span></h2>
 <div class="social-grid">
-<a href="https://max.ru/join/ub93ACw87Cugz3tPawCb8ktrSmS_1fjN8Dom6rCG_Sc" target="_blank" class="social-btn btn-max"><span>📢 Наш Макс канал</span></a>
-<a href="https://vk.ru/im/channels/-240260130" target="_blank" class="social-btn btn-vk"><span>💬 Наш VK</span></a>
-<a href="https://www.tiktok.com/@pyos_team_ru?_r=1&_t=ZN-99JHYC7LC6g" target="_blank" class="social-btn btn-tiktok"><span>🎵 Мы в TikTok</span></a>
-<a href="mailto:pyos_official@mail.ru" class="social-btn btn-support"><span>✉️ Служба поддержки</span></a>
+<a href="https://max.ru/join/ub93ACw87Cugz3tPawCb8ktrSmS_1fjN8Dom6rCG_Sc" target="_blank" class="social-btn btn-max"><span>📢 Макс</span></a>
+<a href="https://vk.ru/im/channels/-240260130" target="_blank" class="social-btn btn-vk"><span>💬 VK</span></a>
+<a href="https://www.tiktok.com/@pyos_team_ru" target="_blank" class="social-btn btn-tiktok"><span>🎵 TikTok</span></a>
+<a href="mailto:pyos_official@mail.ru" class="social-btn btn-support"><span>✉️ Поддержка</span></a>
 </div>
 </section>
 
@@ -724,7 +512,7 @@ body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
 <div class="team">© 2026 PyOS Team</div>
 <p>Создаём будущее своими руками 🚀</p>
 <p style="margin-top:15px;font-size:0.9rem">Связь: <a href="mailto:pyos_official@mail.ru">pyos_official@mail.ru</a></p>
-<p style="margin-top:5px;font-size:0.75rem;color:#333">v2.3.0 • Build 2026.11.29 • Made with ❤️ by iam banane</p>
+<p style="margin-top:5px;font-size:0.75rem;color:#333">v2.4.0 • Build 2026.11.30 • Made with ❤️ by iam banane</p>
 </footer>
 </div>
 
@@ -733,12 +521,16 @@ body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
 <div id="chatBot" onclick="toggleChat()">💬</div>
 <div id="chatWindow">
 <div id="chatHeader">🤖 PyOS Bot</div>
-<div id="chatMessages">
-<div class="chat-msg bot">Привет! Я бот поддержки PyOS Team. Чем могу помочь?</div>
+<div id="chatMessages"><div class="chat-msg bot">Привет! Я бот поддержки PyOS Team.</div></div>
+<div id="chatInput"><input type="text" id="chatInputField" placeholder="Сообщение..." onkeypress="handleChatInput(event)"><button onclick="sendChatMessage()">➤</button></div>
 </div>
-<div id="chatInput">
-<input type="text" id="chatInputField" placeholder="Введите сообщение..." onkeypress="handleChatInput(event)">
-<button onclick="sendChatMessage()">➤</button>
+
+<div class="device-modal" id="deviceModal">
+<div class="device-content">
+<h2>📱 Выберите ваше устройство</h2>
+<p style="color:#888;margin-bottom:20px;text-align:center">Это поможет оптимизировать сайт под вас</p>
+<button onclick="selectDevice('mobile')" style="font-size:1.2rem;padding:20px">📱 Телефон / Планшет</button>
+<button onclick="selectDevice('desktop')" style="font-size:1.2rem;padding:20px">🖥️ Компьютер</button>
 </div>
 </div>
 
@@ -749,19 +541,47 @@ body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
 <input type="text" id="authUsername" placeholder="Имя пользователя">
 <input type="password" id="authPassword" placeholder="Пароль">
 <button onclick="authAction()" id="authButton">Войти</button>
-<div class="auth-switch">
-<span id="authSwitchText">Нет аккаунта?</span>
-<a onclick="switchAuthMode()" id="authSwitchLink">Зарегистрироваться</a>
+<div class="auth-switch"><span id="authSwitchText">Нет аккаунта?</span><a onclick="switchAuthMode()" id="authSwitchLink">Зарегистрироваться</a></div>
 </div>
+</div>
+
+<div class="promo-modal" id="promoModal">
+<div class="promo-content">
+<button class="promo-close" onclick="closePromo()">×</button>
+<h2>🎟️ Ввести промокод</h2>
+<input type="text" id="promoCode" placeholder="Введите промокод..." style="text-transform:uppercase">
+<button onclick="applyPromo()">Активировать</button>
+<div style="margin-top:20px;color:#888;font-size:0.85rem;text-align:center">
+<p>Доступные промокоды:</p>
+<p style="color:var(--accent);margin-top:10px">NEWYEAR2026 • PYOS20 • WELCOME100</p>
+<p style="margin-top:10px">NEONCITY (с 10 по 12 декабря)</p>
+</div>
+<div class="promo-history" id="promoHistory"></div>
+</div>
+</div>
+
+<div class="themes-modal" id="themesModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:10001;display:none;justify-content:center;align-items:center;overflow-y:auto;padding:20px">
+<div class="auth-content" style="max-width:900px">
+<button class="auth-close" onclick="closeThemes()">×</button>
+<h2>🎨 Оформление сайта</h2>
+<div id="themesModalContent"></div>
 </div>
 </div>
 
 <div class="box-opening" id="boxOpening">
 <div class="box-opening-content">
 <div class="box-opening-icon" id="boxOpeningIcon">🎁</div>
-<div class="box-opening-name" id="boxOpeningName">Название приза</div>
+<div class="box-opening-name" id="boxOpeningName">Приз</div>
 <div class="box-opening-rarity" id="boxOpeningRarity">Редкость</div>
 <button class="box-opening-close" onclick="closeBoxOpening()">Забрать</button>
+</div>
+</div>
+
+<div class="gift-modal" id="giftModal">
+<div class="gift-content">
+<button class="gift-close" onclick="closeGift()">×</button>
+<h2 id="giftTitle">🎁 Подарок!</h2>
+<div id="giftContent"></div>
 </div>
 </div>
 
@@ -769,94 +589,496 @@ body.light-theme .leaderboard-item{background:rgba(255,255,255,0.8)}
 <div class="quote-popup" id="quotePopup"></div>
 <div class="konami-overlay" id="konamiOverlay" onclick="this.classList.remove('show')">
 <div class="konami-text">🎮 KONAMI CODE ACTIVATED! 🎮</div>
-<div style="color:#fff;margin-top:20px;font-size:1.2rem">Ты настоящий олдскульщик! +100 к уважению</div>
 </div>
 
 <script>
 var currentUser=null,authMode='login';
-function openAuth(){if(currentUser){if(confirm('Выйти из аккаунта '+currentUser+'?')){currentUser=null;localStorage.removeItem('currentUser');updateUserUI()}return}document.getElementById('authModal').classList.add('show')}
+var themes={
+  default:{name:'Стандартное',icon:'🌃',desc:'Классическое тёмное оформление с неоновыми акцентами',available:true,unlockMethod:'Доступно всегда'},
+  newyear:{name:'Новый Год',icon:'🎄',desc:'Праздничное оформление со снежинками и новогодним настроением',available:true,unlockMethod:'Промокод: NEWYEAR2026'},
+  event20:{name:'20 Подписчиков',icon:'🎉',desc:'Оранжево-фиолетовая тема в честь ивента',available:true,unlockMethod:'Промокод: PYOS20'},
+  neoncity:{name:'Neon City PC Release',icon:'🌆',desc:'Эксклюзивная киберпанк тема к выходу ПК версии',available:false,unlockMethod:'Доступно с 10 по 12 декабря 2026',dateStart:new Date('2026-12-10T00:00:00').getTime(),dateEnd:new Date('2026-12-12T23:59:59').getTime()}
+};
+var currentTheme=localStorage.getItem('siteTheme')||'default';
+var promoCodes={
+  'NEWYEAR2026':{reward:500,theme:'newyear',used:false},
+  'PYOS20':{reward:300,theme:'event20',used:false},
+  'WELCOME100':{reward:100,theme:null,used:false},
+  'NEONCITY':{reward:1000,theme:'neoncity',used:false,restricted:true}
+};
+var usedPromos=JSON.parse(localStorage.getItem('usedPromos')||'{}');
+
+function checkThemeAvailability(){
+  var now=new Date().getTime();
+  Object.keys(themes).forEach(function(k){
+    var t=themes[k];
+    if(t.dateStart&&t.dateEnd){
+      t.available=now>=t.dateStart&&now<=t.dateEnd;
+    }
+  });
+}
+checkThemeAvailability();
+
+function applyTheme(themeName){
+  if(!themes[themeName])return;
+  if(!themes[themeName].available&&themeName!=='default'){
+    alert('Тема "'+themes[themeName].name+'" пока недоступна!');
+    return;
+  }
+  document.body.className=document.body.className.replace(/theme-\w+/g,'').trim();
+  if(themeName!=='default')document.body.classList.add('theme-'+themeName);
+  currentTheme=themeName;
+  localStorage.setItem('siteTheme',themeName);
+  if(themeName==='newyear')document.getElementById('snow-canvas').style.display='block';
+  else document.getElementById('snow-canvas').style.display='none';
+  renderThemes();
+  if(currentUser){
+    var users=JSON.parse(localStorage.getItem('users')||'{}');
+    if(users[currentUser]){users[currentUser].theme=themeName;localStorage.setItem('users',JSON.stringify(users))}
+  }
+  showQuote('🎨 Тема "'+themes[themeName].name+'" применена!','PyOS Team');
+}
+
+function renderThemes(){
+  var grid=document.getElementById('themesGrid');
+  var modalContent=document.getElementById('themesModalContent');
+  var html='';
+  Object.keys(themes).forEach(function(k){
+    var t=themes[k];
+    var isActive=currentTheme===k;
+    var isLocked=!t.available;
+    var statusClass=isActive?'active-status':(isLocked?'locked':'available');
+    var statusText=isActive?'✓ Активна':(isLocked?'🔒 Заблокирована':'✓ Доступна');
+    html+='<div class="theme-card'+(isActive?' active':'')+(isLocked?' locked':'')+'" onclick="'+(isLocked?'':'selectTheme(\''+k+'\')')+'">';
+    html+='<div class="theme-icon">'+t.icon+'</div>';
+    html+='<div class="theme-name">'+t.name+'</div>';
+    html+='<div class="theme-desc">'+t.desc+'</div>';
+    html+='<div class="theme-status '+statusClass+'">'+statusText+'</div>';
+    html+='<div style="color:#888;font-size:0.8rem;margin-top:10px">'+t.unlockMethod+'</div>';
+    if(isActive)html+='<button style="margin-top:10px;padding:8px 16px;background:#ffd700;color:#000;border:none;border-radius:6px;cursor:pointer;font-weight:bold">Текущая</button>';
+    else if(!isLocked)html+='<button style="margin-top:10px;padding:8px 16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold">Применить</button>';
+    html+='</div>';
+  });
+  if(grid)grid.innerHTML=html;
+  if(modalContent)modalContent.innerHTML='<div class="products">'+html+'</div>';
+}
+function selectTheme(k){applyTheme(k);closeThemes()}
+function openThemes(){if(!currentUser){alert('Войдите в аккаунт!');openAuth();return}document.getElementById('themesModal').style.display='flex';renderThemes()}
+function closeThemes(){document.getElementById('themesModal').style.display='none'}
+
+function openDeviceModal(){
+  if(localStorage.getItem('deviceSelected'))return;
+  document.getElementById('deviceModal').classList.add('show');
+}
+function selectDevice(device){
+  localStorage.setItem('deviceSelected',device);
+  localStorage.setItem('deviceSelectedDate',new Date().toISOString());
+  document.getElementById('deviceModal').classList.remove('show');
+  if(device==='mobile'){
+    document.body.style.fontSize='14px';
+    showQuote('📱 Мобильная версия оптимизирована!','PyOS Team');
+  }else{
+    showQuote('🖥️ Десктопная версия активирована!','PyOS Team');
+  }
+}
+
+function openAuth(){
+  if(currentUser){
+    if(confirm('Выйти из аккаунта '+currentUser+'?')){
+      currentUser=null;localStorage.removeItem('currentUser');updateUserUI();
+    }
+    return;
+  }
+  document.getElementById('authModal').classList.add('show');
+}
 function closeAuth(){document.getElementById('authModal').classList.remove('show')}
-function switchAuthMode(){authMode=authMode==='login'?'register':'login';document.getElementById('authTitle').textContent=authMode==='login'?'Вход в аккаунт':'Регистрация';document.getElementById('authButton').textContent=authMode==='login'?'Войти':'Зарегистрироваться';document.getElementById('authSwitchText').textContent=authMode==='login'?'Нет аккаунта?':'Уже есть аккаунт?';document.getElementById('authSwitchLink').textContent=authMode==='login'?'Зарегистрироваться':'Войти'}
-function authAction(){var u=document.getElementById('authUsername').value.trim(),p=document.getElementById('authPassword').value;if(!u||!p){alert('Заполните все поля!');return}var users=JSON.parse(localStorage.getItem('users')||'{}');if(authMode==='register'){if(users[u]){alert('Пользователь уже существует!');return}users[u]={password:p,coins:100,boxes:0,items:[],xp:0,level:1,joinedAt:new Date().toISOString()};localStorage.setItem('users',JSON.stringify(users));currentUser=u;localStorage.setItem('currentUser',u);alert('🎉 Регистрация успешна! Вы получили 100 монет в подарок!');updateUserUI();closeAuth()}else{if(!users[u]||users[u].password!==p){alert('Неверное имя или пароль!');return}currentUser=u;localStorage.setItem('currentUser',u);updateUserUI();closeAuth()}}
-function updateUserUI(){var panel=document.getElementById('userPanel'),btn=document.getElementById('userBtn');if(currentUser){var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser];panel.style.display='block';document.getElementById('userName').textContent=currentUser;document.getElementById('userCoins').textContent=user.coins;document.getElementById('userBoxes').textContent=user.boxes;document.getElementById('userAch').textContent=unlockedAch.size;document.getElementById('userXP').textContent=user.xp||0;document.getElementById('userLevel').textContent=user.level||1;btn.textContent='👤 '+currentUser}else{panel.style.display='none';btn.textContent='👤 Войти'}}
+function switchAuthMode(){
+  authMode=authMode==='login'?'register':'login';
+  document.getElementById('authTitle').textContent=authMode==='login'?'Вход в аккаунт':'Регистрация';
+  document.getElementById('authButton').textContent=authMode==='login'?'Войти':'Зарегистрироваться';
+  document.getElementById('authSwitchText').textContent=authMode==='login'?'Нет аккаунта?':'Уже есть аккаунт?';
+  document.getElementById('authSwitchLink').textContent=authMode==='login'?'Зарегистрироваться':'Войти';
+}
+function authAction(){
+  var u=document.getElementById('authUsername').value.trim(),p=document.getElementById('authPassword').value;
+  if(!u||!p){alert('Заполните все поля!');return}
+  var users=JSON.parse(localStorage.getItem('users')||'{}');
+  if(authMode==='register'){
+    if(users[u]){alert('Пользователь уже существует!');return}
+    users[u]={password:p,coins:100,boxes:0,items:[],xp:0,level:1,joinedAt:new Date().toISOString(),theme:'default',newyearGiftClaimed:false};
+    localStorage.setItem('users',JSON.stringify(users));
+    currentUser=u;localStorage.setItem('currentUser',u);
+    alert('🎉 Регистрация успешна! +100 монет в подарок!');
+    updateUserUI();closeAuth();
+  }else{
+    if(!users[u]||users[u].password!==p){alert('Неверное имя или пароль!');return}
+    currentUser=u;localStorage.setItem('currentUser',u);updateUserUI();closeAuth();
+  }
+}
+function updateUserUI(){
+  var panel=document.getElementById('userPanel'),btn=document.getElementById('userBtn');
+  if(currentUser){
+    var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser];
+    if(!user){currentUser=null;localStorage.removeItem('currentUser');updateUserUI();return}
+    panel.style.display='block';
+    document.getElementById('userName').textContent=currentUser;
+    document.getElementById('userCoins').textContent=user.coins;
+    document.getElementById('userBoxes').textContent=user.boxes;
+    document.getElementById('userAch').textContent=unlockedAch.size;
+    document.getElementById('userXP').textContent=user.xp||0;
+    document.getElementById('userLevel').textContent=user.level||1;
+    btn.textContent='👤 '+currentUser;
+    if(user.theme&&user.theme!=='default')applyTheme(user.theme);
+  }else{
+    panel.style.display='none';btn.textContent='👤 Войти';
+  }
+}
 try{currentUser=localStorage.getItem('currentUser');updateUserUI()}catch(e){}
 
 var eventStartDate=new Date('2026-11-28T00:00:00').getTime(),eventDuration=3*24*60*60*1000,eventEndDate=eventStartDate+eventDuration;
-function updateEventTimer(){var now=new Date().getTime(),distance=eventEndDate-now;if(distance<0){document.getElementById('eventDays').textContent='00';document.getElementById('eventHours').textContent='00';document.getElementById('eventMinutes').textContent='00';document.getElementById('eventSeconds').textContent='00';return}document.getElementById('eventDays').textContent=String(Math.floor(distance/86400000)).padStart(2,'0');document.getElementById('eventHours').textContent=String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');document.getElementById('eventMinutes').textContent=String(Math.floor((distance%3600000)/60000)).padStart(2,'0');document.getElementById('eventSeconds').textContent=String(Math.floor((distance%60000)/1000)).padStart(2,'0')}
+function updateEventTimer(){
+  var now=new Date().getTime(),distance=eventEndDate-now;
+  if(distance<0){document.getElementById('eventDays').textContent='00';document.getElementById('eventHours').textContent='00';document.getElementById('eventMinutes').textContent='00';document.getElementById('eventSeconds').textContent='00';return}
+  document.getElementById('eventDays').textContent=String(Math.floor(distance/86400000)).padStart(2,'0');
+  document.getElementById('eventHours').textContent=String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('eventMinutes').textContent=String(Math.floor((distance%3600000)/60000)).padStart(2,'0');
+  document.getElementById('eventSeconds').textContent=String(Math.floor((distance%60000)/1000)).padStart(2,'0');
+}
 updateEventTimer();setInterval(updateEventTimer,1000);
 
-var boxPrizes={common:[{name:'50 монет',icon:'💰',rarity:'common',type:'coins',value:50},{name:'Купон -10%',icon:'🎟️',rarity:'common',type:'coupon',value:'DISCOUNT10'}],rare:[{name:'200 монет',icon:'💰',rarity:'rare',type:'coins',value:200},{name:'Купон -25%',icon:'🎟️',rarity:'rare',type:'coupon',value:'DISCOUNT25'}],epic:[{name:'500 монет',icon:'💰',rarity:'epic',type:'coins',value:500},{name:'Купон -50%',icon:'🎟️',rarity:'epic',type:'coupon',value:'DISCOUNT50'},{name:'VIP статус (7 дней)',icon:'⭐',rarity:'epic',type:'vip',value:7}],legendary:[{name:'2000 монет',icon:'💰',rarity:'legendary',type:'coins',value:2000},{name:'Купон -75%',icon:'🎟️',rarity:'legendary',type:'coupon',value:'DISCOUNT75'},{name:'VIP статус (30 дней)',icon:'🌟',rarity:'legendary',type:'vip',value:30}]},boxPrices={common:100,rare:500,epic:1000,legendary:2500};
-function openBox(type){if(!currentUser){alert('Сначала войдите в аккаунт!');openAuth();return}var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser],price=boxPrices[type];if(user.coins<price){alert('Недостаточно монет! Нужно: '+price);return}user.coins-=price;user.boxes++;var prizes=boxPrizes[type],prize=prizes[Math.floor(Math.random()*prizes.length)];user.items.push({name:prize.name,icon:prize.icon,rarity:prize.rarity,type:prize.type,value:prize.value,date:new Date().toISOString()});if(prize.type==='coins')user.coins+=prize.value;addXP(10);localStorage.setItem('users',JSON.stringify(users));document.getElementById('boxOpeningIcon').textContent=prize.icon;document.getElementById('boxOpeningName').textContent=prize.name;document.getElementById('boxOpeningRarity').textContent=prize.rarity.toUpperCase();document.getElementById('boxOpeningRarity').className='box-opening-rarity rarity-'+prize.rarity;document.getElementById('boxOpening').classList.add('show');updateUserUI();updateInventory();completeTask('box',40)}
+var newyearDate=new Date('2026-12-28T00:00:00').getTime();
+function updateNewYearTimer(){
+  var now=new Date().getTime(),distance=newyearDate-now;
+  if(distance<=0){
+    document.getElementById('nyDays').textContent='00';document.getElementById('nyHours').textContent='00';
+    document.getElementById('nyMinutes').textContent='00';document.getElementById('nySeconds').textContent='00';
+    document.getElementById('newyearGifts').style.display='block';
+    if(!localStorage.getItem('newyearTransformed')){
+      localStorage.setItem('newyearTransformed','true');
+      if(!document.body.classList.contains('theme-newyear')){
+        applyTheme('newyear');
+      }
+    }
+    return;
+  }
+  document.getElementById('nyDays').textContent=String(Math.floor(distance/86400000)).padStart(2,'0');
+  document.getElementById('nyHours').textContent=String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('nyMinutes').textContent=String(Math.floor((distance%3600000)/60000)).padStart(2,'0');
+  document.getElementById('nySeconds').textContent=String(Math.floor((distance%60000)/1000)).padStart(2,'0');
+}
+updateNewYearTimer();setInterval(updateNewYearTimer,1000);
+
+function claimNewYearGift(){
+  if(!currentUser){alert('Войдите в аккаунт чтобы получить подарки!');openAuth();return}
+  var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser];
+  if(user.newyearGiftClaimed){alert('Вы уже получили новогодние подарки!');return}
+  user.coins+=5000;user.newyearGiftClaimed=true;
+  user.items.push({name:'Новогодний бокс',icon:'🎄',rarity:'legendary',type:'box',value:'newyear',date:new Date().toISOString()});
+  user.items.push({name:'Купон -75%',icon:'🎟️',rarity:'epic',type:'coupon',value:'NEWYEAR75',date:new Date().toISOString()});
+  localStorage.setItem('users',JSON.stringify(users));
+  showGift('🎄 С НОВЫМ ГОДОМ! 🎅','Вы получили:<br>💰 5000 монет<br>🎁 Новогодний бокс<br>🎟️ Купон -75%');
+  updateUserUI();updateInventory();
+}
+function showGift(title,content){
+  document.getElementById('giftTitle').innerHTML=title;
+  document.getElementById('giftContent').innerHTML='<div style="color:#fff;font-size:1.1rem;line-height:1.8;margin:20px 0">'+content+'</div><button onclick="closeGift()" style="background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer">Спасибо! 🎉</button>';
+  document.getElementById('giftModal').classList.add('show');
+}
+function closeGift(){document.getElementById('giftModal').classList.remove('show')}
+
+var boxPrizes={
+  common:[{name:'50 монет',icon:'💰',rarity:'common',type:'coins',value:50},{name:'Купон -10%',icon:'🎟️',rarity:'common',type:'coupon',value:'DISCOUNT10'}],
+  rare:[{name:'200 монет',icon:'💰',rarity:'rare',type:'coins',value:200},{name:'Купон -25%',icon:'🎟️',rarity:'rare',type:'coupon',value:'DISCOUNT25'}],
+  epic:[{name:'500 монет',icon:'💰',rarity:'epic',type:'coins',value:500},{name:'Купон -50%',icon:'🎟️',rarity:'epic',type:'coupon',value:'DISCOUNT50'},{name:'VIP 7 дней',icon:'⭐',rarity:'epic',type:'vip',value:7}],
+  legendary:[{name:'2000 монет',icon:'💰',rarity:'legendary',type:'coins',value:2000},{name:'Купон -75%',icon:'🎟️',rarity:'legendary',type:'coupon',value:'DISCOUNT75'},{name:'VIP 30 дней',icon:'🌟',rarity:'legendary',type:'vip',value:30},{name:'Новогодний бокс',icon:'🎄',rarity:'legendary',type:'special',value:'newyearbox'}]
+};
+var boxPrices={common:100,rare:500,epic:1000,legendary:2500};
+function openBox(type){
+  if(!currentUser){alert('Войдите в аккаунт!');openAuth();return}
+  var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser],price=boxPrices[type];
+  if(user.coins<price){alert('Недостаточно монет! Нужно: '+price);return}
+  user.coins-=price;user.boxes++;
+  var prizes=boxPrizes[type],prize=prizes[Math.floor(Math.random()*prizes.length)];
+  user.items.push({name:prize.name,icon:prize.icon,rarity:prize.rarity,type:prize.type,value:prize.value,date:new Date().toISOString()});
+  if(prize.type==='coins')user.coins+=prize.value;
+  addXP(10);localStorage.setItem('users',JSON.stringify(users));
+  document.getElementById('boxOpeningIcon').textContent=prize.icon;
+  document.getElementById('boxOpeningName').textContent=prize.name;
+  document.getElementById('boxOpeningRarity').textContent=prize.rarity.toUpperCase();
+  document.getElementById('boxOpeningRarity').className='box-opening-rarity rarity-'+prize.rarity;
+  document.getElementById('boxOpening').classList.add('show');
+  updateUserUI();updateInventory();completeTask('box',40);
+}
 function closeBoxOpening(){document.getElementById('boxOpening').classList.remove('show')}
-function updateInventory(){if(!currentUser)return;var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser],content=document.getElementById('inventoryContent');if(user.items.length===0){content.innerHTML='<p style="text-align:center;color:#888;padding:40px">Инвентарь пуст. Откройте боксы или получите награды за ачивки!</p>';return}var html='<div class="inventory-grid">';user.items.forEach(function(item,i){html+='<div class="inventory-item"><div class="inventory-icon">'+item.icon+'</div><div class="inventory-name">'+item.name+'</div><div class="inventory-rarity rarity-'+item.rarity+'">'+item.rarity.toUpperCase()+'</div><button onclick="useItem('+i+')" style="margin-top:10px;padding:5px 10px;background:#00ffff;border:none;border-radius:5px;cursor:pointer;font-size:0.8rem">Использовать</button></div>'});html+='</div>';content.innerHTML=html}
-function useItem(idx){if(!currentUser)return;var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser],item=user.items[idx];if(item.type==='coupon'){alert('🎟️ Купон активирован! Код: '+item.value)}else if(item.type==='vip'){alert('⭐ VIP статус активирован на '+item.value+' дней!')}user.items.splice(idx,1);localStorage.setItem('users',JSON.stringify(users));updateInventory();updateUserUI()}
+function updateInventory(){
+  if(!currentUser)return;
+  var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser],content=document.getElementById('inventoryContent');
+  if(!user||user.items.length===0){content.innerHTML='<p style="text-align:center;color:#888;padding:40px">Инвентарь пуст.</p>';return}
+  var html='<div class="inventory-grid">';
+  user.items.forEach(function(item,i){
+    html+='<div class="inventory-item"><div class="inventory-icon">'+item.icon+'</div><div class="inventory-name">'+item.name+'</div><div class="inventory-rarity rarity-'+item.rarity+'">'+item.rarity.toUpperCase()+'</div><button onclick="useItem('+i+')" style="margin-top:10px;padding:5px 10px;background:var(--accent);border:none;border-radius:5px;cursor:pointer;font-size:0.8rem">Использовать</button></div>';
+  });
+  html+='</div>';content.innerHTML=html;
+}
+function useItem(idx){
+  if(!currentUser)return;
+  var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser],item=user.items[idx];
+  if(item.type==='coupon')alert('🎟️ Купон активирован! Код: '+item.value);
+  else if(item.type==='vip')alert('⭐ VIP статус на '+item.value+' дней!');
+  else if(item.type==='special')alert('🎁 Специальный предмет: '+item.name);
+  user.items.splice(idx,1);localStorage.setItem('users',JSON.stringify(users));updateInventory();updateUserUI();
+}
 try{updateInventory()}catch(e){}
 
-function addXP(amount){if(!currentUser)return;var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser];user.xp=(user.xp||0)+amount;user.level=Math.floor(user.xp/100)+1;localStorage.setItem('users',JSON.stringify(users));updateUserUI()}
+function addXP(amount){
+  if(!currentUser)return;
+  var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser];
+  user.xp=(user.xp||0)+amount;user.level=Math.floor(user.xp/100)+1;
+  localStorage.setItem('users',JSON.stringify(users));updateUserUI();
+}
 
 var dailyTasks=JSON.parse(localStorage.getItem('dailyTasks')||'{}');
 var today=new Date().toDateString();
 if(dailyTasks.date!==today){dailyTasks={date:today};localStorage.setItem('dailyTasks',JSON.stringify(dailyTasks))}
-function completeTask(taskId,reward){if(!currentUser){alert('Войдите в аккаунт!');openAuth();return}if(dailyTasks[taskId]){alert('Задание уже выполнено сегодня!');return}var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser];user.coins+=reward;dailyTasks[taskId]=true;localStorage.setItem('dailyTasks',JSON.stringify(dailyTasks));localStorage.setItem('users',JSON.stringify(users));document.getElementById('task-'+taskId).classList.add('completed');document.getElementById('task-'+taskId).querySelector('button').disabled=true;document.getElementById('task-'+taskId).querySelector('button').textContent='✅ Выполнено';addXP(5);updateUserUI();alert('✅ Задание выполнено! +'+reward+' монет')}
-function updateDailyTasks(){Object.keys(dailyTasks).forEach(function(key){if(key!=='date'&&dailyTasks[key]){var el=document.getElementById('task-'+key);if(el){el.classList.add('completed');el.querySelector('button').disabled=true;el.querySelector('button').textContent='✅ Выполнено'}}})}
+function completeTask(taskId,reward){
+  if(!currentUser){alert('Войдите в аккаунт!');openAuth();return}
+  if(dailyTasks[taskId]){alert('Задание уже выполнено сегодня!');return}
+  var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser];
+  user.coins+=reward;dailyTasks[taskId]=true;
+  localStorage.setItem('dailyTasks',JSON.stringify(dailyTasks));
+  localStorage.setItem('users',JSON.stringify(users));
+  document.getElementById('task-'+taskId).classList.add('completed');
+  document.getElementById('task-'+taskId).querySelector('button').disabled=true;
+  document.getElementById('task-'+taskId).querySelector('button').textContent='✅ Выполнено';
+  addXP(5);updateUserUI();
+  alert('✅ Задание выполнено! +'+reward+' монет');
+}
+function updateDailyTasks(){
+  Object.keys(dailyTasks).forEach(function(key){
+    if(key!=='date'&&dailyTasks[key]){
+      var el=document.getElementById('task-'+key);
+      if(el){el.classList.add('completed');el.querySelector('button').disabled=true;el.querySelector('button').textContent='✅ Выполнено'}
+    }
+  });
+}
 updateDailyTasks();
 
-function updateLeaderboard(){var users=JSON.parse(localStorage.getItem('users')||'{}'),leaderboard=Object.keys(users).map(function(u){return{name:u,coins:users[u].coins}}).sort(function(a,b){return b.coins-a.coins}).slice(0,10);var content=document.getElementById('leaderboardContent');if(leaderboard.length===0){content.innerHTML='<p style="text-align:center;color:#888;padding:40px">Пока нет игроков. Будьте первым!</p>';return}var html='';leaderboard.forEach(function(player,i){html+='<div class="leaderboard-item"><div class="leaderboard-rank">#'+(i+1)+'</div><div class="leaderboard-name">'+player.name+'</div><div class="leaderboard-score">'+player.coins+' монет</div></div>'});content.innerHTML=html}
+function updateLeaderboard(){
+  var users=JSON.parse(localStorage.getItem('users')||'{}');
+  var leaderboard=Object.keys(users).map(function(u){return{name:u,coins:users[u].coins||0}}).sort(function(a,b){return b.coins-a.coins}).slice(0,10);
+  var content=document.getElementById('leaderboardContent');
+  if(leaderboard.length===0){content.innerHTML='<p style="text-align:center;color:#888;padding:40px">Пока нет игроков. Будьте первым!</p>';return}
+  var html='';
+  leaderboard.forEach(function(player,i){
+    html+='<div class="leaderboard-item"><div class="leaderboard-rank">#'+(i+1)+'</div><div class="leaderboard-name">'+player.name+'</div><div class="leaderboard-score">'+player.coins+' монет</div></div>';
+  });
+  content.innerHTML=html;
+}
 updateLeaderboard();
 
-var themeToggle=document.getElementById('themeToggle');themeToggle.addEventListener('click',function(){document.body.classList.toggle('light-theme');themeToggle.textContent=document.body.classList.contains('light-theme')?'☀️':'🌙';try{localStorage.setItem('theme',document.body.classList.contains('light-theme')?'light':'dark')}catch(e){}unlockAch('theme','Дизайнер')});try{if(localStorage.getItem('theme')==='light'){document.body.classList.add('light-theme');themeToggle.textContent='☀️'}}catch(e){}
+function openPromo(){
+  if(!currentUser){alert('Войдите в аккаунт чтобы использовать промокод!');openAuth();return}
+  document.getElementById('promoModal').classList.add('show');
+  renderPromoHistory();
+}
+function closePromo(){document.getElementById('promoModal').classList.remove('show')}
+function applyPromo(){
+  if(!currentUser){alert('Войдите в аккаунт!');return}
+  var code=document.getElementById('promoCode').value.trim().toUpperCase();
+  if(!code){alert('Введите промокод!');return}
+  if(!promoCodes[code]){alert('❌ Неверный промокод!');return}
+  var promo=promoCodes[code];
+  var userPromos=JSON.parse(localStorage.getItem('userPromos_'+currentUser)||'[]');
+  if(userPromos.indexOf(code)!==-1){alert('❌ Промокод уже использован!');return}
+  if(promo.restricted){
+    var now=new Date().getTime();
+    if(now<promo.dateStart||now>promo.dateEnd){alert('❌ Промокод доступен только с 10 по 12 декабря 2026!');return}
+  }
+  var users=JSON.parse(localStorage.getItem('users')||'{}'),user=users[currentUser];
+  user.coins+=promo.reward;
+  if(promo.theme&&themes[promo.theme]&&themes[promo.theme].available){
+    user.theme=promo.theme;
+    applyTheme(promo.theme);
+  }
+  userPromos.push({code:code,reward:promo.reward,date:new Date().toISOString()});
+  localStorage.setItem('userPromos_'+currentUser,JSON.stringify(userPromos));
+  localStorage.setItem('users',JSON.stringify(users));
+  updateUserUI();
+  showGift('🎟️ Промокод активирован!','Код: <b>'+code+'</b><br>💰 +'+promo.reward+' монет'+(promo.theme?'<br>🎨 Тема: '+themes[promo.theme].name:''));
+  document.getElementById('promoCode').value='';
+  renderPromoHistory();
+}
+function renderPromoHistory(){
+  var userPromos=JSON.parse(localStorage.getItem('userPromos_'+currentUser)||'[]');
+  var history=document.getElementById('promoHistory');
+  if(userPromos.length===0){history.innerHTML='<p style="color:#888;text-align:center;margin-top:20px">Промокоды не использованы</p>';return}
+  var html='<h3 style="color:var(--accent);margin-bottom:10px">История промокодов:</h3>';
+  userPromos.forEach(function(p){
+    html+='<div class="promo-item"><span class="promo-code">'+p.code+'</span><span class="promo-reward">+'+p.reward+' монет</span><span class="promo-date">'+new Date(p.date).toLocaleDateString()+'</span></div>';
+  });
+  history.innerHTML=html;
+}
 
-var searchToggle=document.getElementById('searchToggle'),searchBox=document.getElementById('searchBox'),searchInput=document.getElementById('searchInput');searchToggle.addEventListener('click',function(){searchBox.classList.toggle('show')});searchInput.addEventListener('input',function(){var query=this.value.toLowerCase();if(query.length<2)return;unlockAch('search','Детектив');document.querySelectorAll('.product-card,.team-member,.blog-post,.faq-item').forEach(function(el){var text=el.textContent.toLowerCase();el.style.opacity=text.includes(query)?'1':'0.3'})});
+var themeToggle=document.getElementById('themeToggle');
+themeToggle.addEventListener('click',function(){
+  document.body.classList.toggle('light-theme');
+  themeToggle.textContent=document.body.classList.contains('light-theme')?'☀️':'🌙';
+  try{localStorage.setItem('theme',document.body.classList.contains('light-theme')?'light':'dark')}catch(e){}
+  unlockAch('theme','Дизайнер');
+});
+try{if(localStorage.getItem('theme')==='light'){document.body.classList.add('light-theme');themeToggle.textContent='☀️'}}catch(e){}
 
-window.addEventListener('scroll',function(){var winScroll=document.body.scrollTop||document.documentElement.scrollTop,height=document.documentElement.scrollHeight-document.documentElement.clientHeight,scrolled=(winScroll/height)*100;document.getElementById('progressBar').style.width=scrolled+'%'});
+var searchToggle=document.getElementById('searchToggle'),searchBox=document.getElementById('searchBox'),searchInput=document.getElementById('searchInput');
+searchToggle.addEventListener('click',function(){searchBox.classList.toggle('show')});
+searchInput.addEventListener('input',function(){
+  var query=this.value.toLowerCase();if(query.length<2)return;
+  unlockAch('search','Детектив');
+  document.querySelectorAll('.product-card,.team-member,.blog-post,.faq-item').forEach(function(el){
+    var text=el.textContent.toLowerCase();el.style.opacity=text.includes(query)?'1':'0.3';
+  });
+});
+
+window.addEventListener('scroll',function(){
+  var winScroll=document.body.scrollTop||document.documentElement.scrollTop;
+  var height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  var scrolled=(winScroll/height)*100;
+  document.getElementById('progressBar').style.width=scrolled+'%';
+});
 
 try{var visitors=parseInt(localStorage.getItem('visitorCount')||'1247');visitors++;localStorage.setItem('visitorCount',visitors);document.getElementById('visitorNum').textContent=visitors.toLocaleString()}catch(e){}
 
 function toggleChat(){document.getElementById('chatWindow').classList.toggle('show')}
 function handleChatInput(e){if(e.key==='Enter')sendChatMessage()}
-function sendChatMessage(){var input=document.getElementById('chatInputField'),msg=input.value.trim();if(!msg)return;unlockAch('chat','Общительный');var messages=document.getElementById('chatMessages');messages.innerHTML+='<div class="chat-msg user">'+msg+'</div>';input.value='';messages.scrollTop=messages.scrollHeight;setTimeout(function(){var responses=['Интересный вопрос! Дайте мне секунду подумать...','Спасибо за сообщение! Мы скоро ответим.','Попробуйте написать на pyos_official@mail.ru','Это отличная идея! Передам команде iam banane.'];var response=responses[Math.floor(Math.random()*responses.length)];messages.innerHTML+='<div class="chat-msg bot">'+response+'</div>';messages.scrollTop=messages.scrollHeight},1000)}
+function sendChatMessage(){
+  var input=document.getElementById('chatInputField'),msg=input.value.trim();if(!msg)return;
+  unlockAch('chat','Общительный');
+  var messages=document.getElementById('chatMessages');
+  messages.innerHTML+='<div class="chat-msg user">'+msg+'</div>';input.value='';messages.scrollTop=messages.scrollHeight;
+  setTimeout(function(){
+    var responses=['Интересный вопрос!','Спасибо за сообщение!','Напишите на pyos_official@mail.ru','Передам iam banane.'];
+    messages.innerHTML+='<div class="chat-msg bot">'+responses[Math.floor(Math.random()*responses.length)]+'</div>';
+    messages.scrollTop=messages.scrollHeight;
+  },1000);
+}
 
-function submitForm(e){e.preventDefault();alert('✅ Сообщение отправлено! Мы ответим в течение 24 часов.');e.target.reset()}
+function submitForm(e){e.preventDefault();alert('✅ Сообщение отправлено!');e.target.reset()}
 
 var faqOpened=0;function toggleFaq(el){el.parentElement.classList.toggle('active');el.querySelector('span').textContent=el.parentElement.classList.contains('active')?'−':'+';faqOpened++;if(faqOpened>=3)unlockAch('faq','Знаток')}
 
-var pollVoted=false;function vote(el,idx){if(pollVoted)return;pollVoted=true;unlockAch('poll','Голос');completeTask('poll',30);document.querySelectorAll('.poll-option').forEach(function(opt,i){var percent=i===idx?Math.floor(Math.random()*30+40):Math.floor(Math.random()*20+10);opt.classList.add('voted');opt.querySelector('.poll-percent').textContent=percent+'%';opt.nextElementSibling.querySelector('.poll-bar-fill').style.width=percent+'%'})}
+var pollVoted=false;function vote(el,idx){
+  if(pollVoted)return;pollVoted=true;unlockAch('poll','Голос');completeTask('poll',30);
+  document.querySelectorAll('.poll-option').forEach(function(opt,i){
+    var percent=i===idx?Math.floor(Math.random()*30+40):Math.floor(Math.random()*20+10);
+    opt.classList.add('voted');opt.querySelector('.poll-percent').textContent=percent+'%';
+    opt.nextElementSibling.querySelector('.poll-bar-fill').style.width=percent+'%';
+  });
+}
 
-var canvas=document.getElementById('stars-canvas'),ctx=canvas.getContext('2d'),stars=[];function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}function createStars(){stars=[];var count=Math.floor((canvas.width*canvas.height)/8000);for(var i=0;i<count;i++)stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*1.5,speed:Math.random()*0.3+0.1,opacity:Math.random()})}function animateStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(function(star){star.opacity+=(Math.random()-0.5)*0.05;star.opacity=Math.max(0.2,Math.min(1,star.opacity));star.y+=star.speed;if(star.y>canvas.height){star.y=0;star.x=Math.random()*canvas.width}ctx.fillStyle='rgba(255,255,255,'+star.opacity+')';ctx.beginPath();ctx.arc(star.x,star.y,star.size,0,Math.PI*2);ctx.fill()});requestAnimationFrame(animateStars)}resizeCanvas();createStars();animateStars();window.addEventListener('resize',function(){resizeCanvas();createStars()});
+var canvas=document.getElementById('stars-canvas'),ctx=canvas.getContext('2d'),stars=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+function createStars(){stars=[];var count=Math.floor((canvas.width*canvas.height)/8000);for(var i=0;i<count;i++)stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*1.5,speed:Math.random()*0.3+0.1,opacity:Math.random()})}
+function animateStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(function(star){star.opacity+=(Math.random()-0.5)*0.05;star.opacity=Math.max(0.2,Math.min(1,star.opacity));star.y+=star.speed;if(star.y>canvas.height){star.y=0;star.x=Math.random()*canvas.width}ctx.fillStyle='rgba(255,255,255,'+star.opacity+')';ctx.beginPath();ctx.arc(star.x,star.y,star.size,0,Math.PI*2);ctx.fill()});requestAnimationFrame(animateStars)}
+resizeCanvas();createStars();animateStars();window.addEventListener('resize',function(){resizeCanvas();createStars()});
 
-var phrases=["Создаём игры мечты...","Пишем код с любовью...","Тестируем на прочность...","Готовим релизы...","PyOS Team в деле! 🚀","🎉 Ивент: 20 подписчиков! Получайте призы!"];var phraseIndex=0,charIndex=0,isDeleting=false,typingEl=document.getElementById('typing');function typeEffect(){var current=phrases[phraseIndex];if(isDeleting){typingEl.textContent=current.substring(0,charIndex--);if(charIndex<0){isDeleting=false;phraseIndex=(phraseIndex+1)%phrases.length;setTimeout(typeEffect,500);return}}else{typingEl.textContent=current.substring(0,charIndex++);if(charIndex>current.length){isDeleting=true;setTimeout(typeEffect,2000);return}}setTimeout(typeEffect,isDeleting?30:80)}typeEffect();
+var snowCanvas=document.getElementById('snow-canvas'),snowCtx=snowCanvas.getContext('2d'),snowflakes=[];
+function resizeSnow(){snowCanvas.width=window.innerWidth;snowCanvas.height=window.innerHeight}
+function createSnow(){snowflakes=[];for(var i=0;i<100;i++)snowflakes.push({x:Math.random()*snowCanvas.width,y:Math.random()*snowCanvas.height,r:Math.random()*3+1,speed:Math.random()*2+1,opacity:Math.random()})}
+function animateSnow(){
+  if(document.getElementById('snow-canvas').style.display==='none'){requestAnimationFrame(animateSnow);return}
+  snowCtx.clearRect(0,0,snowCanvas.width,snowCanvas.height);
+  snowflakes.forEach(function(s){
+    s.y+=s.speed;s.x+=Math.sin(s.y/50)*0.5;
+    if(s.y>snowCanvas.height){s.y=0;s.x=Math.random()*snowCanvas.width}
+    snowCtx.fillStyle='rgba(255,255,255,'+s.opacity+')';
+    snowCtx.beginPath();snowCtx.arc(s.x,s.y,s.r,0,Math.PI*2);snowCtx.fill();
+  });
+  requestAnimationFrame(animateSnow);
+}
+resizeSnow();createSnow();animateSnow();window.addEventListener('resize',function(){resizeSnow();createSnow()});
 
-var releaseDate=new Date('2026-12-09T21:00:00Z').getTime();function updateCountdown(){var now=new Date().getTime(),distance=releaseDate-now,cd=document.getElementById('countdown');if(distance<0){cd.innerHTML='<h2 style="color:#00ffff;font-size:2.5rem">🎉 NEON CITY 1 PC ВЫШЕЛ! 🎉</h2>';return}document.getElementById('days').textContent=String(Math.floor(distance/86400000)).padStart(2,'0');document.getElementById('hours').textContent=String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor((distance%3600000)/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor((distance%60000)/1000)).padStart(2,'0')}updateCountdown();setInterval(updateCountdown,1000);
+var phrases=["Создаём игры мечты...","Пишем код с любовью...","PyOS Team в деле! 🚀","🎉 Ивент: 20 подписчиков!","🎄 Скоро Новый Год!"];
+var phraseIndex=0,charIndex=0,isDeleting=false,typingEl=document.getElementById('typing');
+function typeEffect(){
+  var current=phrases[phraseIndex];
+  if(isDeleting){typingEl.textContent=current.substring(0,charIndex--);if(charIndex<0){isDeleting=false;phraseIndex=(phraseIndex+1)%phrases.length;setTimeout(typeEffect,500);return}}
+  else{typingEl.textContent=current.substring(0,charIndex++);if(charIndex>current.length){isDeleting=true;setTimeout(typeEffect,2000);return}}
+  setTimeout(typeEffect,isDeleting?30:80);
+}
+typeEffect();
 
-var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry,i){if(entry.isIntersecting)setTimeout(function(){entry.target.classList.add('visible')},i*100)})},{threshold:0.1});document.querySelectorAll('.product-card,.stat-card,.team-member,.blog-post,.roadmap-item,.faq-item,.review-card,.partner-card,.career-card,.tech-item,.achievement-site,.box-card').forEach(function(el){observer.observe(el)});
+var releaseDate=new Date('2026-12-09T21:00:00Z').getTime();
+function updateCountdown(){
+  var now=new Date().getTime(),distance=releaseDate-now,cd=document.getElementById('countdown');
+  if(distance<0){cd.innerHTML='<h2 style="color:var(--accent);font-size:2.5rem">🎉 NEON CITY 1 PC ВЫШЕЛ! 🎉</h2>';return}
+  document.getElementById('days').textContent=String(Math.floor(distance/86400000)).padStart(2,'0');
+  document.getElementById('hours').textContent=String(Math.floor((distance%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('minutes').textContent=String(Math.floor((distance%3600000)/60000)).padStart(2,'0');
+  document.getElementById('seconds').textContent=String(Math.floor((distance%60000)/1000)).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
 
-var statObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){var el=entry.target,target=parseInt(el.dataset.target),current=0,step=target/50,timer=setInterval(function(){current+=step;if(current>=target){el.textContent=target.toLocaleString();clearInterval(timer)}else el.textContent=Math.floor(current).toLocaleString()},30);statObserver.unobserve(el)}})},{threshold:0.5});document.querySelectorAll('.stat-number').forEach(function(el){statObserver.observe(el)});
+var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry,i){if(entry.isIntersecting)setTimeout(function(){entry.target.classList.add('visible')},i*100)})},{threshold:0.1});
+document.querySelectorAll('.product-card,.stat-card,.team-member,.blog-post,.roadmap-item,.faq-item,.review-card,.partner-card,.career-card,.tech-item,.achievement-site,.box-card').forEach(function(el){observer.observe(el)});
+
+var statObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){var el=entry.target,target=parseInt(el.dataset.target),current=0,step=target/50,timer=setInterval(function(){current+=step;if(current>=target){el.textContent=target.toLocaleString();clearInterval(timer)}else el.textContent=Math.floor(current).toLocaleString()},30);statObserver.unobserve(el)}})},{threshold:0.5});
+document.querySelectorAll('.stat-number').forEach(function(el){statObserver.observe(el)});
 
 var backToTop=document.getElementById('backToTop');window.addEventListener('scroll',function(){if(window.scrollY>300)backToTop.classList.add('show');else backToTop.classList.remove('show')});
 
 var unlockedAch=new Set(),achRewards={welcome:50,scroll:100,logo:200,theme:50,poll:100,faq:150,chat:100,search:50,terminal:300,konami:500};
-function unlockAch(id,title){if(unlockedAch.has(id))return;unlockedAch.add(id);var el=document.getElementById('ach-'+id);if(el)el.classList.add('unlocked');var popup=document.getElementById('achPopup'),reward=achRewards[id]||0;popup.innerHTML='🏆 Ачивка разблокирована!<br><b>'+title+'</b><br><span style="color:#ffd700">+'+reward+' монет</span>';popup.classList.add('show');setTimeout(function(){popup.classList.remove('show')},3000);document.getElementById('achCount').textContent=unlockedAch.size;if(currentUser){var users=JSON.parse(localStorage.getItem('users')||'{}');if(users[currentUser]){users[currentUser].coins+=reward;localStorage.setItem('users',JSON.stringify(users));updateUserUI()}}try{localStorage.setItem('pyos_achievements',JSON.stringify(Array.from(unlockedAch)))}catch(e){}completeTask('ach',50)}
+function unlockAch(id,title){
+  if(unlockedAch.has(id))return;unlockedAch.add(id);
+  var el=document.getElementById('ach-'+id);if(el)el.classList.add('unlocked');
+  var popup=document.getElementById('achPopup'),reward=achRewards[id]||0;
+  popup.innerHTML='🏆 '+title+'<br><span style="color:#ffd700">+'+reward+' монет</span>';
+  popup.classList.add('show');setTimeout(function(){popup.classList.remove('show')},3000);
+  document.getElementById('achCount').textContent=unlockedAch.size;
+  if(currentUser){var users=JSON.parse(localStorage.getItem('users')||'{}');if(users[currentUser]){users[currentUser].coins+=reward;localStorage.setItem('users',JSON.stringify(users));updateUserUI()}}
+  try{localStorage.setItem('pyos_achievements',JSON.stringify(Array.from(unlockedAch)))}catch(e){}
+  completeTask('ach',50);
+}
 try{var saved=JSON.parse(localStorage.getItem('pyos_achievements')||'[]');saved.forEach(function(id){unlockedAch.add(id);var el=document.getElementById('ach-'+id);if(el)el.classList.add('unlocked')});document.getElementById('achCount').textContent=unlockedAch.size}catch(e){}
 setTimeout(function(){unlockAch('welcome','Добро пожаловать')},1000);
 var scrollAchDone=false;window.addEventListener('scroll',function(){if(!scrollAchDone&&(window.innerHeight+window.scrollY)>=document.body.offsetHeight-50){scrollAchDone=true;unlockAch('scroll','Исследователь')}});
-var logoClicks=0;document.getElementById('logo').addEventListener('click',function(){logoClicks++;if(logoClicks===3)showQuote("Секретный факт: PyOS написан на Python! 🐍","PyOS Team");if(logoClicks===5)showQuote("Ты нашёл половину пути! Ещё 2 клика...","???");if(logoClicks===7){unlockAch('logo','Любопытный');showQuote("🎉 СЕКРЕТ! Кодовое слово: PYOS2026","PyOS Team")}});
+var logoClicks=0;document.getElementById('logo').addEventListener('click',function(){logoClicks++;if(logoClicks===3)showQuote("PyOS написан на Python! 🐍","PyOS Team");if(logoClicks===5)showQuote("Ещё 2 клика...","???");if(logoClicks===7){unlockAch('logo','Любопытный');showQuote("🎉 PYOS2026","PyOS Team")}});
 function showQuote(text,author){var popup=document.getElementById('quotePopup');popup.innerHTML=text+'<div class="quote-author">— '+author+'</div>';popup.classList.add('show');setTimeout(function(){popup.classList.remove('show')},4000)}
 
 var termInput=document.getElementById('terminalInput'),termOutput=document.getElementById('terminalOutput'),terminalUsed=false;
-var commands={help:function(){return'Команды:\n  help, about, games, matrix, retro, hack, clear, quote, konami, easter, version, hypergamy, exit'},about:function(){return'PyOS Team\nLead Developer: iam banane\nEmail: pyos_official@mail.ru'},games:function(){return'🎮 Продукты:\n  🌆 Neon City 1\n  💻 PyOS\n  🎨 Pixel Box\n  🚗 Future Drive\n  🎯 Cube Warfare\n  🌐 Optical Browser'},hypergamy:function(){return'🔥 HYPERGAMY THEORY 🔥\n\nСогласно теории гипергамии:\n- Женщины стремятся к партнёрам\n  выше себя по статусу\n- Мужчины более гибки в выборе\n\nЭто эволюционный механизм,\nобъясняющий паттерны выбора\nпартнёра в обществе.\n\n📊 Статистика показывает:\n- 80% женщин предпочитают\n  партнёров с высоким доходом\n- Мужчины чаще смотрят на\n  внешность и возраст\n\n#dating #psychology #evolution'},matrix:function(){document.getElementById('matrix-canvas').style.display='block';document.body.classList.add('matrix-mode');startMatrix();return'🟢 Матрица активирована. Введи "exit".'},retro:function(){document.body.classList.toggle('retro-mode');return document.body.classList.contains('retro-mode')?'💾 Ретро-режим Windows 95!':'🖥️ Возврат к современному виду'},hack:function(){return'Инициализация взлома Пентагона...\n████████████████████ 100%\nШучу! 😄\nАчивку "Хакер" ты получил!'},clear:function(){termOutput.textContent='';return''},quote:function(){var quotes=[['The cake is a lie.','GLaDOS, Portal'],['Press F to pay respects.','Call of Duty'],['Wake up, samurai.','Cyberpunk 2077'],['But nobody came.','Undertale'],['War... war never changes.','Fallout'],['Finish Him!','Mortal Kombat']];var q=quotes[Math.floor(Math.random()*quotes.length)];return'"'+q[0]+'"\n— '+q[1]},konami:function(){triggerKonami();return'🎮 Konami Code!'},easter:function(){return'🥚 Пасхалки:\n  1. Кликни на логотип 7 раз\n  2. Konami Code: ↑↑↓↓←→←→BA\n  3. Переключите тему\n  4. Проголосуйте в опросе\n  5. Откройте 3 FAQ\n  6. Напишите в чат\n  7. Используйте поиск\n  8. Введите команду в терминале\n  9. Проскролль до конца\n  10. Открой консоль (F12)'},version:function(){return'PyOS Team Website v2.3.0\nBuild: 2026.11.29\nLead Developer: iam banane\nИвент: 20 подписчиков!'},exit:function(){document.getElementById('matrix-canvas').style.display='none';document.body.classList.remove('matrix-mode','retro-mode');return'Выход...'}};
-termInput.addEventListener('keydown',function(e){if(e.key==='Enter'){var parts=termInput.value.trim().split(/\s+/),cmd=parts[0].toLowerCase();termInput.value='';if(!terminalUsed){terminalUsed=true;unlockAch('terminal','Хакер')}termOutput.textContent+='C:\\PyOS> '+parts.join(' ')+'\n';if(commands[cmd]){var result=commands[cmd](parts);if(result)termOutput.textContent+=result+'\n'}else if(cmd)termOutput.textContent+="'"+cmd+"' — неизвестно. Введите 'help'.\n";termOutput.textContent+='\n';termOutput.scrollTop=termOutput.scrollHeight}});
+var commands={
+  help:function(){return'Команды:\n  help, about, games, matrix, retro, hack, clear, quote, konami, easter, version, hypergamy, exit'},
+  about:function(){return'PyOS Team\nLead Developer: iam banane\nEmail: pyos_official@mail.ru'},
+  games:function(){return'🎮 Продукты:\n  🌆 Neon City 1\n  💻 PyOS\n  🎨 Pixel Box\n  🚗 Future Drive\n  🎯 Cube Warfare\n  🌐 Optical Browser'},
+  hypergamy:function(){return'🔥 HYPERGAMY THEORY 🔥\n\nСогласно теории гипергамии:\n- Женщины стремятся к партнёрам\n  выше себя по статусу\n- Мужчины более гибки в выборе\n\nЭто эволюционный механизм.\n\n📊 Статистика:\n- 80% женщин предпочитают\n  партнёров с высоким доходом\n- Мужчины чаще смотрят на\n  внешность и возраст'},
+  matrix:function(){document.getElementById('matrix-canvas').style.display='block';document.body.classList.add('matrix-mode');startMatrix();return'🟢 Матрица! Введи "exit".'},
+  retro:function(){document.body.classList.toggle('retro-mode');return document.body.classList.contains('retro-mode')?'💾 Ретро-режим!':'🖥️ Обычный вид'},
+  hack:function(){return'Взлом Пентагона...\n100%\nШучу! 😄'},
+  clear:function(){termOutput.textContent='';return''},
+  quote:function(){var quotes=[['The cake is a lie.','GLaDOS'],['Press F.','CoD'],['Wake up, samurai.','Cyberpunk']];var q=quotes[Math.floor(Math.random()*quotes.length)];return'"'+q[0]+'"\n— '+q[1]},
+  konami:function(){triggerKonami();return'🎮 Konami!'},
+  easter:function(){return'🥚 Пасхалки:\n  1. Логотип x7\n  2. Konami Code\n  3. Тема\n  4. Опрос\n  5. FAQ x3\n  6. Чат\n  7. Поиск\n  8. Терминал\n  9. Скролл\n  10. F12'},
+  version:function(){return'PyOS v2.4.0\nLead: iam banane\nТемы: 4 оформления\nПромокоды активны!'},
+  exit:function(){document.getElementById('matrix-canvas').style.display='none';document.body.classList.remove('matrix-mode','retro-mode');return'Выход...'}
+};
+termInput.addEventListener('keydown',function(e){if(e.key==='Enter'){var parts=termInput.value.trim().split(/\s+/),cmd=parts[0].toLowerCase();termInput.value='';if(!terminalUsed){terminalUsed=true;unlockAch('terminal','Хакер')}termOutput.textContent+='C:\\PyOS> '+parts.join(' ')+'\n';if(commands[cmd]){var result=commands[cmd](parts);if(result)termOutput.textContent+=result+'\n'}else if(cmd)termOutput.textContent+="'"+cmd+"' — неизвестно.\n";termOutput.textContent+='\n';termOutput.scrollTop=termOutput.scrollHeight}});
 
 var konamiCode=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'],konamiIndex=0;
 document.addEventListener('keydown',function(e){if(e.code===konamiCode[konamiIndex]){konamiIndex++;if(konamiIndex===konamiCode.length){triggerKonami();konamiIndex=0}}else konamiIndex=0});
 function triggerKonami(){document.getElementById('konamiOverlay').classList.add('show');unlockAch('konami','Олдскульщик');for(var i=0;i<50;i++)(function(idx){setTimeout(function(){var conf=document.createElement('div');conf.textContent=['🎉','🎊','✨','⭐','🌟'][Math.floor(Math.random()*5)];conf.style.cssText='position:fixed;top:-50px;left:'+(Math.random()*100)+'%;font-size:2rem;z-index:10000;pointer-events:none;animation:fall '+(2+Math.random()*2)+'s linear forwards;';document.body.appendChild(conf);setTimeout(function(){conf.remove()},4000)},idx*50)})(i)}
 var style=document.createElement('style');style.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}';document.head.appendChild(style);
 
-var matrixInterval;function startMatrix(){var mc=document.getElementById('matrix-canvas'),mctx=mc.getContext('2d');mc.width=window.innerWidth;mc.height=window.innerHeight;var chars='アイウエオカキクケコ0123456789ABCDEF',fontSize=14,columns=Math.floor(mc.width/fontSize),drops=Array(columns).fill(1);clearInterval(matrixInterval);matrixInterval=setInterval(function(){mctx.fillStyle='rgba(0,0,0,0.05)';mctx.fillRect(0,0,mc.width,mc.height);mctx.fillStyle='#00ff00';mctx.font=fontSize+'px monospace';for(var i=0;i<drops.length;i++){var text=chars[Math.floor(Math.random()*chars.length)];mctx.fillText(text,i*fontSize,drops[i]*fontSize);if(drops[i]*fontSize>mc.height&&Math.random()>0.975)drops[i]=0;drops[i]++}},50)}
+var matrixInterval;function startMatrix(){var mc=document.getElementById('matrix-canvas'),mctx=mc.getContext('2d');mc.width=window.innerWidth;mc.height=window.innerHeight;var chars='アイウエオ0123456789ABCDEF',fontSize=14,columns=Math.floor(mc.width/fontSize),drops=Array(columns).fill(1);clearInterval(matrixInterval);matrixInterval=setInterval(function(){mctx.fillStyle='rgba(0,0,0,0.05)';mctx.fillRect(0,0,mc.width,mc.height);mctx.fillStyle='#00ff00';mctx.font=fontSize+'px monospace';for(var i=0;i<drops.length;i++){var text=chars[Math.floor(Math.random()*chars.length)];mctx.fillText(text,i*fontSize,drops[i]*fontSize);if(drops[i]*fontSize>mc.height&&Math.random()>0.975)drops[i]=0;drops[i]++}},50)}
 
 console.log('%c🎮 PyOS Team','font-size:40px;font-weight:bold;color:#00ffff;text-shadow:2px 2px #ff1493');
-console.log('%cПривет, разработчик! 👋','font-size:16px;color:#ff1493');
-console.log('%cLead Developer: iam banane','font-size:14px;color:#00ff88');
-console.log('%c🎉 Ивент: 20 подписчиков! Получайте призы!','font-size:12px;color:#ffd700');
+console.log('%cLead: iam banane','font-size:14px;color:#00ff88');
+console.log('%c🎄 До Нового Года: 28 декабря 2026','font-size:12px;color:#ff0000');
+
+window.addEventListener('load',function(){
+  renderThemes();
+  setTimeout(openDeviceModal,500);
+  if(localStorage.getItem('newyearTransformed')==='true'){
+    applyTheme('newyear');
+  }
+});
 </script>
 </body>
 </html>
